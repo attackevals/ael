@@ -1,0 +1,172 @@
+---
+- name: Configure libvirt default network DNS (per-range)
+  hosts: linux_vcenter
+  become: true
+  gather_facts: false
+  vars_files:
+    - ../vars/vcenter.yml
+    - ../vars/dns_vars.yml
+  vars:
+    ec2_host_ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+    ad_domain: "{{ hostvars[inventory_hostname].domain_dns_domain_name }}"
+    ad_server_ip: "{{ ec2_host_ip | regex_replace('\\.\\d+$', '.100') }}"   # TODO: AD IP
+
+    # FQDN = the vCenter PNID
+    vcenter_short: "vcenter"
+    vcenter_fqdn: "{{ vcenter_short  }}.{{ ad_domain }}"
+
+    # matching for ESXi (useful even though we're not changing its hostname yet)
+    esxi_short: "esxi01"
+    esxi_fqdn: "{{ esxi_short  }}.{{ ad_domain }}"
+
+    # libvirt DNS records referenced by template j2
+    libvirt_dns_forwarders:
+      - domain: "{{ ad_domain }}"
+        addr: "{{ ad_server_ip }}"
+
+    libvirt_dns_hosts:
+      - ip: "{{ vcenter_ip }}"
+        hostnames:
+          - "{{ vcenter_fqdn }}"
+          - "{{ vcenter_short }}"
+      - ip: "{{ esxi_ip }}"
+        hostnames:
+          - "{{ esxi_fqdn }}"
+          - "{{ esxi_short }}"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+#  handlers:
+#    - name: restart libvirt default network
+#      ansible.builtin.shell: |
+#        set -e
+#        virsh net-destroy default 2>/dev/null || true
+#        virsh net-start default
+#      listen: restart_libvirt_default
+
+  tasks:
+    - name: Ensure ESXi hostname and fqdn set in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: "^{{ esxi_ip | regex_escape }}\\s"
+        line: "{{ esxi_ip }} {{ esxi_fqdn }} {{ esxi_short }}"
+        state: present
+        create: yes
+
+    - name: Ensure vCenter hostname and fqdn set in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: "^{{ vcenter_ip | regex_escape }}\\s"
+        line: "{{ vcenter_ip }} {{ vcenter_fqdn }} {{ vcenter_short }}"
+        state: present
+        create: yes
+
+#    - name: Ensure target directory exists for managed network XML
+#      ansible.builtin.file:
+#        path: /etc/libvirt/qemu/networks/managed
+#        state: directory
+#        owner: root
+#        group: root
+#        mode: '0755'
+#      tags: libvirt_dns
+#
+#    - name: Render desired libvirt default network XML
+#      ansible.builtin.template:
+#        src: ../files/vcenter/libvirt-default-network.xml.j2
+#        dest: /etc/libvirt/qemu/networks/managed/default.xml
+#        owner: root
+#        group: root
+#        mode: '0644'
+#      register: libvirt_net_xml
+#      tags: libvirt_dns
+#
+#    - name: Re-define libvirt default network from managed XML
+#      ansible.builtin.command:
+#        cmd: virsh net-define /etc/libvirt/qemu/networks/managed/default.xml
+#      when: libvirt_net_xml.changed
+#      changed_when: true
+#      notify: restart_libvirt_default
+#      tags: libvirt_dns
+
+    - name: Reload libvirt dnsmasq so /etc/hosts changes take effect
+      ansible.builtin.shell: |
+        pid=$(pgrep -f 'dnsmasq.*virbr0' | head -1)
+        if [ -n "$pid" ]; then
+          kill -HUP "$pid"
+          echo "RELOADED $pid"
+        else
+          echo "NO_DNSMASQ"
+        fi
+      register: dnsmasq_reload
+      changed_when: "'RELOADED' in dnsmasq_reload.stdout"
+      failed_when: "'NO_DNSMASQ' in dnsmasq_reload.stdout"
+      tags: libvirt_dns
+
+    - name: Add vCenter DNS host record
+      ansible.builtin.command:
+        cmd: >-
+          virsh net-update default add dns-host
+          "<host ip='{{ vcenter_ip }}'>
+             <hostname>{{ vcenter_fqdn }}</hostname>
+             <hostname>{{ vcenter_short }}</hostname>
+           </host>"
+          --live --config --parent-index 0
+      register: net_update_vcenter
+      changed_when: "'updated' in net_update_vcenter.stdout"
+      failed_when:
+        - net_update_vcenter.rc != 0
+        - "'already' not in (net_update_vcenter.stderr | default(''))"
+      tags: libvirt_dns
+
+    - name: Add ESXi DNS host record
+      ansible.builtin.command:
+        cmd: >-
+          virsh net-update default add dns-host
+          "<host ip='{{ esxi_ip }}'>
+             <hostname>{{ esxi_fqdn }}</hostname>
+             <hostname>{{ esxi_short }}</hostname>
+           </host>"
+          --live --config --parent-index 0
+      register: net_update_esxi
+      changed_when: "'updated' in net_update_esxi.stdout"
+      failed_when:
+        - net_update_esxi.rc != 0
+        - "'already' not in (net_update_esxi.stderr | default(''))"
+      tags: libvirt_dns
+
+#    - name: Add DNS forwarder
+#      ansible.builtin.command:
+#        cmd: >-
+#          virsh net-update default add forwarder
+#          "<forwarder domain='{{ ad_domain }}' addr='{{ dns_server_ip }}'/>"
+#          --live --config --parent-index 0
+#      register: net_update_fwd
+#      changed_when: "'updated' in net_update_fwd.stdout"
+#      failed_when:
+#        - net_update_fwd.rc != 0
+#        - "'already' not in (net_update_fwd.stderr | default(''))"
+#      tags: libvirt_dns
+
+    # ---------- Verification ----------
+    - name: Verify forward lookup of vCenter FQDN
+      ansible.builtin.command: "dig @192.168.122.1 {{ vcenter_fqdn }} +short"
+      register: dig_fwd
+      changed_when: false
+      failed_when: vcenter_ip not in dig_fwd.stdout
+      tags: libvirt_dns
+
+    - name: Verify reverse lookup of vCenter IP
+      ansible.builtin.command: "dig @192.168.122.1 -x {{ vcenter_ip }} +short"
+      register: dig_rev
+      changed_when: false
+      failed_when: vcenter_fqdn not in dig_rev.stdout
+      tags: libvirt_dns
+
+    - name: DNS verification summary
+      ansible.builtin.debug:
+        msg:
+          - "Forward: {{ vcenter_fqdn }} -> {{ dig_fwd.stdout | trim }}"
+          - "Reverse: {{ vcenter_ip }} -> {{ dig_rev.stdout | trim }}"
+      tags: libvirt_dns

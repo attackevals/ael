@@ -1,0 +1,74 @@
+---
+# groups
+domain_groups_common:
+  - group_name: "Domain Users"
+    description: "Domain Users"
+  - group_name: "Domain Admins"
+    description: "Domain Admins"
+  - group_name: "Exchange Admins"
+    description: "Exchange Admins"
+  - group_name: "System Admins"
+    description: "System Admins"
+  - group_name: "Cloud System Admins"
+    description: "Cloud System Admins"
+  - group_name: "On-Prem System Admins"
+    description: "On-Prem System Admins"
+  - group_name: "Security System Admins"
+    description: "Security System Admins"
+  - group_name: "Server Admins"
+    description: "Server Admins"
+  - group_name: "Organization Management"
+    description: "Organization Management"
+  - group_name: "File Server Admins"
+    description: "File Server Admins"
+  - group_name: "Vendors"
+    description: "Vendors"
+
+domain_group_local_admin: "System Admins"
+
+# users
+domain_users_common:
+  - username: evals_domain_admin
+    firstname: Evals
+    surname: Admin
+    password: "Horizon-Thunder"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Enterprise Admins
+      - Cloud System Admins
+      - Exchange Admins
+      - Organization Management
+  - username: vendor_domain_admin
+    firstname: Vendor
+    surname: Admin
+    password: "Apple-Feather"
+    group_list:
+      - Domain Admins
+      - Domain Users
+      - Enterprise Admins
+      - Vendors
+      - Exchange Admins
+      - Organization Management
+  - username: evals_domain_user
+    firstname: Evals
+    surname: User
+    password: "Shadow-Fountain"
+    group_list:
+      - Domain Users
+      - Cloud System Admins
+  - username: vendor_domain_user
+    firstname: Vendor
+    surname: User
+    password: "Canopy-Skyline"
+    group_list:
+      - Domain Users
+      - Vendors
+  - username: preflights_user
+    firstname: Preflights
+    surname: User
+    password: "Melody-Tunnel"
+    group_list:
+      - Domain Admins
+      - Domain Users
+      - Vendors

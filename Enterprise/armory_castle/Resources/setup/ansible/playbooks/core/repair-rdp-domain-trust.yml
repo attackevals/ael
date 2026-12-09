@@ -1,0 +1,68 @@
+---
+- name: "Repair Windows Desktop Domain Trust"
+  hosts: windows:&victim:!windows_domain_controllers
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars_detections.yml
+    - ../vars/domain_vars_protections.yml
+  vars:
+    repair_domain_info: >-
+      {{
+        domain_info_detections
+        if 'domain_detections' in group_names
+        else domain_info_protections
+      }}
+    repair_domain_trust_reboot: true
+    repair_domain_trust_no_log: true
+  tags:
+    - detections
+    - protections
+
+  tasks:
+    - name: Check domain secure channel
+      ansible.windows.win_shell: |
+        if (Test-ComputerSecureChannel) {
+          "OK"
+        }
+        else {
+          "BROKEN"
+        }
+      register: domain_trust_check
+      changed_when: false
+      failed_when: false
+
+    - name: Repair domain secure channel
+      ansible.windows.win_shell: |
+        $ErrorActionPreference = "Stop"
+
+        $username = "{{ repair_domain_info.shortname | upper }}\{{ repair_domain_info.admin_user }}"
+        $password = "{{ repair_domain_info.admin_pass }}" | ConvertTo-SecureString -AsPlainText -Force
+        $credential = New-Object System.Management.Automation.PSCredential($username, $password)
+
+        $result = Test-ComputerSecureChannel -Repair -Credential $credential
+        if (-not $result) {
+          throw "Domain secure channel repair returned false."
+        }
+
+        "REPAIRED"
+      when: "'BROKEN' in domain_trust_check.stdout"
+      register: domain_trust_repair
+      no_log: "{{ repair_domain_trust_no_log }}"
+
+    - name: Reboot after secure channel repair
+      ansible.windows.win_reboot:
+      when:
+        - repair_domain_trust_reboot | bool
+        - domain_trust_repair is changed
+
+    - name: Verify domain secure channel
+      ansible.windows.win_shell: |
+        if (Test-ComputerSecureChannel) {
+          "OK"
+        }
+        else {
+          "BROKEN"
+        }
+      register: domain_trust_verify
+      changed_when: false
+      failed_when: "'OK' not in domain_trust_verify.stdout"

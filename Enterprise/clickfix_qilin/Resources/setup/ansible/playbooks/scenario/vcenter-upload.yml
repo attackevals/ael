@@ -1,0 +1,122 @@
+---
+# vcenter-upload.yml
+# Stream a vmdk from S3 to each range's ESXi datastore.
+#
+#   S3 ──aws s3 cp──> EC2 host ──ssh/cat──> ESXi datastore
+#
+# This is *much* faster than the ESXi UI's HTTPS upload because:
+#   - aws-cli does parallel multipart downloads from S3
+#   - the EC2 -> ESXi leg goes over virbr0 (virtual, same box)
+#   - we stream both legs together — no intermediate disk on EC2
+# Prereqs:
+#   - EC2 hosts have AWS creds (instance profile w/ s3:GetObject is cleanest)
+#   - autostart SSH key already deployed (run vcenter-host.yml first)
+#   - ESXi datastore directory exists (we'll mkdir it)
+
+- name: Upload vmdk from S3 to ESXi datastore on each range
+  hosts: linux_vcenter
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # ---- Caller overrides via -e ----------------------------------------
+    esxi_dest_file: "{{ hostvars[inventory_hostname].hostname | upper }}.vmdk"
+    esxi_dest_full: "/vmfs/volumes/{{ esxi_datastore }}/templates/{{ esxi_dest_file }}"  # # path under datastore root, e.g. templates/foo.vmdk
+
+#    esxi_dest_file: "26100.32230.260111-0550.lt_release_svc_refresh_SERVER_EVAL_x64FRE_en-us.iso"
+#    esxi_dest_full: "/vmfs/volumes/{{ esxi_datastore }}/isos/{{ esxi_dest_file }}"  # # path under datastore root, e.g. templates/foo.vmdk
+#    esxi_dest_file: "ubuntu-22.04.5-desktop-amd64.iso"
+#    esxi_dest_full: "/vmfs/volumes/{{ esxi_datastore }}/isos/{{ esxi_dest_file }}"  # # path under datastore root, e.g. templates/foo.vmdk
+#    vm_s3_key: "{{ esxi_dest_file }}"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  pre_tasks:
+    - name: Validate required vars
+      ansible.builtin.assert:
+        that:
+          - vm_s3_bucket | length > 0
+          - vm_s3_key | length > 0
+        fail_msg: "Pass valid values for vm_s3_bucket, vm_s3_key"
+  roles:
+    - awscli
+
+  tasks:
+
+    - name: Ensure ESXi destination directory exists
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            {{ esxi_root_user }}@{{ esxi_ip }}
+            mkdir -p {{ esxi_dest_full | dirname | quote }}
+      changed_when: false
+
+    - name: Skip if file already present at destination with same size
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        local_size=$(aws s3api head-object \
+                       --bucket "{{ vm_s3_bucket }}" --key "{{ vm_s3_key }}" \
+                       --query 'ContentLength' --output text)
+        remote_size=$(ssh -i {{ esxi_ssh_key }} -o BatchMode=yes \
+                          -o StrictHostKeyChecking=accept-new \
+                          -o UserKnownHostsFile={{ esxi_known_hosts }} \
+                          {{ esxi_root_user }}@{{ esxi_ip }} \
+                          "stat -c %s {{ esxi_dest_full | quote }} 2>/dev/null || echo 0")
+        if [ "$local_size" = "$remote_size" ]; then
+          echo SKIP_ALREADY_PRESENT
+        else
+          echo UPLOAD_NEEDED
+        fi
+      register: presence_check
+      changed_when: false
+
+    - name: Stream vmdk from S3 -> EC2 -> ESXi datastore
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        aws s3 cp "s3://{{ vm_s3_bucket }}/{{ vm_s3_key }}" - \
+          --quiet \
+          --cli-read-timeout 0 \
+          --cli-connect-timeout 0 \
+          | ssh -i {{ esxi_ssh_key }} \
+                -o BatchMode=yes \
+                -o StrictHostKeyChecking=accept-new \
+                -o UserKnownHostsFile={{ esxi_known_hosts }} \
+                -o ServerAliveInterval=30 \
+                {{ esxi_root_user }}@{{ esxi_ip }} \
+                "cat > {{ esxi_dest_full | quote }}"
+      when: "'UPLOAD_NEEDED' in presence_check.stdout"
+      register: upload_result
+      changed_when: upload_result.rc == 0
+
+    - name: Verify size on ESXi matches S3 object
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        local_size=$(aws s3api head-object \
+                       --bucket "{{ vm_s3_bucket }}" --key "{{ vm_s3_key }}" \
+                       --query 'ContentLength' --output text)
+        remote_size=$(ssh -i {{ esxi_ssh_key }} -o BatchMode=yes \
+                          -o StrictHostKeyChecking=accept-new \
+                          -o UserKnownHostsFile={{ esxi_known_hosts }} \
+                          {{ esxi_root_user }}@{{ esxi_ip }} \
+                          "stat -c %s {{ esxi_dest_full | quote }}")
+        if [ "$local_size" != "$remote_size" ]; then
+          echo "size mismatch: s3=$local_size esxi=$remote_size" >&2
+          exit 1
+        fi
+        echo "VERIFIED size=$remote_size"
+      register: verify_result
+      changed_when: false
+
+    - name: Show outcome
+      ansible.builtin.debug:
+        msg:
+          - "Source: s3://{{ vm_s3_bucket }}/{{ vm_s3_key }}"
+          - "Dest:   {{ esxi_ip }}:{{ esxi_dest_full }}"
+          - "{{ verify_result.stdout }}"

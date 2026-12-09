@@ -1,0 +1,189 @@
+---
+- name: Install Unbound DNS
+  hosts: dns
+  gather_facts: no
+  become: yes
+  vars_files:
+    - ../vars/dns_vars.yml
+    - ../vars/redirectors.yml
+    - ../vars/domain_vars_detections.yml
+    - ../vars/domain_vars_protections.yml
+  vars:
+    unbound_redirectors: "{{ redirectors.values() | list }}"
+
+    # common-zone.conf
+    common_dns_records:
+      - fqdn: "{{ domain_info_detections.ad_hostname }}.{{ domain_info_detections.dns_domain_name }}"
+        ip: "{{ domain_info_detections.ad_ip_addr }}"
+      - fqdn: "{{ domain_info_protections.ad_hostname }}.{{ domain_info_protections.dns_domain_name }}"
+        ip: "{{ domain_info_protections.ad_ip_addr }}"
+      - fqdn: "{{ dns_server_fqdn }}"
+        ip: "{{ dns_server_ip }}"
+      - fqdn: "{{ choco_fqdn }}"
+        ip: "{{ choco_ip }}"
+      - fqdn: "mail.unicorn.com"
+        ip: "{{ hostvars['postfix-srv1'].ansible_host }}"
+      - fqdn: "welc0metojurassicp4rk.org"
+        ip: "{{ hostvars['web-srv1'].ansible_host }}"
+      - fqdn: "itsadangeroust0goalon3.org"
+        ip: "{{ hostvars['web-srv2'].ansible_host }}"
+
+    # forward-zone.conf
+    domain_forwarders:
+      - "{{ domain_info_detections }}"
+      - "{{ domain_info_protections | default(omit) }}"
+
+    ## host -> mail server hostname
+    ## fqdn -> domain name (kingslanding)
+    ## ip   -> ip of mail server
+    # mail.conf
+    mail_records: >-
+      {{
+        [
+          (
+            {
+              "host": hostvars['detections-dmz-exchange-srv1'].ansible_host ~ '.' ~ hostvars['detections-addc-srv1'].domain_dns_domain_name,
+              "fqdn": hostvars['detections-addc-srv1'].domain_dns_domain_name,
+              "ip": hostvars['detections-dmz-exchange-srv1'].ansible_host
+            }
+            if 'detections-dmz-exchange-srv1' in hostvars
+            else None
+          ),
+
+          (
+            {
+              "host": hostvars['protections-dmz-exchange-srv1'].ansible_host ~ '.' ~ hostvars['protections-addc-srv1'].domain_dns_domain_name,
+              "fqdn": hostvars['protections-addc-srv1'].domain_dns_domain_name,
+              "ip": hostvars['protections-dmz-exchange-srv1'].ansible_host
+            }
+            if 'protections-dmz-exchange-srv1' in hostvars
+            else None
+          )
+
+        ] | select | list
+      }}
+
+  tasks:
+    - name: Ensure unattended-upgrades package is absent
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        state: absent
+        purge: true
+
+    - name: Ensure hostname and fqdn set in /etc/hosts
+      become: yes
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        line: "{{ dns_server_ip }} {{ dns_server_hostname }} {{ dns_server_fqdn }}"
+        state: present
+        create: yes
+
+    - name: Remove resolv dns config
+      ansible.builtin.file:
+        name: "/etc/resolv.conf"
+        state: absent
+
+    # dns server needs separate resolvable upstream configuration so it can forward requests and reach internet before configuration
+    - name: Copy resolv dns configuration specifically for dns server
+      template:
+        src: "../files/dns/resolv.conf.j2"
+        dest: "/etc/resolv.conf"
+        mode: '0644'
+        owner: root
+        group: root
+
+    - name: update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: apt install unbound
+      ansible.builtin.apt:
+        name:
+          - unbound
+          - iptables-persistent
+          - git
+          - etckeeper
+        state: present
+
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: "{{ dns_server_fqdn }}"
+        use: systemd
+
+    - name: Preserve hostname after reboots and destroys
+      lineinfile:
+        backup: yes
+        state: present
+        path: /etc/cloud/cloud.cfg
+        regexp: '^{{ item.search }}'
+        line: '{{ item.replace }}'
+      with_items:
+        - { search: 'preserve_hostname', replace: 'preserve_hostname: true' }
+
+    - name: Configure Unbound DNS common zones
+      template:
+        src: "../files/dns/common-zone.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/common-zone.conf
+
+    - name: Configure Unbound DNS access policy
+      template:
+        src: "../files/dns/access.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/access.conf
+
+    - name: Configure Unbound DNS base configuration
+      template:
+        src: "../files/dns/base.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/base.conf
+
+    - name: Configure Unbound DNS mail policy
+      template:
+        src: "../files/dns/mail.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/mail.conf
+
+    - name: Configure Unbound DNS AD domain forwarding zones
+      template:
+        src: "../files/dns/forward-zone.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/forward.conf
+
+    - name: Configure Unbound DNS A and PTR records for range
+      template:
+        src: "../files/dns/dns-records.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/dns-records.conf
+      vars:
+        records: "{{ dns_records }}"
+
+    - name: Configure Unbound DNS redirectors
+      template:
+        src: "../files/dns/redirect-zone.conf.j2"
+        dest: /etc/unbound/unbound.conf.d/redirect-{{ item.filename }}.conf
+      loop: "{{ unbound_redirectors }}"
+
+    - name: Remove qname default file
+      ansible.builtin.file:
+        path: /etc/unbound/unbound.conf.d/qname-minimization.conf
+        state: absent
+
+    - name: Remove dnssec config file
+      ansible.builtin.file:
+        path: /etc/unbound/unbound.conf.d/root-auto-trust-anchor-file.conf
+        state: absent
+
+    - name: Disable systemd resolved to avoid port conflict
+      systemd:
+        name: 'systemd-resolved'
+        state: stopped
+        enabled: no
+
+    - name: Start and enable unbound
+      ansible.builtin.systemd:
+        name: 'unbound'
+        state: started
+        enabled: yes
+        daemon_reload: yes
+
+    - name: restart unbound
+      ansible.builtin.systemd:
+        name: 'unbound'
+        state: restarted
+        enabled: yes
+        daemon_reload: yes

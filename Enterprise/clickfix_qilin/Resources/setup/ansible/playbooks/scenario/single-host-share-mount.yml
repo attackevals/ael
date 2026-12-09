@@ -1,0 +1,76 @@
+---
+######################
+# for any hosts that have the host variable run_once_commands defined, run that command once on that host
+- name: "Add persistent file share on any required hosts"
+  hosts: windows:&victim
+  gather_facts: yes
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_detections.yml
+    - ../vars/domain_vars_protections.yml
+  tags:
+    - localmount
+
+  tasks:
+#    - name: add persistent drive mount
+#      ansible.windows.win_shell: |
+#        New-PSDrive -Name "{{ item.drive_mount }}" -PSProvider FileSystem -Root "\\{{ item.file_server }}\{{ item.file_share }}" -Persist -Scope Global
+#      loop: "{{ mount_drive }}"
+#      when: mount_drive is defined
+#      vars:
+#        ansible_become: true
+#        ansible_become_method: runas
+#        ansible_become_user: "{{ domain_info.shortname }}\\{{ domain_info.exchange_admin_user }}"
+#        ansible_become_pass: "{{ domain_info.exchange_admin_pass }}"
+
+    - name: Add persistent drive mount
+      ansible.windows.win_shell: |
+        $drive = "{{ item.drive_mount }}:"
+        $remote = "\\{{ item.file_server }}\{{ item.file_share }}"
+
+        Write-Host "Removing old mapping if present: $drive"
+        cmd.exe /c "net use $drive /delete /y" 2>$null
+        $deleteExit = $LASTEXITCODE
+
+        Write-Host "Creating mapping: $drive -> $remote"
+        cmd.exe /c "net use $drive `"$remote`" /persistent:yes"
+        $createExit = $LASTEXITCODE
+
+        Write-Host "Create exit code: $createExit"
+
+        if ($createExit -ne 0) {
+          throw "Failed to map $drive to $remote"
+        }
+
+        Write-Host "Verification:"
+        cmd.exe /c "net use $drive"
+        Get-PSDrive -Name "{{ item.drive_mount }}" -ErrorAction SilentlyContinue
+        Test-Path "HKCU:\Network\{{ item.drive_mount }}"
+      loop: "{{ mount_drive }}"
+      when: mount_drive is defined
+      vars:
+        ansible_become: true
+        ansible_become_method: runas
+        ansible_become_user: "{{ domain_info.shortname }}\\{{ domain_info.exchange_admin_user }}"
+        ansible_become_pass: "{{ domain_info.exchange_admin_pass }}"
+
+    # net use reduces/eliminated stale drives
+    - name: Verify persistent drive mount
+      ansible.windows.win_shell: |
+        whoami
+        net use {{ item.drive_mount }}:
+        Get-PSDrive -Name "{{ item.drive_mount }}" -ErrorAction SilentlyContinue
+        Test-Path "HKCU:\Network\{{ item.drive_mount }}"
+      loop: "{{ mount_drive }}"
+      when: mount_drive is defined
+      register: drive_verify
+      changed_when: false
+      vars:
+        ansible_become: true
+        ansible_become_method: runas
+        ansible_become_user: "{{ domain_info.shortname }}\\{{ domain_info.exchange_admin_user }}"
+        ansible_become_pass: "{{ domain_info.exchange_admin_pass }}"
+
+    - name: Show drive verification
+      ansible.builtin.debug:
+        var: drive_verify.results

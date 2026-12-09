@@ -1,0 +1,39 @@
+---
+- name: Stage Spino desktop collection files
+  hosts: windows:&protections:&protections-win11-desk2
+  strategy: free
+  become: yes
+  gather_facts: yes
+  vars:
+    spino_staged_src_dir: "{{ playbook_dir }}/../files/spino-staged-files"
+    spino_desktop_dir: "C:\\Users\\asidhu\\Desktop"
+    spino_staged_dirs:
+      - "{{ spino_desktop_dir }}"
+    spino_staged_files:
+      - src: "project-notes.txt"
+        dest_dir: "{{ spino_desktop_dir }}"
+      - src: "desktop-reminder.txt"
+        dest_dir: "{{ spino_desktop_dir }}"
+      - src: "benefits-summary.docx"
+        dest_dir: "{{ spino_desktop_dir }}"
+      - src: "quarterly-review.docx"
+        dest_dir: "{{ spino_desktop_dir }}"
+      - src: "travel-receipt.pdf"
+        dest_dir: "{{ spino_desktop_dir }}"
+      - src: "vendor-invoice.pdf"
+        dest_dir: "{{ spino_desktop_dir }}"
+
+  tasks:
+    - name: Create directories for Spino staged files
+      ansible.windows.win_file:
+        path: "{{ item }}"
+        state: directory
+      loop: "{{ spino_staged_dirs }}"
+
+    - name: Copy Spino staged files
+      ansible.windows.win_copy:
+        src: "{{ spino_staged_src_dir }}/{{ item.src }}"
+        dest: "{{ item.dest_dir }}\\{{ item.src }}"
+      loop: "{{ spino_staged_files }}"
+      loop_control:
+        label: "{{ item.dest_dir }}\\{{ item.src }}"

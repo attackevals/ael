@@ -1,0 +1,15 @@
+
+{% for domain in domain_forwarders %}
+{% if domain.dns_domain_name is defined and domain.ad_ip_addr is defined %}
+
+forward-zone:
+    name: "{{ domain.dns_domain_name }}"
+    forward-addr: {{ domain.ad_ip_addr }}
+
+{% endif %}
+{% endfor %}
+
+forward-zone:
+    name: "."
+    forward-addr: {{ upstream_primary_dns_server_ip }}
+    forward-addr: {{ upstream_secondary_dns_server_ip }}

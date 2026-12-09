@@ -1,0 +1,118 @@
+{
+    "agent": {
+        "metrics_collection_interval": 10,
+        "region": "us-east-1",
+        "logfile": "/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log",
+        "debug": false
+    },
+    "metrics": {
+        "namespace": "CWAgentXGrafana",
+        "metrics_collected": {
+            "cpu": {
+                "resources": [
+                    "*"
+                ],
+                "measurement": [
+                    "cpu_usage_idle",
+                    "cpu_usage_guest",
+                    "cpu_usage_system",
+                    "cpu_usage_active",
+                    "cpu_usage_user"
+                ],
+                "totalcpu": true,
+                "metrics_collection_interval": 10,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "disk": {
+                "resources": [
+                    "*"
+                ],
+                "measurement": [
+                    {
+                        "name": "free",
+                        "rename": "DISK_FREE",
+                        "unit": "Gigabytes"
+                    },
+                    {
+                        "name": "total",
+                        "rename": "DISK_TOTAL",
+                        "unit": "Gigabytes"
+                    },
+                    {
+                        "name": "used",
+                        "rename": "DISK_USED",
+                        "unit": "Gigabytes"
+                    }
+                ],
+                "metrics_collection_interval": 60,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "diskio": {
+                "resources": [
+                    "*"
+                ],
+                "measurement": [
+                    "reads",
+                    "writes",
+                    "read_time",
+                    "write_time",
+                    "io_time"
+                ],
+                "metrics_collection_interval": 60,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "mem": {
+                "measurement": [
+                    "mem_available_percent",
+                    "mem_free",
+                    "mem_inactive",
+                    "mem_used",
+                    "mem_cached",
+                    "mem_total"
+                ],
+                "metrics_collection_interval": 10,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "net": {
+                "resources": [
+                    "*"
+                ],
+                "measurement": [
+                    "net_bytes_sent",
+                    "net_bytes_recv",
+                    "net_drop_in",
+                    "net_drop_out"
+                ],
+                "metrics_collection_interval": 60,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "netstat": {
+                "measurement": [
+                    "tcp_established",
+                    "tcp_syn_sent",
+                    "tcp_close"
+                ],
+                "metrics_collection_interval": 60,
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            }
+        }
+    }
+}

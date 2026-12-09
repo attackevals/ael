@@ -1,0 +1,72 @@
+---
+# PowerShell logging configuration for blue team runs using Group Policy
+
+- name: Create PowerShell logging directory on domain controller
+  win_file:
+    path: C:\PSLogging
+    state: directory
+  when: inventory_hostname in groups[domain_controller_group_name]
+
+- name: Create PowerShell logging GPO
+  win_shell: |
+    Import-Module GroupPolicy
+    $GPOName = "PowerShell Logging - Blue Team"
+
+    # Check if GPO already exists
+    $GPO = Get-GPO -Name $GPOName -ErrorAction SilentlyContinue
+
+    if (-not $GPO) {
+      # Create new GPO
+      $GPO = New-GPO -Name $GPOName -Comment "PowerShell logging settings for blue team runs"
+    }
+
+    # Configure PowerShell Script Block Logging
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging" -ValueName "EnableScriptBlockLogging" -Type DWORD -Value 1
+
+    # Configure PowerShell Module Logging
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ModuleLogging" -ValueName "EnableModuleLogging" -Type DWORD -Value 1
+
+    # Configure PowerShell Transcription
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription" -ValueName "EnableTranscripting" -Type DWORD -Value 1
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription" -ValueName "OutputDirectory" -Type String -Value "C:\PSLogging"
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Transcription" -ValueName "EnableInvocationHeader" -Type DWORD -Value 1
+
+    # Create directory creation script
+    $ScriptContent = @'
+    if (-not (Test-Path "C:\PSLogging")) {
+      New-Item -Path "C:\PSLogging" -ItemType Directory -Force
+    }
+    New-Item -Path "C:\PSLogging\ps_logging_enabled.flag" -ItemType File -Force
+    '@
+
+    # Add startup script to GPO
+    $ScriptPath = "$env:WINDIR\SYSVOL\domain\Policies\{$($GPO.Id.ToString())}\Machine\Scripts\Startup"
+    New-Item -Path $ScriptPath -ItemType Directory -Force -ErrorAction SilentlyContinue
+    Set-Content -Path "$ScriptPath\CreatePSLoggingDir.ps1" -Value $ScriptContent
+
+    # Configure startup script in GPO
+    Set-GPRegistryValue -Name $GPOName -Key "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy\Scripts\Startup" -ValueName "0PowerShellLogging" -Type String -Value "CreatePSLoggingDir.ps1"
+
+    # Link GPO to domain
+    $Domain = Get-ADDomain
+    New-GPLink -Name $GPOName -Target $Domain.DistinguishedName -LinkEnabled Yes
+
+    Write-Output "PowerShell Logging GPO created and linked to domain"
+  register: gpo_result
+  when: inventory_hostname in groups[domain_controller_group_name]
+
+- name: Display GPO creation result
+  debug:
+    var: gpo_result.stdout_lines
+  when: inventory_hostname in groups[domain_controller_group_name]
+
+- name: Force Group Policy update on all domain computers
+  win_shell: |
+    Invoke-GPUpdate -Force -Computer $env:COMPUTERNAME
+  register: gpupdate_result
+  when: inventory_hostname in groups[domain_controller_group_name]
+
+- name: Display GPUpdate result
+  debug:
+    var: gpupdate_result.stdout_lines
+  when: inventory_hostname in groups[domain_controller_group_name]

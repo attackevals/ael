@@ -1,0 +1,27 @@
+---
+- name: Dante-Server Configuration for Redirector 4
+  hosts: redirect-srv4
+  gather_facts: yes
+  become: yes
+  vars_files:
+    - ../vars/redirectors.yml
+
+  tasks:
+    - name: Install dante-server
+      ansible.builtin.apt:
+        name: dante-server
+        state: present
+        update_cache: yes
+
+    - name: Configure dante-server
+      template:
+        src: ../files/redirectors/redirector4-danted.conf.j2
+        dest: /etc/danted.conf
+        mode: '0644'
+        owner: root
+        group: root
+
+    - name: Restart dante-server
+      ansible.builtin.service:
+        name: danted
+        state: restarted

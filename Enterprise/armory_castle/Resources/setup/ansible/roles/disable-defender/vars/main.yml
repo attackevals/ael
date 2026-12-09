@@ -1,0 +1,107 @@
+---
+
+registry_keys:
+  - name: MaintenanceDisabled
+    path: HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule
+    type: dword
+    data: 1
+  - name: DisableNotifications
+    path: HKLM:\SOFTWARE\Microsoft\Windows Defender Security Center\Notifications
+    type: dword
+    data: 1
+  - name: DisableEnhancedNotifications
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender Security Center\Notifications
+    type: dword
+    data: 1
+  - name: Enabled
+    path: HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance
+    type: dword
+    data: 0
+  - name: AllowFastServiceStartup
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender
+    type: dword
+    data: 0
+  - name: DisableAntiSpyware
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender
+    type: dword
+    data: 1
+  - name: DisableAntiVirus
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender
+    type: dword
+    data: 1
+  - name: DisableSpecialRunningModes
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender
+    type: dword
+    data: 1
+  - name: ServiceKeepAlive
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender
+    type: dword
+    data: 0
+  - name: MpEnablePus
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\MpEngine
+    type: dword
+    data: 0
+  - name: DisableBehaviorMonitoring
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableIOAVProtection
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableOnAccessProtection
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableRealtimeMonitoring
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableRoutinelyTakingAction
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableScanOnRealtimeEnable
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Real-Time Protection
+    type: dword
+    data: 1
+  - name: DisableEnhancedNotifications
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\Reporting
+    type: dword
+    data: 1
+  - name: DisableBlockAtFirstSeen
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\SpyNet
+    type: dword
+    data: 1
+  - name: SpynetReporting
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\SpyNet
+    type: dword
+    data: 0
+  - name: SubmitSamplesConsent
+    path: HKLM:\SOFTWARE\Policies\Microsoft\Windows Defender\SpyNet
+    type: dword
+    data: 2
+  - name: Start
+    path: HKLM:\System\CurrentControlSet\Control\WMI\Autologger\DefenderApiLogger
+    type: dword
+    data: 0
+  - name: SubmitSamplesConsent
+    path: HKLM:\System\CurrentControlSet\Control\WMI\Autologger\DefenderAuditLogger
+    type: dword
+    data: 0
+  - name: Start
+    path: HKLM:\System\CurrentControlSet\Services\WdFilter
+    type: dword
+    data: 4
+  - name: Start
+    path: HKLM:\System\CurrentControlSet\Services\WdNisDrv
+    type: dword
+    data: 4
+  - name: Start
+    path: HKLM:\System\CurrentControlSet\Services\WdNisSvc
+    type: dword
+    data: 4
+  - name: Start
+    path: HKLM:\System\CurrentControlSet\Services\WinDefend
+    type: dword
+    data: 4

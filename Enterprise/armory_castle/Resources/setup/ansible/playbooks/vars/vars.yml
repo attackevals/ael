@@ -1,0 +1,54 @@
+---
+# overall configs
+evals_round_lower: "{{ evals_cycle | lower }}"
+evals_round_upper: "{{ evals_cycle | upper }}"
+
+aws_resources:
+  s3_bucket: evals-artifacts-storage
+  aws_deployed_region: "us-east-1"
+  c2_server: c2/evalsC2server-latest.zip
+  exchange_iso: isos/ExchangeServer2019-x64-CU9.ISO
+  exchange_prereq_complete_file: "exchange_prereq_complete.txt"
+  exchange_local_iso_dir: "C:/deploy"
+  report_upload_bucket: "evals-artifacts-storage"
+  aws_s3_report_prefix: "reports/{{ evals_round_lower }}dev"
+
+preflights:
+  validation_ssh_private_key_path: "/opt/validation/"
+  validation_ssh_private_key_filename: "aws1"
+  venv_dir: "/opt/validation/venv"
+  user: "preflights_user"
+  requirements_file: "preflights/venv-requirements.txt"
+  base_dir: "/opt/validation"
+
+# blue team lab info
+blue_vars:
+  splunk_server_ip: "splunk.attackevals.org"
+  splunk_hec_tokens:
+    airbyte: "b33d4be3-01a2-4e00-b416-e20ab31abe48"
+    authentik: "cc49469d-874a-494d-9c59-ea2f7aeaad52"
+    guacamole: "8c97b891-e597-493e-ac6e-b6474f33e292"
+    wekan: "3d4c058b-c1b3-480a-9bd8-a4741d583027"
+  user_seed_file:
+    USERNAME: "splunk"
+    PASSWORD: "splunk123!"
+
+app_configuration:
+  guac_fqdn: "guac.islanublar.net"
+  authentik_fqdn: "sso.islanublar.net"
+  gitlab_fqdn: "gitlab.islanublar.net"
+  portainer_admin_password: "Agility-Zoom-Pyromania-March"
+  guac_postgres_password: "Device-Reshuffle-Bullfight-Chummy"
+  authentik_port: "443"
+  guac_port: "443"
+
+authentik:
+  site: sso
+  version: "2024.10.1"
+  postgres_user: "authentik"
+  postgres_db: "authentik"
+  secret_key: "Trustful-Improvise-Extradite-Pucker"
+  postgres_password: "Calibrate-Keg-Harmless-Chemist"
+  admin_password: "Crummy-Suspect-Retention-Shuffling"
+  admin_token: "Drench-Flap-Profile-Vest"
+  port: "443"

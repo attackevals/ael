@@ -1,0 +1,332 @@
+---
+- name: Check domain join health for all range hosts
+  hosts: all
+  gather_facts: true
+  become: false
+  tasks:
+    - name: Skip AD domain controllers
+      ansible.builtin.meta: end_host
+      when: "'windows_domain_controllers' in group_names"
+
+    - name: Determine if host is expected to be domain joined
+      ansible.builtin.set_fact:
+        host_expected_domain_join: "{{ 'domain_detections' in group_names or 'domain_protections' in group_names }}"
+
+    - name: Mark non-domain hosts as ok
+      ansible.builtin.set_fact:
+        domain_health:
+          host: "{{ inventory_hostname }}"
+          os_family: "{{ ansible_facts['os_family'] | default('unknown') }}"
+          health: "ok"
+          reason: "Not expected to be domain joined"
+      when: not host_expected_domain_join | bool or 'red' in group_names or 'red_jumpbox' in group_names
+
+    - name: End host for non-domain hosts
+      ansible.builtin.meta: end_host
+      when: not host_expected_domain_join | bool or 'red' in group_names or 'red_jumpbox' in group_names
+
+    - name: Gather domain health info - Windows
+      when: ansible_facts['os_family'] == 'Windows'
+      block:
+        - name: Get Windows domain membership
+          ansible.windows.win_shell: |
+            $dm = Get-WmiObject -Class Win32_ComputerSystem
+            Write-Output "Domain=$($dm.Domain)"
+            Write-Output "PartOfDomain=$($dm.PartOfDomain)"
+            Write-Output "Workgroup=$($dm.Workgroup)"
+          register: win_domain_info
+          changed_when: false
+
+        - name: Extract domain name
+          ansible.builtin.set_fact:
+            win_domain_name: "{{ (win_domain_info.stdout_lines | select('match','^Domain=') | first | default('') | regex_replace('^Domain=','')) }}"
+
+        - name: Extract part-of-domain flag
+          ansible.builtin.set_fact:
+            win_part_of_domain: "{{ (win_domain_info.stdout_lines | select('match','^PartOfDomain=') | first | default('') | regex_replace('^PartOfDomain=','')) }}"
+
+        - name: Test DC reachability
+          ansible.windows.win_shell: |
+            nltest /dsgetdc:{{ win_domain_name }}
+          register: win_dc_test
+          changed_when: false
+          failed_when: false
+          when: win_part_of_domain | default('') == 'True'
+
+        - name: Test secure channel
+          ansible.windows.win_shell: |
+            if (Test-ComputerSecureChannel) {
+              "OK"
+            } else {
+              "BROKEN"
+            }
+          register: win_sc_test
+          changed_when: false
+          failed_when: false
+          when: win_part_of_domain | default('') == 'True'
+
+        - name: Evaluate DC reachability and secure channel results
+          ansible.builtin.set_fact:
+            win_dc_reachable: "{{ (win_dc_test | default({})).rc | default(-1) == 0 }}"
+            win_secure_channel_ok: "{{ (win_sc_test | default({})).rc | default(-1) == 0 and (win_sc_test | default({})).stdout | default('') | trim == 'OK' }}"
+
+        - name: Set Windows health facts
+          ansible.builtin.set_fact:
+            domain_health:
+              host: "{{ inventory_hostname }}"
+              os_family: "{{ ansible_facts['os_family'] }}"
+              domain: "{{ win_domain_name | default('') }}"
+              part_of_domain: "{{ win_part_of_domain | default('') }}"
+              dc_reachable: "{{ win_dc_reachable }}"
+              secure_channel_ok: "{{ win_secure_channel_ok }}"
+              health: >-
+                {{ 'skipped' if win_part_of_domain | default('') != 'True'
+                   else 'ok' if win_dc_reachable and win_secure_channel_ok
+                   else 'warning' }}
+              reason: >-
+                {{ 'Not domain-joined' if win_part_of_domain | default('') != 'True' else ([
+                  'DC unreachable' if not win_dc_reachable else '',
+                  'Secure channel broken' if not win_secure_channel_ok else ''
+                ] | select() | join('; ')) }}
+      rescue:
+        - name: Set Windows health facts on error
+          ansible.builtin.set_fact:
+            domain_health:
+              host: "{{ inventory_hostname }}"
+              os_family: "{{ ansible_facts['os_family'] }}"
+              domain: "{{ win_domain_name | default('') }}"
+              part_of_domain: ""
+              dc_reachable: false
+              secure_channel_ok: false
+              health: "error"
+              reason: "Check failed with exception"
+
+    - name: Gather domain health info - Linux
+      when: ansible_facts['os_family'] == 'Debian' or ansible_facts['os_family'] == 'RedHat'
+      block:
+        - name: Check realm list
+          ansible.builtin.shell: realm list --name-only
+          register: realm_list
+          changed_when: false
+          failed_when: false
+          become: true
+
+        - name: Extract realm name
+          ansible.builtin.set_fact:
+            linux_realm_name: "{{ realm_list.stdout_lines | first | default('') | trim }}"
+
+        - name: Check SSSD status
+          ansible.builtin.service_facts:
+          changed_when: false
+
+        - name: Test SSSD domain status
+          ansible.builtin.shell: "sssctl domain-status {{ linux_realm_name }} --online"
+          register: sssd_domain_status
+          changed_when: false
+          failed_when: false
+          become: true
+          when: linux_realm_name != ''
+
+        - name: Test NSS lookup
+          ansible.builtin.command: getent passwd root
+          register: nss_test
+          changed_when: false
+          failed_when: false
+
+        - name: Set Linux health facts
+          ansible.builtin.set_fact:
+            domain_health:
+              host: "{{ inventory_hostname }}"
+              os_family: "{{ ansible_facts['os_family'] }}"
+              realm: "{{ linux_realm_name | default('') }}"
+              sssd_active: "{{ services is defined and 'sssd.service' in services and services['sssd.service'].state == 'running' }}"
+              sssd_online: "{{ (sssd_domain_status | default({})).rc | default(-1) == 0 and 'Online status: Online' in (sssd_domain_status | default({})).stdout | default('') }}"
+              nss_ok: "{{ (nss_test | default({})).rc | default(-1) == 0 }}"
+              health: "{{ 'ok' if (sssd_domain_status | default({})).rc | default(-1) == 0 and 'Online status: Online' in (sssd_domain_status | default({})).stdout | default('') else 'warning' }}"
+              reason: >-
+                {{ [
+                  'No realm found' if (linux_realm_name | default('')) == '' else '',
+                  'SSSD inactive' if not (services is defined and 'sssd.service' in services and services['sssd.service'].state == 'running') else '',
+                  'SSSD offline' if not ((sssd_domain_status | default({})).rc | default(-1) == 0 and 'Online status: Online' in (sssd_domain_status | default({})).stdout | default('')) else '',
+                  'NSS lookup failed' if not ((nss_test | default({})).rc | default(-1) == 0) else ''
+                ] | select() | join('; ') }}
+      rescue:
+        - name: Set Linux health facts on error
+          ansible.builtin.set_fact:
+            domain_health:
+              host: "{{ inventory_hostname }}"
+              os_family: "{{ ansible_facts['os_family'] }}"
+              realm: "{{ linux_realm_name | default('') }}"
+              sssd_active: false
+              sssd_online: false
+              nss_ok: false
+              health: "error"
+              reason: "Check failed with exception"
+
+    - name: Gather domain health info - macOS stub
+      ansible.builtin.set_fact:
+        domain_health:
+          host: "{{ inventory_hostname }}"
+          os_family: "{{ ansible_facts['os_family'] }}"
+          domain: "unknown"
+          health: "skipped"
+          reason: "macOS not implemented"
+      when: ansible_facts['os_family'] == 'Darwin'
+
+    - name: Ensure domain_health is defined for unsupported hosts
+      ansible.builtin.set_fact:
+        domain_health:
+          host: "{{ inventory_hostname }}"
+          os_family: "{{ ansible_facts['os_family'] | default('unknown') }}"
+          health: "skipped"
+          reason: "Unsupported OS"
+      when: domain_health is not defined
+
+- name: Check nested vCenter VM domain health via SSH hop
+  hosts: linux_vcenter
+  gather_facts: false
+  become: false
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    vcenter_ssh_key: "{{ autostart_user_home }}/.ssh/vcenter_sshfs"
+    vcenter_known_hosts: "{{ autostart_user_home }}/.ssh/vcenter_known_hosts"
+    vcenter_ssh_cmd: >-
+      ssh -i {{ vcenter_ssh_key }}
+      -o BatchMode=yes
+      -o StrictHostKeyChecking=accept-new
+      -o UserKnownHostsFile={{ vcenter_known_hosts }}
+      -o ConnectTimeout=10
+      {{ vcenter_root_user }}@{{ vcenter_ip }}
+  tasks:
+    - name: Check vCenter VM domain health via SSH hop
+      block:
+        - name: Check vCenter VM SSH reachable
+          become_user: "{{ autostart_user }}"
+          ansible.builtin.command: "{{ vcenter_ssh_cmd }} 'echo ok'"
+          register: vcenter_ssh_test
+          changed_when: false
+          failed_when: false
+
+        - name: Check Likewise domainjoin-cli exists on vCenter VM
+          become_user: "{{ autostart_user }}"
+          ansible.builtin.command: "{{ vcenter_ssh_cmd }} 'test -x /opt/likewise/bin/domainjoin-cli && echo exists || echo missing'"
+          register: vcenter_likewise_check
+          changed_when: false
+          failed_when: false
+          when: vcenter_ssh_test.rc == 0
+
+        - name: Query Likewise domain membership on vCenter VM
+          become_user: "{{ autostart_user }}"
+          ansible.builtin.shell: "{{ vcenter_ssh_cmd }} '/opt/likewise/bin/domainjoin-cli query'"
+          register: vcenter_likewise_query
+          changed_when: false
+          failed_when: false
+          when: vcenter_ssh_test.rc == 0 and vcenter_likewise_check.stdout is defined and 'exists' in vcenter_likewise_check.stdout
+
+        - name: Parse Likewise query output
+          ansible.builtin.set_fact:
+            vcenter_likewise_domain: "{{ (vcenter_likewise_query.stdout_lines | select('match','^Domain =') | first | default('') | regex_replace('^Domain = ','') ) | default('') }}"
+          when: vcenter_ssh_test.rc == 0 and vcenter_likewise_check.stdout is defined and 'exists' in vcenter_likewise_check.stdout
+
+        - name: Set vCenter health fact
+          ansible.builtin.set_fact:
+            vcenter_domain_health:
+              host: "{{ inventory_hostname }}->vcenter"
+              os_family: "Linux"
+              realm: "{{ vcenter_likewise_domain | default('') }}"
+              ssh_reachable: "{{ (vcenter_ssh_test | default({})).rc | default(-1) == 0 }}"
+              likewise_ok: "{{ (vcenter_likewise_query | default({})).rc | default(-1) == 0 and (vcenter_likewise_domain | default('')) != '' }}"
+              health: "{{ 'ok' if (vcenter_ssh_test | default({})).rc | default(-1) == 0 and (vcenter_likewise_query | default({})).rc | default(-1) == 0 and (vcenter_likewise_domain | default('')) != '' else 'warning' }}"
+              reason: >-
+                {{ [
+                  'SSH unreachable' if not ((vcenter_ssh_test | default({})).rc | default(-1) == 0) else '',
+                  'Likewise query failed' if not ((vcenter_likewise_query | default({})).rc | default(-1) == 0) else '',
+                  'No domain reported' if (vcenter_likewise_domain | default('')) == '' else ''
+                ] | select() | join('; ') }}
+          when: (vcenter_ssh_test | default({})).rc | default(-1) == 0
+      rescue:
+        - name: Set vCenter health fact on error
+          ansible.builtin.set_fact:
+            vcenter_domain_health:
+              host: "{{ inventory_hostname }}->vcenter"
+              os_family: "Linux"
+              realm: ""
+              ssh_reachable: false
+              likewise_ok: false
+              health: "error"
+              reason: "Check failed with exception"
+
+    - name: Ensure vCenter domain_health is defined
+      ansible.builtin.set_fact:
+        vcenter_domain_health:
+          host: "{{ inventory_hostname }}->vcenter"
+          os_family: "Linux"
+          realm: ""
+          ssh_reachable: false
+          likewise_ok: false
+          health: "{{ 'error' if (vcenter_ssh_test | default({})).rc | default(-1) != 0 else 'skipped' }}"
+          reason: "{{ 'SSH to vCenter unreachable' if (vcenter_ssh_test | default({})).rc | default(-1) != 0 else 'No Likewise data' }}"
+      when: vcenter_domain_health is not defined
+
+- name: Report unified domain health summary
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Prepare raw results from hostvars
+      ansible.builtin.set_fact:
+        raw_health_results: >-
+          {{ (
+            (groups['all'] | default([]) | map('extract', hostvars, 'domain_health') | select('defined') | list)
+            + (groups['linux_vcenter'] | default([]) | map('extract', hostvars, 'vcenter_domain_health') | select('defined') | list)
+          ) }}
+
+    - name: Identify hosts with no domain_health fact (unreachable or facts never gathered)
+      ansible.builtin.set_fact:
+        unreachable_health_hosts: >-
+          {{ (groups['all'] | default([]))
+             | difference(groups['windows_domain_controllers'] | default([]))
+             | difference(raw_health_results | map(attribute='host') | list) }}
+
+    - name: Append synthesized entries for unreachable hosts
+      ansible.builtin.set_fact:
+        raw_health_results: "{{ raw_health_results + [{'host': item, 'os_family': hostvars[item].get('ansible_facts', {}).get('os_family', 'unknown'), 'health': 'error', 'reason': 'Host unreachable or facts not gathered'}] }}"
+      loop: "{{ unreachable_health_hosts }}"
+
+    - name: Sort combined results
+      ansible.builtin.set_fact:
+        sorted_health_results: "{{ raw_health_results | sort(attribute='host') }}"
+
+    - name: Print summary title
+      ansible.builtin.debug:
+        msg: "Domain Join Health Summary for range {{ range_name | default('unknown') }}"
+
+    - name: Build summary table
+      ansible.builtin.debug:
+        msg: |
+          {% set header = 'HOST' + ' ' * 36 + 'OS FAMILY' + ' ' * 4 + 'DOMAIN/REALM' + ' ' * 18 + 'HEALTH' + ' ' * 6 + 'REASON' %}
+          {{ header }}
+          {{ '-' * 130 }}
+          {% for h in sorted_health_results %}
+          {{ "%-40s %-12s %-30s %-8s %-40s" | format(h.host, h.os_family, h.domain | default(h.realm | default('')), h.health, h.reason | default('')) }}
+          {% endfor %}
+
+    - name: Print failures title
+      ansible.builtin.debug:
+        msg: "Health failures / warnings for range {{ range_name | default('unknown') }}"
+
+    - name: Summarize failures
+      ansible.builtin.debug:
+        msg: |
+          {% set failures = sorted_health_results | selectattr('health','ne','ok') | list %}
+          {% if failures | length == 0 %}
+          All hosts healthy.
+          {% else %}
+          {% set header = 'HOST' + ' ' * 36 + 'OS FAMILY' + ' ' * 4 + 'DOMAIN/REALM' + ' ' * 18 + 'HEALTH' + ' ' * 6 + 'REASON' %}
+          {{ header }}
+          {{ '-' * 130 }}
+          {% for h in failures %}
+          {{ "%-40s %-12s %-30s %-8s %-40s" | format(h.host, h.os_family, h.domain | default(h.realm | default('')), h.health, h.reason | default('')) }}
+          {% endfor %}
+          Total non-ok: {{ failures | length }} / {{ sorted_health_results | length }}
+          {% endif %}

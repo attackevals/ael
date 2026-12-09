@@ -1,0 +1,77 @@
+---
+# Required variables:
+# - deploy_dir: Directory for GPO deployment
+# - gpo_src_dir: Source directory for GPO files
+# - gpo_dst_dir: Destination directory for GPO files
+# - evals_range: Evaluation range identifier
+# - domain_shortname: Domain short name
+# - domain_tld: Domain top-level domain
+
+- name: Verify package hashes before deployment
+  delegate_to: localhost
+  run_once: true
+  shell: |
+    cd ../files/windows
+    sha256sum -c hashes.txt
+  args:
+    chdir: "{{ playbook_dir }}"
+  tags: offline
+
+- name: "Create directory for gpo setup files: {{ deploy_dir }}"
+  ansible.windows.win_file:
+    path: "{{ deploy_dir }}"
+    state: directory
+
+- name: Create NuGet provider directory
+  ansible.windows.win_file:
+    path: 'C:\Program Files\PackageManagement\ProviderAssemblies\NuGet\{{ nuget_version }}'
+    state: directory
+  tags: offline
+
+- name: Copy NuGet provider DLL
+  ansible.windows.win_copy:
+    src: ../files/windows/nuget/{{ nuget_version }}/Microsoft.PackageManagement.NuGetProvider.dll
+    dest: 'C:\Program Files\PackageManagement\ProviderAssemblies\NuGet\{{ nuget_version }}\Microsoft.PackageManagement.NuGetProvider.dll'
+  tags: offline
+
+- name: Copy GPOTools archive
+  ansible.windows.win_copy:
+    src: ../files/windows/modules/GPOTools-{{ gpotools_version }}.zip
+    dest: "{{ deploy_dir }}/GPOTools.zip"
+  tags: offline
+
+- name: Extract GPOTools module
+  community.windows.win_unzip:
+    src: "{{ deploy_dir }}/GPOTools.zip"
+    dest: 'C:\Program Files\WindowsPowerShell\Modules'
+    creates: 'C:\Program Files\WindowsPowerShell\Modules\GPOTools'
+  tags: offline
+
+- name: Verify module installation
+  ansible.windows.win_shell: |
+    Get-Module -ListAvailable GPOTools
+  tags: offline
+
+- name: "Copy gpo folder to DC: {{ gpo_src_dir }}"
+  ansible.windows.win_copy:
+    src: "{{ gpo_src_dir }}"
+    dest: "{{ deploy_dir }}"
+
+- name: "Restore GPO policies in: {{ gpo_dst_dir }}"
+  win_shell: Restore-GptPolicy -Path "{{ gpo_dst_dir }}"
+
+# links directly to domain are not backed up/restored by gpotools, so manually link them
+- name: Link GPO policies
+  win_shell: |
+    New-GPLink -Name "{{ evals_round_upper }}-File Print Sharing" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+    New-GPLink -Name "{{ evals_round_upper }}-GP1" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+    New-GPLink -Name "{{ evals_round_upper }}-GP2" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+    New-GPLink -Name "{{ evals_round_upper }}-GP3" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+    New-GPLink -Name "{{ evals_round_upper }}-GP4" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+    New-GPLink -Name "{{ evals_round_upper }}-GP5" -Target "dc={{ domain_shortname }},dc={{ domain_tld }}"
+  ignore_errors: yes
+
+- name: Cleanup
+  ansible.windows.win_file:
+    path: "{{ deploy_dir }}"
+    state: absent

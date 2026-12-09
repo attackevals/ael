@@ -1,0 +1,38 @@
+---
+# Required variables:
+# - choco_mirror_url: URL for the Chocolatey mirror
+- name: Check if Chocolatey install is valid
+  ansible.windows.win_stat:
+    path: C:\ProgramData\chocolatey\bin\choco.exe
+  register: choco_exe
+
+- name: Check if Chocolatey directory exists
+  ansible.windows.win_stat:
+    path: C:\ProgramData\chocolatey
+  register: choco_dir
+
+- name: Remove corrupt/partial Chocolatey installation
+  ansible.windows.win_file:
+    path: C:\ProgramData\chocolatey
+    state: absent
+  when:
+    - choco_dir.stat.exists
+    - not choco_exe.stat.exists
+
+- name: Install chocolatey
+  chocolatey.chocolatey.win_chocolatey:
+    name:
+      - chocolatey
+    state: present
+    ignore_checksums: yes
+
+- name: Remove the default public source
+  chocolatey.chocolatey.win_chocolatey_source:
+    name: chocolatey
+    state: absent
+
+- name: Add new internal source
+  chocolatey.chocolatey.win_chocolatey_source:
+    name: nexus
+    state: present
+    source: "{{ choco_mirror_url }}"

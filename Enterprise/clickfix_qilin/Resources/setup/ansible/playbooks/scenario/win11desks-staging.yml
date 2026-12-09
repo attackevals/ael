@@ -1,0 +1,113 @@
+---
+# Stage a random subset of benign ransomware-decoy files into each user's
+# Desktop and Documents folders, so detection/protection rules have something
+# to trip over.
+#
+# Run:  ansible-playbook -i inventory.yml stage-ransomware-files.yml
+#
+# staged_user is read from host_vars/<host>.yml. The subset size is chosen per
+# host between min_files and max_files. Selection is seeded on inventory_hostname
+# so each host gets a distinct but reproducible set (reruns pick the same files,
+# keeping the play idempotent). Drop the `seed=...` args below to reshuffle on
+# every run instead.
+
+- name: Stage a random subset of ransomware decoy files on Windows workstations
+  hosts: windows_desktops
+  gather_facts: false
+
+  vars:
+    staged_files_src: "../files/ransomware-staged-files"
+    target_subdirs:
+      - Desktop
+      - Documents
+    # How many decoy files each host receives (clamped to what's available).
+    min_files: 5
+    max_files: 12
+
+  tasks:
+    - name: Fail early if staged_user is not defined for this host
+      ansible.builtin.assert:
+        that:
+          - staged_user is defined
+          - staged_user | length > 0
+        fail_msg: "staged_user must be set for {{ inventory_hostname }} in host_vars."
+
+    - name: Enumerate available staged files on the control node
+      ansible.builtin.set_fact:
+        all_staged_files: "{{ query('fileglob', staged_files_src ~ '/*') | sort }}"
+
+    - name: Assert source files were found
+      ansible.builtin.assert:
+        that: all_staged_files | length > 0
+        fail_msg: "No files found in {{ staged_files_src }}."
+
+    - name: Decide how many files this host gets (clamped to available count)
+      ansible.builtin.set_fact:
+        subset_count: >-
+          {{ range(
+               [min_files, all_staged_files | length] | min,
+               ([max_files, all_staged_files | length] | min) + 1
+             ) | list | random(seed=inventory_hostname ~ '-count') }}
+
+    - name: Pick a random subset for Documents
+      ansible.builtin.set_fact:
+        staged_subset_documents: "{{ (all_staged_files | shuffle(seed=inventory_hostname ~ 'documents'))[0:subset_count | int] }}"
+
+    - name: Pick a random subset for Desktop
+      ansible.builtin.set_fact:
+        staged_subset_desktop: "{{ (all_staged_files | shuffle(seed=inventory_hostname ~ 'desktop'))[0:subset_count | int] }}"
+
+    - name: Ensure target directories exist
+      ansible.windows.win_file:
+        path: 'C:\Users\{{ staged_user }}\{{ item }}'
+        state: directory
+      loop: "{{ target_subdirs }}"
+
+    - name: Find all files in Documents
+      ansible.windows.win_find:
+        paths: 'C:\Users\{{ staged_user }}\Documents'
+        recurse: true
+        file_type: file
+      register: docs_files
+
+    - name: Remove found files
+      ansible.windows.win_file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ docs_files.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    - name: Find all files in Desktop
+      ansible.windows.win_find:
+        paths: 'C:\Users\{{ staged_user }}\Desktop'
+        recurse: true
+        file_type: file
+      register: desk_files
+
+    - name: Remove found files
+      ansible.windows.win_file:
+        path: "{{ item.path }}"
+        state: absent
+      loop: "{{ desk_files.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    - name: Copy the random subset into Documents
+      ansible.windows.win_copy:
+        src: "{{ item }}"
+        dest: 'C:\Users\{{ staged_user }}\Documents\'
+      loop: "{{ staged_subset_documents }}"
+
+    - name: Copy the random subset into Desktop
+      ansible.windows.win_copy:
+        src: "{{ item }}"
+        dest: 'C:\Users\{{ staged_user }}\Desktop\'
+      loop: "{{ staged_subset_desktop }}"
+
+    - name: Report what was staged
+      ansible.builtin.debug:
+        msg: >-
+          {{ inventory_hostname }} ({{ staged_user }}): staged
+          {{ staged_subset_documents | length }}, {{ staged_subset_desktop | length }} file(s) into Documents, Desktop -
+          {{ staged_subset_documents | map('basename') | list | join(', ') }} and {{ staged_subset_desktop | map('basename') | list | join(', ') }}

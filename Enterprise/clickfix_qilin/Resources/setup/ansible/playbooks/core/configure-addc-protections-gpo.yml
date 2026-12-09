@@ -1,0 +1,31 @@
+---
+- name: "Configure Protections RANGE Windows Domain Controller GPO"
+  hosts: protections-addc-srv1
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars.yml
+    - ../vars/domain_vars_protections.yml
+    - ../vars/vars.yml
+  tags:
+    - addc
+    - gpo
+    - protections
+  pre_tasks:
+    - name: Check protections hosts
+      meta: end_play
+      when: "'protections' not in groups or groups['protections'] | length == 0"
+
+  tasks:
+    - ansible.builtin.include_tasks: "{{ playbook_dir }}/../library/configure-addc-gpo.yml"
+      vars:
+        domain_shortname: "{{ domain_info_protections.shortname }}"
+        domain_dns_name: "{{ domain_info_protections.dns_domain_name }}"
+        domain_admin_user: "{{ domain_info_protections.admin_user }}"
+        domain_admin_pass: "{{ domain_info_protections.admin_pass }}"
+        domain_tld: "{{ domain_info_protections.tld }}"
+        ad_ip_addr: "{{ domain_info_protections.ad_ip_addr }}"
+        gpo_src_dir: "../files/gpo/protections"
+        gpo_dst_dir: "C:/deploy/protections"
+        deploy_dir: "C:/deploy"
+        nuget_version: "2.8.5.208"
+        gpotools_version: "0.3.0"

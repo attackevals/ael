@@ -1,0 +1,102 @@
+---
+- name: ufw check
+  hosts: postfix*
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Install ufw
+      ansible.builtin.apt:
+        name: ufw
+        update_cache: yes
+        state: present
+
+- name: Deploy postfix 1
+  hosts: postfix-srv1
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../vars/domain_vars_detections.yml
+    - ../vars/dns_vars.yml
+  vars:
+    postfix_myhostname: "mail.unicorn.com"
+    postfix_mydomain: "unicorn.com"
+    postfix_myorigin: "unicorn.com"
+    postfix_smtp_listen_port: "{{ postfix.smtp_port }}"
+    postfix_inet_interfaces: "all"
+    postfix_mynetworks: >-
+      {{
+        [
+          '127.0.0.0/8',
+          '192.168.0.0/16',
+          '10.0.0.0/8'
+        ] + (cidrs_list | map(attribute='prefix') | list)
+      }}
+
+    postfix_aliases:
+      - name: root
+        destination: test@mail.unicorn.net
+    postfix_inet_protocols: all
+    # Set the restrictions for receiving mails.
+    postfix_smtpd_recipient_restrictions:
+      - permit_mynetworks
+      - permit
+    # The default SMTP TLS security level for the Postfix SMTP client
+    # Valid values are: dane, encrypt, fingerprint, may, none, secure, verify
+    postfix_smtp_tls_security_level: none
+  roles:
+    - role: robertdebock.postfix
+
+  tasks:
+    - name: Ensure SMTP firewall port is open
+      community.general.ufw:
+        rule: allow
+        to_port: "{{ postfix.smtp_port }}"
+        proto: any
+
+- name: Deploy postfix 2
+  hosts: postfix-srv2
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../vars/domain_vars_protections.yml
+    - ../vars/dns_vars.yml
+  vars:
+    postfix_myhostname: "mail.p0kemon.org"
+    postfix_mydomain: "p0kemon.org"
+    postfix_myorigin: "p0kemon.org"
+    postfix_smtp_listen_port: "{{ postfix.smtp_port }}"
+    postfix_inet_interfaces: "all"
+    postfix_mynetworks: >-
+      {{
+        [
+          '127.0.0.0/8',
+          '192.168.0.0/16',
+          '10.0.0.0/8'
+        ] + (cidrs_list | map(attribute='prefix') | list)
+      }}
+
+    postfix_aliases:
+      - name: root
+        destination: test@mail.p0kemon.com
+    postfix_inet_protocols: all
+    # Set the restrictions for receiving mails.
+    postfix_smtpd_recipient_restrictions:
+      - permit_mynetworks
+      - permit
+    # The default SMTP TLS security level for the Postfix SMTP client
+    # Valid values are: dane, encrypt, fingerprint, may, none, secure, verify
+    postfix_smtp_tls_security_level: none
+  pre_tasks:
+    - name: Check protections hosts
+      meta: end_play
+      when: "'protections' not in groups or groups['protections'] | length == 0"
+
+  roles:
+    - role: robertdebock.postfix
+
+  tasks:
+    - name: Ensure SMTP firewall port is open
+      community.general.ufw:
+        rule: allow
+        to_port: "{{ postfix.smtp_port }}"
+        proto: any

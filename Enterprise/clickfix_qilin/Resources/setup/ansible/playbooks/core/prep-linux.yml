@@ -1,0 +1,78 @@
+---
+- name: Base configs for linux hosts
+  hosts:
+    - linux_ubuntu:!dns
+    - linux_kali
+  gather_facts: no
+  become: yes
+  vars_files:
+    - ../vars/dns_vars.yml
+  tasks:
+    - name: Remove upgrades
+      ansible.builtin.apt:
+        name: unattended-upgrades
+        state: absent
+        purge: true
+
+    - name: Remove ufw
+      ansible.builtin.apt:
+        name: ufw
+        state: absent
+        purge: true
+      when: "'postfix' not in inventory_hostname and 'web' not in inventory_hostname"
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Clear entry in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regex: "{{ ip }}*"
+        state: absent
+      vars:
+        ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+
+    - name: Ensure hostname set in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        line: "{{ ip }} {{ hostname }}"
+        state: present
+        create: yes
+      vars:
+        ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+        hostname: "{{ hostvars[inventory_hostname].hostname }}"
+
+    - name: Disable systemd resolved to avoid port conflict
+      systemd:
+        name: "systemd-resolved"
+        state: stopped
+        enabled: no
+
+    - name: Remove resolv dns config
+      ansible.builtin.file:
+        name: "/etc/resolv.conf"
+        state: absent
+
+    - name: Copy resolv dns configuration
+      template:
+        src: "../files/common/resolv.conf.j2"
+        dest: /etc/resolv.conf
+        mode: '0644'
+        owner: root
+        group: root
+
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: "{{ hostvars[inventory_hostname].hostname }}"
+        use: systemd
+
+    - name: Preserve hostname after reboot
+      lineinfile:
+        backup: yes
+        state: present
+        path: /etc/cloud/cloud.cfg
+        regexp: '^{{ item.search }}'
+        line: '{{ item.replace }}'
+      with_items:
+        - { search: 'preserve_hostname', replace: 'preserve_hostname: true' }

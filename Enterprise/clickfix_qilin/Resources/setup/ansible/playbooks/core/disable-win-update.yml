@@ -1,0 +1,56 @@
+---
+- name: Disable Windows Update Service
+  hosts: windows
+  become: yes
+  become_user: Administrator
+  gather_facts: false
+
+  tasks:
+    - name: Disable windows update service
+      win_shell: |
+        gpupdate /force
+        stop-service -DisplayName "Windows Update"
+        get-service -DisplayName "Windows Update" | Set-Service -StartupType "Disabled"
+
+    - name: Set Windows Update policy to "notify only, do not auto-install"
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+        name: AUOptions
+        data: 2                # 2 = notify before download; nothing installs itself
+        type: dword
+        state: present
+
+    - name: Never auto-reboot while a user is logged on
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+        name: NoAutoRebootWithLoggedOnUsers
+        data: 1
+        type: dword
+        state: present
+
+    - name: Never auto-reboot, full stop (even with nobody logged on)
+      ansible.windows.win_regedit:
+        path: HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU
+        name: NoAutoRebootWithLoggedOnUsersWithReboot
+        data: 1
+        type: dword
+        state: present
+      ignore_errors: true   # key isn't present on every build; harmless if it fails
+
+#    - name: Disable the built-in "reboot now, ask no questions" scheduled task
+#      community.windows.win_scheduled_task:
+#        path: \Microsoft\Windows\UpdateOrchestrator
+#        name: Reboot
+#        enabled: false
+#        state: present
+#
+#    - name: Disable the Update Orchestrator's "Schedule Scan" reboot nudger too
+#      community.windows.win_scheduled_task:
+#        path: \Microsoft\Windows\UpdateOrchestrator
+#        name: Schedule Scan
+#        enabled: false
+#        state: present
+#      ignore_errors: true   # not present on every Windows Server version
+
+    - name: Force policy refresh so this actually takes effect now, not eventually
+      ansible.windows.win_command: gpupdate /force

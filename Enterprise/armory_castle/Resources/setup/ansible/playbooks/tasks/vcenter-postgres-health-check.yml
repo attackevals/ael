@@ -1,0 +1,117 @@
+---
+# vcenter-postgres-health-check.yml
+# Shared status-verification steps for the vCenter appliance's core services.
+# Included by fix-vcenter-postgres-replslot.yml both right after the fix and,
+# optionally, again after a reboot — so both checks run identical code.
+#
+# Requires vcenter_ssh_cmd / vcenter_ip / autostart_user / vpostgres_log /
+# vpostgres_data_dir to already be in scope (the including playbook).
+
+- name: Wait for vpxd to reach Running state
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status vpxd'"
+  register: vpxd_status
+  until: "'Running' in vpxd_status.stdout"
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix
+
+- name: Wait for vmware-vpostgres to reach Running state
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status vmware-vpostgres'"
+  register: vpostgres_running_status
+  until: "'Running' in vpostgres_running_status.stdout"
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix
+
+- name: Confirm vmware-vpostgres stays Running (catches an immediate follow-on panic)
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'sleep 10; service-control --status vmware-vpostgres'"
+  register: vpostgres_stable_check
+  changed_when: false
+  failed_when: "'Running' not in vpostgres_stable_check.stdout"
+  tags: replslot_fix
+  # A panic kills the process, so still-Running 10s later is the health signal — no log message needed.
+
+- name: Show vpostgres log tail for review
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'tail -n 50 {{ vpostgres_log }}'"
+  register: vpostgres_log_tail
+  changed_when: false
+  tags: replslot_fix
+
+- name: Display vpostgres log tail
+  ansible.builtin.debug:
+    var: vpostgres_log_tail.stdout_lines
+  tags: replslot_fix
+
+- name: Get full vCenter service status
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status --all'"
+  register: all_services_status
+  changed_when: false
+  tags: replslot_fix
+
+- name: Display full vCenter service status for review
+  ansible.builtin.debug:
+    var: all_services_status.stdout_lines
+  tags: replslot_fix
+
+- name: Confirm pg_replslot/ contents
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'ls -la {{ vpostgres_data_dir }}/pg_replslot/'"
+  register: pg_replslot_listing
+  changed_when: false
+  tags: replslot_fix
+
+- name: Display pg_replslot/ contents for review
+  ansible.builtin.debug:
+    var: pg_replslot_listing.stdout_lines
+  tags: replslot_fix
+
+- name: Wait for vsphere-ui to reach Running state
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status vsphere-ui'"
+  register: vsphere_ui_status
+  until: "'Running' in vsphere_ui_status.stdout"
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix
+
+- name: Wait for applmgmt to reach Running state
+  become_user: "{{ autostart_user }}"
+  ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status applmgmt'"
+  register: applmgmt_status
+  until: "'Running' in applmgmt_status.stdout"
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix
+
+- name: Wait for the vSphere Client web UI to stop returning "No healthy upstream"
+  ansible.builtin.uri:
+    url: "https://{{ vcenter_ip }}/"
+    validate_certs: false
+    status_code: [200, 301, 302, 303, 307, 308]
+  register: vsphere_ui_web_check
+  until: vsphere_ui_web_check is succeeded
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix
+
+- name: Wait for the VAMI (appliance management) web UI to become reachable
+  ansible.builtin.uri:
+    url: "https://{{ vcenter_ip }}:5480/"
+    validate_certs: false
+    status_code: [200, 301, 302, 303, 307, 308]
+  register: applmgmt_web_check
+  until: applmgmt_web_check is succeeded
+  retries: 30
+  delay: 10
+  changed_when: false
+  tags: replslot_fix

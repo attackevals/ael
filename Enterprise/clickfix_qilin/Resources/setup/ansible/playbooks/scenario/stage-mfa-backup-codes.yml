@@ -1,0 +1,21 @@
+---
+- name: Copy MFA backup codes to dimetrodon desktop (esattler)
+  hosts: detections-win11-desk1
+  become: yes
+  gather_facts: no
+  vars_files:
+    - ../vars/vars.yml
+  tags:
+    - scenarioa
+    - dimetrodon
+    - windows
+    - windesk
+    - victim
+    - onprem
+  tasks:
+
+    # This file gets emailed by jmormont through Outlook Web
+    - name: Copy "codes.txt"
+      ansible.windows.win_copy:
+        src: "../files/desktop/esattler.txt"
+        dest: "C:\\Users\\esattler\\Desktop\\codes.txt"

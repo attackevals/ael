@@ -1,0 +1,26 @@
+---
+- name: fix expired devadmin logins for windows hosts (Detections)
+  hosts: windows:&detections
+  strategy: free
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars_detections.yml
+  vars:
+    ansible_user: "{{ domain_info_detections.shortname }}\\{{ domain_info_detections.evals_domain_adm }}"
+    ansible_password: "{{ domain_info_detections.admin_pass }}"
+    ansible_winrm_transport: ntlm
+  tasks:
+    - ansible.builtin.include_tasks: ../library/fix-win-expired-logins.yml
+
+- name: fix expired devadmin logins for windows hosts (Protections)
+  hosts: windows:&protections
+  strategy: free
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars_protections.yml
+  vars:
+    ansible_user: "{{ domain_info_protections.shortname }}\\{{ domain_info_protections.evals_domain_adm }}"
+    ansible_password: "{{ domain_info_protections.admin_pass }}"
+    ansible_winrm_transport: ntlm
+  tasks:
+    - ansible.builtin.include_tasks: ../library/fix-win-expired-logins.yml

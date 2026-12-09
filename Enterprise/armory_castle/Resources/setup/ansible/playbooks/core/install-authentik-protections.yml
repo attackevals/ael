@@ -1,0 +1,68 @@
+---
+- name: Sync certs from AWS
+  hosts: localhost
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/cert_vars.yml
+  roles:
+    - role: certs_sync
+
+- name: Deploy Authentik — Protections
+  hosts: protections-dmz-sso-srv1
+  become: yes
+  become_method: sudo
+  vars:
+    ldap_source: true
+    aws_authentication: true
+    site: "{{ authentik.site }}"
+    domain_info: "{{ domain_info_protections }}"
+    authentik_domain: "{{ site }}.{{ hostvars[inventory_hostname].domain_dns_domain_name }}"
+    guacamole_domain: "{{ site }}.{{ hostvars[inventory_hostname].domain_dns_domain_name }}"
+    authentik_version: "{{ authentik.version }}"
+    authentik_postgres_user: "{{ authentik.postgres_user }}"
+    authentik_postgres_db: "{{ authentik.postgres_db }}"
+    authentik_secret_key: "{{ authentik.secret_key }}"
+    authentik_postgres_password: "{{ authentik.postgres_password }}"
+    authentik_admin_email: "authentik@{{ authentik_domain }}"
+    authentik_admin_password: "{{ authentik.admin_token }}"
+    authentik_admin_token: "{{ authentik.admin_token }}"
+    authentik_port: "{{ authentik.port }}"
+    scenario_admin: sharding
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_protections.yml
+  roles:
+    - authentik
+
+  tasks:
+    - name: Query group uuid
+      ansible.builtin.uri:
+        url: "https://{{ authentik_domain }}:{{ authentik_port }}/api/v3/core/groups/?name=authentik%20Admins"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ authentik_admin_token }}"
+        validate_certs: no
+      register: group_response
+
+    - name: Query admin user uuid
+      ansible.builtin.uri:
+        url: "https://{{ authentik_domain }}:{{ authentik_port }}/api/v3/core/users/?username={{ scenario_admin }}"
+        method: GET
+        headers:
+          Authorization: "Bearer {{ authentik_admin_token }}"
+        validate_certs: no
+      register: admin_user_response
+
+    - name: add user to group
+      ansible.builtin.uri:
+        url: "https://{{ authentik_domain }}:{{ authentik_port }}/api/v3/core/groups/{{ group_response.json | json_query('results[*].pk') | join('') }}/add_user/"
+        method: POST
+        validate_certs: no
+        headers:
+          Authorization: "Bearer {{ authentik_admin_token }}"
+          Content-Type: "application/json"
+        body_format: json
+        body:
+          pk: "{{ admin_user_response.json | json_query('results[*].pk') | join('') }}"
+        status_code: 204
+      ignore_errors: true
