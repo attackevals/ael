@@ -1,0 +1,31 @@
+#jinja2: trim_blocks: True, lstrip_blocks: True
+logoutput: syslog
+user.privileged: root
+user.notprivileged: nobody
+
+# The listening network interface or address.
+{% for ip in redirectors['redirect-srv4']['danted-server'].ips %}
+internal: {{ ip }} port=1080
+{% endfor %}
+
+# The proxying network interface or address.
+{% for ip in redirectors['redirect-srv4']['danted-server'].ips %}
+external: {{ ip }}
+{% endfor %}
+external.rotation: same-same
+
+# socks-rules determine what is proxied through the external interface.
+socksmethod: none
+
+# client-rules determine who can connect to the internal interface.
+clientmethod: none
+
+client pass {
+    from: {{ hostvars['red-kali1'].ansible_host }}/32 to: 0.0.0.0/0
+    log: connect disconnect error
+}
+
+socks pass {
+    from: {{ hostvars['red-kali1'].ansible_host }}/32 to: 0.0.0.0/0
+    log: connect disconnect error
+}

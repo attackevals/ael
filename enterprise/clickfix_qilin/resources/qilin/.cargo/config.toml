@@ -1,0 +1,13 @@
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+    "-Ctarget-feature=+crt-static", 
+    "--remap-path-prefix=src\\config.rs=src\\c.rs",
+    "--remap-path-prefix=src\\discovery.rs=src\\d.rs",
+    "--remap-path-prefix=src\\encrypt.rs=src\\en.rs",
+    "--remap-path-prefix=src\\evasion.rs=src\\ev.rs",
+    "--remap-path-prefix=src\\impact.rs=src\\i.rs",
+    "--remap-path-prefix=src\\logging.rs=src\\l.rs",
+    "--remap-path-prefix=src\\main.rs=src\\m.rs",
+    "--remap-path-prefix=src\\proc.rs=src\\p.rs",
+    "--remap-path-prefix=src\\propagation.rs=src\\ppg.rs",
+]

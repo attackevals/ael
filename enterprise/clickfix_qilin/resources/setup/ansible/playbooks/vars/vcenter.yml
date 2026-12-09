@@ -1,0 +1,30 @@
+# preconfigured
+esxi_ip: "192.168.122.245"
+vcenter_ip: "192.168.122.66"
+libvirt_subnet: "192.168.122.0/24"
+libvirt_bridge: "virbr0"
+
+# libvirt + vCenter identity
+esxi_libvirt_domain: "esxi01"
+esxi_datastore: "datastore1"
+vcenter_vmid: "1"
+
+# ESXi credentials (bootstrap only)
+esxi_root_user: "root"
+esxi_root_password: "tester123$"
+vcenter_root_user: "root"
+vcenter_root_password: "ATT&CKevals1"
+
+# SSH key on the EC2 host that ubuntu uses to reach root@esxi
+autostart_user: "ubuntu"
+autostart_user_home: "/home/ubuntu"
+esxi_ssh_key: "{{ autostart_user_home }}/.ssh/esxi_autostart"
+esxi_known_hosts: "{{ autostart_user_home }}/.ssh/known_hosts_esxi"
+
+vm_s3_bucket: "er8-vcenter-resources"
+
+# External (host) port -> destination VM:port
+port_forwards:
+  - { name: esxi-ui,      external_port: 9443, dest_ip: "{{ esxi_ip }}",    dest_port: 443  }
+  - { name: vcenter-ui,   external_port:  443, dest_ip: "{{ vcenter_ip }}", dest_port: 443  }
+  - { name: vcenter-vami, external_port: 5480, dest_ip: "{{ vcenter_ip }}", dest_port: 5480 }

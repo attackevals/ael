@@ -1,0 +1,28 @@
+lumma: 
+  host: 75.2.0.70
+  port: 8003
+  enabled: true
+  cert_file: config/lumma_prot.pem
+  key_file: config/lumma_prot.key
+  https: true
+simplefileserver:
+  host: 75.2.0.70
+  port: 8002
+  mappings:
+    - prefix: /files
+      dir: /opt/kalidev/clickfix_qilin/Resources/payloads
+  enabled: true
+  https: true
+  cert_file: config/sfs_prot.pem
+  key_file: config/sfs_prot.key
+clickfix:
+  host: 75.2.0.70
+  port: 8001
+  enabled: true
+brickstorm:
+  host: 75.2.0.70
+  port: 8005
+  https: true
+  enabled: true
+  cert_file: config/brickstorm_prot.pem
+  key_file: config/brickstorm_prot.key

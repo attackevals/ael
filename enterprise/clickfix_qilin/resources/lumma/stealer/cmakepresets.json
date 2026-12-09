@@ -1,0 +1,123 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+      "major": 3,
+      "minor": 26,
+      "patch": 0
+    },
+    "configurePresets": [
+      {
+        "name": "default",
+        "binaryDir": "${sourceDir}/../build/stealer",
+        "installDir": "${sourceDir}/../build/install",
+        "generator": "Visual Studio 17 2022",
+        "architecture": {
+          "strategy": "set",
+          "value": "Win32"
+        },
+        "cacheVariables": {
+          "CMAKE_PREFIX_PATH": "${sourceDir}/../build/install",
+          "CMAKE_GENERATOR_PLATFORM": "Win32",
+          "CMAKE_C_STANDARD": "23",
+          "CMAKE_CXX_STANDARD": "26",
+          "CMAKE_MODULE_PATH": "${sourceDir}/../cmake",
+          "CMAKE_CONFIGURATION_TYPES": "Debug;Release;",
+          "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+        }
+      }
+    ],
+    "buildPresets": [
+      {
+        "name": "gatekeeper-release",
+        "description": "Build Lumma stealer gatekeeper library with release configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "configuration": "Release",
+        "targets": [
+            "gatekeeper"
+        ]
+      },
+      {
+        "name": "gatekeeper-debug",
+        "description": "Build Lumma stealer gatekeeper library with debug configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "inherits": "gatekeeper-release",
+        "configuration": "Debug"
+      },
+      {
+        "name": "release",
+        "description": "Build Lumma stealer targets with release configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "configuration": "Release",
+        "targets": [
+            "stealer",
+            "stealer-test"
+        ]
+      },
+      {
+        "name": "debug",
+        "description": "Build Lumma stealer targets with debug configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "configuration": "Debug",
+        "targets": [
+            "stealer",
+            "stealer-test"
+        ]
+      }
+    ],
+    "testPresets": [
+      {
+        "name": "debug",
+        "configurePreset": "default",
+        "configuration": "Debug",
+        "inheritConfigureEnvironment": true
+      },
+      {
+        "name": "release",
+        "configurePreset": "default",
+        "configuration": "Release",
+        "inheritConfigureEnvironment": true
+      }
+    ],
+    "workflowPresets": [
+      {
+        "name": "cicd-debug",
+        "description": "Build all Lumma stealer debug targets",
+        "steps": [
+          {
+            "type": "configure",
+            "name": "default"
+          },
+          {
+            "type": "build",
+            "name": "debug"
+          },
+          {
+            "type": "test",
+            "name": "debug"
+          }
+        ]
+      },
+      {
+        "name": "cicd-release",
+        "description": "Build all Lumma stealer release targets",
+        "steps": [
+          {
+            "type": "configure",
+            "name": "default"
+          },
+          {
+            "type": "build",
+            "name": "release"
+          },
+          {
+            "type": "test",
+            "name": "release"
+          }
+        ]
+      }
+    ]
+  }

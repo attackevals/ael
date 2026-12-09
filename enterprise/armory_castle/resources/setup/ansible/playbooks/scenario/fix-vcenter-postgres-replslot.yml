@@ -1,0 +1,427 @@
+---
+# fix-vcenter-postgres-replslot.yml
+# Diagnose and remediate the vpostgres replication-slot corruption failure mode:
+#
+#   PANIC: replication slot file "pg_replslot/<name>/state" has wrong magic number
+#
+# which keeps vmware-vpostgres from starting, which keeps vpxd/sps stuck in
+# "Starting", which shows up in the vSphere Client as "No healthy upstream".
+#
+# Runs from the EC2 host (linux_vcenter group) and reaches into the nested
+# vCenter VM over the key-based SSH already bootstrapped by vcenter-ssh.yml
+# (root@{{ vcenter_ip }}, same libvirt bridge as ESXi — not routed through it).
+#
+# Every host in the group stays active for the whole play; hosts that don't
+# need remediation just skip the relevant tasks, so `ansible-playbook` output
+# stays aggregated per-task across all hosts. The final "Overall outcome" task
+# reports each host's one-line verdict — except a host whose remediation
+# fails, which stops there (rescue message + failed task) and never reaches it.
+#
+# Modes (both via -e on the ansible-playbook command line):
+#   dry_run=true      Detect only — reports what a real run would do, changes nothing.
+#   verify_reboot=true  For any host actually fixed, reboot it and re-verify health.
+#
+# Run:    ansible-playbook -i inventory playbooks/scenario/fix-vcenter-postgres-replslot.yml
+#         ansible-playbook -i inventory playbooks/scenario/fix-vcenter-postgres-replslot.yml -e dry_run=true
+# Tags:   replslot_fix
+
+- name: Fix corrupted vpostgres replication slot on vCenter
+  hosts: linux_vcenter
+  become: false
+  gather_facts: false
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # Not in vars/vcenter.yml: vcenter-sso.yml owns its own vcenter_known_hosts
+    # there, and vars_files outranks play vars, so a same-named var here would
+    # silently override it.
+    vcenter_ssh_key: "{{ autostart_user_home }}/.ssh/vcenter_sshfs"
+    vcenter_known_hosts: "{{ autostart_user_home }}/.ssh/vcenter_known_hosts"
+    vcenter_ssh_cmd: >-
+      ssh -i {{ vcenter_ssh_key }}
+      -o BatchMode=yes
+      -o StrictHostKeyChecking=accept-new
+      -o UserKnownHostsFile={{ vcenter_known_hosts }}
+      -o ConnectTimeout=10
+      -o ServerAliveInterval=15
+      -o ServerAliveCountMax=4
+      {{ vcenter_root_user }}@{{ vcenter_ip }}
+    vpostgres_log: /var/log/vmware/vpostgres/postgresql.log
+    vpxd_log: /var/log/vmware/vpxd/vpxd.log
+    vpostgres_data_dir: /storage/db/vpostgres
+    vpostgres_backup_dir: /storage/core/backup
+    dry_run: false
+    verify_reboot: false
+    corrupted_slots: []
+    all_relocated_slots: []
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  tasks:
+    # -----------------------------------------------------------------------
+    # Preflight: connectivity, prerequisites, and detection. No destructive
+    # action past this point until corruption is confirmed.
+    # -----------------------------------------------------------------------
+    - name: Ensure vCenter is reachable on SSH
+      ansible.builtin.wait_for:
+        host: "{{ vcenter_ip }}"
+        port: 22
+        timeout: 60
+      tags: replslot_fix
+
+    - name: Verify key-based SSH to vCenter already works
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: "{{ vcenter_ssh_cmd }} 'echo ok'"
+      register: vcenter_keytest
+      changed_when: false
+      failed_when: false
+      tags: replslot_fix
+
+    - name: Fail loudly if key-based SSH to vCenter is not yet bootstrapped
+      ansible.builtin.fail:
+        msg: >-
+          Key-based SSH to root@{{ vcenter_ip }} is not working. Run vcenter-ssh.yml
+          first (e.g. `make configure-vcenter V=<range>`) to bootstrap it, then
+          re-run this playbook.
+      when: vcenter_keytest.rc != 0
+      tags: replslot_fix
+
+    - name: Verify root's login shell on vCenter is bash
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'getent passwd root | cut -d: -f7'"
+      register: vcenter_root_shell
+      changed_when: false
+      failed_when: "'/bin/bash' not in vcenter_root_shell.stdout"
+      tags: replslot_fix
+      # If this fails: chsh -s /bin/bash root on vCenter.
+
+    - name: Compute a single backup timestamp for this run
+      ansible.builtin.set_fact:
+        backup_run_ts: "{{ now(utc=true, fmt='%Y-%m-%dT%H%M%SZ') }}"
+      tags: replslot_fix
+      # now() re-evaluates per reference as a play var; set_fact freezes it once.
+
+    - name: Remind operator to take a manual snapshot before proceeding
+      ansible.builtin.debug:
+        msg: >-
+          This playbook does not take an automated VM/ESXi snapshot. Strongly
+          recommended: snapshot the vCenter VM (powered-off preferred) before
+          it changes anything under {{ vpostgres_data_dir }}. Interrupt now if
+          you have not done so.
+      tags: replslot_fix
+
+    - name: Check current vmware-vpostgres service status
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --status vmware-vpostgres'"
+      register: vpostgres_status_check
+      changed_when: false
+      failed_when: false
+      tags: replslot_fix
+
+    - name: Record whether vmware-vpostgres is already healthy
+      ansible.builtin.set_fact:
+        vpostgres_already_running: "{{ 'Running' in vpostgres_status_check.stdout }}"
+      tags: replslot_fix
+
+    - name: Report healthy system — vmware-vpostgres already Running
+      ansible.builtin.debug:
+        msg: "vmware-vpostgres is already Running — nothing to do."
+      when: vpostgres_already_running
+      tags: replslot_fix
+
+    - name: Check the vpostgres log for the known corruption PANIC since the last known-good start
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        {{ vcenter_ssh_cmd }} <<'EOF'
+        LOG="{{ vpostgres_log }}"
+        last_ready_line=$(grep -an "database system is ready to accept connections" "$LOG" | tail -n1 | cut -d: -f1)
+        if [ -n "$last_ready_line" ]; then
+          awk -v start="$last_ready_line" 'NR > start' "$LOG" | grep -a -F "wrong magic number" | tail -n 20 | grep -a -oE "pg_replslot/[^/]+/state" || true
+        else
+          grep -a -F "wrong magic number" "$LOG" | tail -n 20 | grep -a -oE "pg_replslot/[^/]+/state" || true
+        fi
+        EOF
+      register: replslot_panic_grep
+      when: not vpostgres_already_running
+      changed_when: false
+      tags: replslot_fix
+      # -a everywhere: the log can contain bytes grep treats as binary, which makes it print
+      # "Binary file ... matches" instead of the line content — silently breaking every match.
+      # If the ready marker isn't found, fall back to the last 20 matches instead of silently
+      # scanning the whole file with no bound at all.
+
+    - name: Extract corrupted replication slot name(s)
+      ansible.builtin.set_fact:
+        corrupted_slots: "{{ replslot_panic_grep.stdout | regex_findall('pg_replslot/([^/]+)/state') | unique }}"
+      when: not vpostgres_already_running
+      tags: replslot_fix
+
+    - name: Report unrecognized failure pattern — refusing to act
+      ansible.builtin.debug:
+        msg: >-
+          vmware-vpostgres is not Running, but {{ vpostgres_log }} does not
+          show the known replication-slot-corruption PANIC anywhere since the
+          last successful startup. This doesn't match the known replication-
+          slot-corruption failure mode this playbook handles — stopping
+          without taking any action. Investigate the vpostgres log / vpxd.log
+          manually.
+      when: not vpostgres_already_running and corrupted_slots | length == 0
+      tags: replslot_fix
+
+    - name: Determine whether remediation should run
+      ansible.builtin.set_fact:
+        needs_remediation: "{{ (not vpostgres_already_running) and (corrupted_slots | length > 0) and not (dry_run | bool) }}"
+      tags: replslot_fix
+
+    - name: "[dry-run] Report what a real run would do"
+      ansible.builtin.debug:
+        msg: >-
+          DRY RUN — no changes made. Detected corrupted replication slot(s):
+          {{ corrupted_slots | join(', ') }}. A real run would: stop
+          vmware-vpostgres; create {{ vpostgres_backup_dir }}/{{ backup_run_ts }}/;
+          move {{ vpostgres_data_dir }}/pg_replslot/<slot> ->
+          {{ vpostgres_backup_dir }}/{{ backup_run_ts }}/<slot> for each detected
+          slot; preemptively move
+          {{ vpostgres_data_dir }}/pg_logical/replorigin_checkpoint ->
+          {{ vpostgres_backup_dir }}/{{ backup_run_ts }}/replorigin_checkpoint if
+          present; start vmware-vpostgres and verify clean startup (retrying on
+          any follow-on slot PANIC); start vpxd and verify it reaches Running;
+          then service-control --start --all.
+      when: not vpostgres_already_running and corrupted_slots | length > 0 and dry_run | bool
+      tags: replslot_fix
+
+    # -----------------------------------------------------------------------
+    # Remediation — only reached with confirmed corruption and dry_run=false.
+    # -----------------------------------------------------------------------
+    - name: Remediate corrupted replication slot(s)
+      become_user: "{{ autostart_user }}"
+      when: needs_remediation
+      block:
+        - name: Create dated backup directory on vCenter
+          ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'mkdir -p {{ vpostgres_backup_dir }}/{{ backup_run_ts }} && echo BACKUP_DIR_READY'"
+          register: backup_dir_result
+          changed_when: "'BACKUP_DIR_READY' in backup_dir_result.stdout"
+          failed_when: backup_dir_result.rc != 0 or 'BACKUP_DIR_READY' not in backup_dir_result.stdout
+
+        - name: Stop vmware-vpostgres before touching pg_replslot
+          ansible.builtin.shell: >-
+            {{ vcenter_ssh_cmd }} 'service-control --stop vmware-vpostgres >/dev/null 2>&1;
+            service-control --status vmware-vpostgres | grep -q "^Stopped:" && echo VPOSTGRES_STOPPED || echo VPOSTGRES_STOP_FAILED'
+          register: vpostgres_stop
+          changed_when: "'VPOSTGRES_STOPPED' in vpostgres_stop.stdout"
+          failed_when: "'VPOSTGRES_STOPPED' not in vpostgres_stop.stdout"
+          # --stop can exit non-zero when already stopped; check actual state instead.
+
+        - name: Relocate corrupted replication slot directory(ies) out of pg_replslot/
+          ansible.builtin.shell: |
+            {{ vcenter_ssh_cmd }} <<'EOF'
+            set -e
+            SRC="{{ vpostgres_data_dir }}/pg_replslot/{{ item }}"
+            DEST="{{ vpostgres_backup_dir }}/{{ backup_run_ts }}/{{ item }}"
+            if [ -d "$SRC" ]; then
+              mv "$SRC" "$DEST"
+              if [ -e "$SRC" ]; then
+                echo RELOCATE_FAILED_STILL_PRESENT
+                exit 1
+              fi
+              echo "RELOCATED:$DEST"
+            else
+              echo SLOT_DIR_ALREADY_ABSENT
+            fi
+            EOF
+          loop: "{{ corrupted_slots }}"
+          register: relocate_result
+          changed_when: "'RELOCATED:' in relocate_result.stdout"
+          failed_when: relocate_result.rc != 0 or 'RELOCATE_FAILED_STILL_PRESENT' in relocate_result.stdout
+
+        - name: Preemptively relocate pg_logical/replorigin_checkpoint
+          ansible.builtin.shell: |
+            {{ vcenter_ssh_cmd }} <<'EOF'
+            set -e
+            SRC="{{ vpostgres_data_dir }}/pg_logical/replorigin_checkpoint"
+            DEST="{{ vpostgres_backup_dir }}/{{ backup_run_ts }}/replorigin_checkpoint"
+            if [ -f "$SRC" ]; then
+              mv "$SRC" "$DEST"
+              echo "RELOCATED:$DEST"
+            else
+              echo CHECKPOINT_ALREADY_ABSENT
+            fi
+            EOF
+          register: checkpoint_relocate
+          changed_when: "'RELOCATED:' in checkpoint_relocate.stdout"
+          failed_when: checkpoint_relocate.rc != 0
+
+        - name: Start Postgres and verify clean startup (retries on follow-on slot PANIC)
+          ansible.builtin.shell: |
+            {{ vcenter_ssh_cmd }} bash -l <<'EOF'
+            set -e
+            LOG="{{ vpostgres_log }}"
+            BACKUP_DIR="{{ vpostgres_backup_dir }}/{{ backup_run_ts }}"
+            for attempt in 1 2 3 4 5; do
+              start_line=$(wc -l < "$LOG")
+              service-control --start vmware-vpostgres || true
+              ready=0
+              panicked=0
+              running_seen=0
+              new_tail=""
+              for i in $(seq 1 30); do
+                sleep 10
+                new_tail=$(tail -n +"$((start_line + 1))" "$LOG")
+                if echo "$new_tail" | grep -aq "PANIC:"; then
+                  panicked=1
+                  break
+                fi
+                if service-control --status vmware-vpostgres | grep -q "^Running:"; then
+                  running_seen=1
+                  break
+                fi
+              done
+              if [ "$running_seen" = "1" ]; then
+                sleep 10
+                new_tail=$(tail -n +"$((start_line + 1))" "$LOG")
+                if echo "$new_tail" | grep -aq "PANIC:"; then
+                  panicked=1
+                elif service-control --status vmware-vpostgres | grep -q "^Running:"; then
+                  ready=1
+                fi
+              fi
+              if [ "$ready" = "1" ]; then
+                echo POSTGRES_READY
+                exit 0
+              fi
+              if [ "$panicked" != "1" ]; then
+                echo POSTGRES_START_TIMEOUT
+                exit 1
+              fi
+              slot=$(echo "$new_tail" | grep -a -F "wrong magic number" | grep -a -oE "pg_replslot/[^/]+/state" | head -n1 | cut -d/ -f2)
+              if [ -z "$slot" ]; then
+                echo UNRECOVERABLE_POSTGRES_ERROR
+                exit 1
+              fi
+              echo "FOLLOWON_PANIC_SLOT:$slot"
+              service-control --stop vmware-vpostgres || true
+              mv "{{ vpostgres_data_dir }}/pg_replslot/$slot" "$BACKUP_DIR/$slot"
+            done
+            echo POSTGRES_START_RETRY_EXHAUSTED
+            exit 1
+            EOF
+          register: postgres_start
+          changed_when: "'POSTGRES_READY' in postgres_start.stdout"
+          failed_when: postgres_start.rc != 0 or 'POSTGRES_READY' not in postgres_start.stdout
+          # 300s to first see Running (or a PANIC), then one more untimed 10s stability
+          # recheck — not a log message we haven't confirmed vpostgres emits.
+          # bash -l: this is the only service-control-calling task using a bare heredoc
+          # (no remote command argument); without a login shell, VMWARE_PYTHON_PATH is
+          # unset and /usr/bin/service-control crashes with KeyError on every call.
+
+        - name: Show vpostgres startup output
+          ansible.builtin.debug:
+            var: postgres_start.stdout_lines
+
+      rescue:
+        - name: Remediation failed — stop and report rollback path
+          ansible.builtin.fail:
+            msg: >-
+              Automated replication-slot remediation failed and stopped without
+              further changes. Any backups already made are under
+              {{ vpostgres_backup_dir }}/{{ backup_run_ts }}/ — do not delete
+              them. If the vpostgres log shows an error other than the known
+              replication-slot PANIC, this needs manual triage (disk full,
+              pg_hba.conf, or a credential mismatch in
+              /etc/vmware-vpx/vcdb.properties). Restore from a pre-change VM
+              snapshot if one was taken.
+
+      tags: replslot_fix
+
+    # Deliberately its own block, outside the slot-remediation rescue above:
+    # a vpxd/service-start failure here is unrelated to the slot fix and
+    # should surface its own accurate task failure, not the rescue's
+    # slot-specific rollback message.
+    - name: Start vpxd and remaining vCenter services
+      become_user: "{{ autostart_user }}"
+      when: needs_remediation
+      block:
+        - name: Start vpxd
+          ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --start vpxd && echo VPXD_START_ISSUED'"
+          register: vpxd_start
+          changed_when: "'VPXD_START_ISSUED' in vpxd_start.stdout"
+          failed_when: vpxd_start.rc != 0 or 'VPXD_START_ISSUED' not in vpxd_start.stdout
+
+        - name: Show vpxd.log tail for review
+          ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'tail -n 100 {{ vpxd_log }}'"
+          register: vpxd_log_tail
+          changed_when: false
+
+        - name: Display vpxd.log tail
+          ansible.builtin.debug:
+            var: vpxd_log_tail.stdout_lines
+
+        - name: Start remaining vCenter services
+          ansible.builtin.shell: "{{ vcenter_ssh_cmd }} 'service-control --start --all && echo ALL_SERVICES_START_ISSUED'"
+          register: all_services_start
+          changed_when: "'ALL_SERVICES_START_ISSUED' in all_services_start.stdout"
+          failed_when: all_services_start.rc != 0
+
+        - name: Verify vCenter services are healthy
+          ansible.builtin.include_tasks: ../tasks/vcenter-postgres-health-check.yml
+
+        - name: Combine originally-detected and mid-retry-relocated slots for reporting
+          ansible.builtin.set_fact:
+            all_relocated_slots: "{{ (corrupted_slots + (postgres_start.stdout | regex_findall('FOLLOWON_PANIC_SLOT:([^\\n]+)'))) | unique }}"
+      tags: replslot_fix
+
+    # -----------------------------------------------------------------------
+    # Optional: for any host actually fixed, reboot and re-verify
+    # (opt-in via -e verify_reboot=true).
+    # -----------------------------------------------------------------------
+    - name: Reboot vCenter VM and re-verify health after the fix
+      become_user: "{{ autostart_user }}"
+      when: needs_remediation and (verify_reboot | bool)
+      block:
+        - name: Reboot vCenter VM to verify the fix survives a reboot
+          ansible.builtin.command: "{{ vcenter_ssh_cmd }} 'reboot'"
+          ignore_errors: true
+
+        - name: Wait for vCenter to come back up after reboot
+          ansible.builtin.wait_for:
+            host: "{{ vcenter_ip }}"
+            port: 22
+            delay: 15
+            timeout: 900
+
+        - name: Re-verify vCenter services are healthy after reboot
+          ansible.builtin.include_tasks: ../tasks/vcenter-postgres-health-check.yml
+      tags: replslot_fix
+
+    # Each condition below matches the corresponding inline "Report ..." task
+    # earlier in the play, so the two never drift out of sync with each other.
+    - name: Set outcome — healthy
+      ansible.builtin.set_fact:
+        overall_outcome_msg: "HEALTHY — vmware-vpostgres was already Running, no action taken."
+      when: vpostgres_already_running
+      tags: replslot_fix
+
+    - name: Set outcome — not applicable
+      ansible.builtin.set_fact:
+        overall_outcome_msg: "NOT APPLICABLE — vmware-vpostgres is down but no known corruption pattern was found; investigate manually."
+      when: not vpostgres_already_running and corrupted_slots | length == 0
+      tags: replslot_fix
+
+    - name: Set outcome — dry run
+      ansible.builtin.set_fact:
+        overall_outcome_msg: "DRY RUN — detected corruption ({{ corrupted_slots | join(', ') }}); would have remediated. No changes made."
+      when: not vpostgres_already_running and corrupted_slots | length > 0 and dry_run | bool
+      tags: replslot_fix
+
+    - name: Set outcome — fixed
+      ansible.builtin.set_fact:
+        overall_outcome_msg: "FIXED — remediated slot(s): {{ all_relocated_slots | join(', ') }}. Backups under {{ vpostgres_backup_dir }}/{{ backup_run_ts }}/."
+      when: needs_remediation
+      tags: replslot_fix
+
+    - name: Overall outcome
+      ansible.builtin.debug:
+        msg: "{{ overall_outcome_msg }}"
+      tags: replslot_fix

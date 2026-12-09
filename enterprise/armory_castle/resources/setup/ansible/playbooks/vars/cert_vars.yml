@@ -1,0 +1,102 @@
+---
+certs_folder: "../files/certs"
+certs_bucket: "er8-vendor-resources"
+bucket_path: "certs"
+
+ca_cert_name: "COUNCILCA"
+ca_domain: "councilcasecurity.com"
+# crl will be hosted at councilcasecurity.com/councilca.crl
+ca_crl_url: "http://{{ ca_domain }}/{{ ca_cert_name | lower }}.crl"
+
+ca_common_name: "Council Secure Certificates Intermediate CA"
+ca_country_name: "WT"
+ca_locality_name: "Cove"
+ca_organization_name: "Council Secure Certificates"
+ca_state_or_province_name: "Kynance"
+
+cert_domains:
+  - domain: "{{ hostvars['detections-addc-srv1'].domain_dns_domain_name }}"
+    sites:
+      - name: sso
+        dns:
+          - sso
+          - web
+          - "{{ hostvars['detections-dmz-sso-srv1'].fqdn }}"
+        ip: "{{ hostvars['detections-dmz-sso-srv1'].ansible_host }}"
+      - name: guac
+        dns:
+          - guac
+          - "{{ hostvars['detections-dmz-guac-srv1'].fqdn }}"
+        ip: "{{ hostvars['detections-dmz-guac-srv1'].ansible_host }}"
+      - name: vcenter
+        dns:
+          - vcenter
+          - "{{ hostvars['detections-vcenter-srv1'].fqdn }}"
+        ip: "{{ hostvars['detections-vcenter-srv1'].ansible_host }}"
+#      - name: web
+#        dns:
+#          - web
+#          - "{{ hostvars['detections-dmz-web-srv1'].fqdn }}"
+#        ip: "{{ hostvars['detections-dmz-web-srv1'].ansible_host }}"
+
+#      - name: airbyte
+#        dns:
+#          - "{{ app_configuration.airbyte_fqdn | split('.') | first }}"
+#        ip: "{{ hostvars['cloud-airbyte-srv1'].ansible_host }}"
+#      - name: gitlab
+#        dns:
+#          - "{{ hostvars['cloud-gitlab-srv1'].fqdn }}"
+#          - "{{ app_configuration.gitlab_fqdn | split('.') | first }}"
+#        ip: "{{ hostvars['cloud-gitlab-srv1'].ansible_host }}"
+      - name: mail
+        dns:
+          - mail
+          - "{{ hostvars['detections-dmz-exchange-srv1'].fqdn }}"
+        ip: "{{ hostvars['detections-dmz-exchange-srv1'].ansible_host }}"
+  - domain: "{{ hostvars['protections-addc-srv1'].domain_dns_domain_name }}"
+    sites:
+      - name: sso
+        dns:
+          - sso
+          - web
+          - "{{ hostvars['protections-dmz-sso-srv1'].fqdn }}"
+        ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+      - name: guac
+        dns:
+          - guac
+          - "{{ hostvars['protections-dmz-guac-srv1'].fqdn }}"
+        ip: "{{ hostvars['protections-dmz-guac-srv1'].ansible_host }}"
+      - name: vcenter
+        dns:
+          - vcenter
+          - "{{ hostvars['protections-vcenter-srv1'].fqdn }}"
+        ip: "{{ hostvars['protections-vcenter-srv1'].ansible_host }}"
+#      - name: web
+#        dns:
+#          - web
+#          - "{{ hostvars['protections-dmz-web-srv1'].fqdn }}"
+#        ip: "{{ hostvars['protections-dmz-web-srv1'].ansible_host }}"
+#      - name: fleet
+#        dns:
+#          - fleet
+#          - knights
+#        ip: "{{ hostvars['protections-mdm-srv1'].ansible_host }}"
+      - name: mail
+        dns:
+          - mail
+          - "{{ hostvars['protections-dmz-exchange-srv1'].fqdn }}"
+        ip: "{{ hostvars['protections-dmz-exchange-srv1'].ansible_host }}"
+#  - domain: kingslanding-hr.com
+#    sites:
+#      - name: api
+#        dns:
+#          - api
+#          - mesh
+#          - rmm
+#        ip: "{{ hostvars['rmm-srv1'].ansible_host }}"
+#  - domain: braavos.com
+#    sites:
+#      - name: idp
+#        dns:
+#          - idp
+#        ip: "{{ hostvars['red-idp-srv1'].ansible_host }}"

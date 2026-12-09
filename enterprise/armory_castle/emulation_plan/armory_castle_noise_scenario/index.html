@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ST8G6EL3M2"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-ST8G6EL3M2');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/ael">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>ARMORY CASTLE Noise Scenario</title>
+    <meta name="title" content="ARMORY CASTLE Noise Scenario">
+    <meta name="description" content="The following procedures setup noise for the ARMORY CASTLE Scenario.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario/">
+    <meta property="og:title" content="ARMORY CASTLE Noise Scenario">
+    <meta property="og:description" content="The following procedures setup noise for the ARMORY CASTLE Scenario.">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario/">
+    <meta name="twitter:title" content="ARMORY CASTLE Noise Scenario">
+    <meta name="twitter:description" content="The following procedures setup noise for the ARMORY CASTLE Scenario.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../../favicon.png" />
+    <link href="../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../../resources/js/prism.js?v=4.6.0.850146104165" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/armory_castle/" class="pr-4">
+                                ARMORY CASTLE
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/armory_castle/emulation_plan/" class="pr-4">
+                                ARMORY CASTLE Emulation Plans
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario/" class="pr-4">
+                                ARMORY CASTLE Noise Scenario
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="armory-castle-noise-scenario">ARMORY CASTLE Noise Scenario</h1>
+<h2 id="step-0---setup">Step 0 - Setup</h2>
+<h3 id="voice-track">Voice Track</h3>
+<p>The following procedures setup noise for the ARMORY CASTLE Scenario.</p>
+<h3 id="procedures">Procedures</h3>
+<ul>
+<li>
+<p>From your local host, RDP to the Windows jumpbox <code translate="no" v-pre>jumpbox (11.11.110.37)</code> if an
+RDP session does not already exist.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | 11.11.110.37 | op1 | Atrocious-Cathedral">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.11.110.37</td>
+<td>op1</td>
+<td>Atrocious-Cathedral</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p>In the jumpbox, open Edge, browse to the SSO URL <code translate="no" v-pre>https://sso.islanublar.net/</code>,
+and log in as <code translate="no" v-pre>dnedry</code></p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | `https://sso.islanublar.net/` | dnedry | Dune-Nebula">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code translate="no" v-pre>https://sso.islanublar.net/</code></td>
+<td>dnedry</td>
+<td>Dune-Nebula</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p>When prompted for the MFA token, switch to the existing Kali RDP session and
+open a new terminal window. Execute the TOTP CLI utility to generate a new token
+using the following command, entering the following password when prompted. Copy
+the OTP and paste it into the SSO portal, then click Continue.</p>
+<retype-table copy-text="| Password
+  |  -
+  | Dreamland-Gondola">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dreamland-Gondola</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">totp-cli generate detsso dnedry</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Password: ***
+######</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p>In the SSO dashboard, open the Guacamole application in a new tab and click the
+Linux workstation <code translate="no" v-pre>hippodraco</code> to RDP into it. When prompted, provide the
+following credentials.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | hippodraco | dnedry | Dune-Nebula">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hippodraco</td>
+<td>dnedry</td>
+<td>Dune-Nebula</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+</ul>
+<h2 id="step-1---vcenter-esxi-admin-ops---vm-activity">Step 1 - vCenter ESXi Admin Ops - VM Activity</h2>
+<h3 id="voice-track-1">Voice Track</h3>
+<p>The VMware vCenter administrator conducts routine virtualization infrastructure
+management and maintenance activities to ensure availability, performance, and
+operational stability across the enterprise environment. Additionally, the
+vCenter administrator performs secure remote access to ESXi for diagnostics and
+configuration validation. These routine administrative procedures help maintain
+system reliability, support business continuity requirements, and ensure the
+virtual infrastructure remains compliant with organizational, operational, and
+security standards.</p>
+<h3 id="procedures-1">Procedures</h3>
+<ul>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> From the Linux workstation <code translate="no" v-pre>hippodraco</code>, open Firefox and navigate to the
+VMware vSphere management portal at <code translate="no" v-pre>https://vcenter.islanublar.net:9443</code>. Sign
+into vCenter using the provided authorized administrative credentials.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | https://vcenter.islanublar.net:9443/ui/#/login (192.168.122.66) | root | tester123$">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://vcenter.islanublar.net:9443/ui/#/login" class="outbound" target="_blank"><span>https://vcenter.islanublar.net:9443/ui/#/login</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a> (192.168.122.66)</td>
+<td>root</td>
+<td>tester123$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> You will now be on the ESXi Host Client page. On the left hand side, navigate
+to Virtual Machines. Under Virtual Machines, find <code translate="no" v-pre>vcenter01</code>. Right click the
+VM. Select <code translate="no" v-pre>Snapshots</code> → <code translate="no" v-pre>Take a Snapshot</code>. Under &quot;Name&quot;, enter <code translate="no" v-pre>vcenter01 test snapshot</code>. Leave the rest as default. Click <code translate="no" v-pre>Take Snapshot</code>. Open the Recent
+Tasks pane at the bottom and wait for the task to complete before proceeding to
+the next step. This may take a few minutes.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F4F8;</span> Screenshot the following items:</p>
+<ul>
+<li><span class="docs-emoji">&#x1F4FA;</span> The RDP window</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Verify the snapshot by right-clicking <code translate="no" v-pre>vcenter01</code> under Virtual machine.
+Select Snapshots → Manage Snapshots to see the snapshot tree.
+Select the
+snapshot by selecting <code translate="no" v-pre>vcenter01 test snapshot</code> in the tree and then click
+<code translate="no" v-pre>Delete Snapshot</code>. Confirm the deletion by clicking <code translate="no" v-pre>Remove</code>. Observe the Recent
+Tasks pane at the bottom and wait for the task to complete before proceeding to
+the next step.</p>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Completed successfully</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F4F8;</span> Screenshot the following items:</p>
+<ul>
+<li><span class="docs-emoji">&#x1F4FA;</span> The RDP window</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Under the same Virtual Machine display, click the button for <code translate="no" v-pre>Create / Register VM</code>. Select <code translate="no" v-pre>Create a new virtual machine</code>. Click Next.
+Under Name,
+enter <code translate="no" v-pre>Test VM</code>. Under Compatibility, leave as default. Under Guest OS Family,
+select <code translate="no" v-pre>Linux</code>. Under Guest OS Version, select <code translate="no" v-pre>Ubuntu Linux (64-bit)</code>. Click
+Next. Leave <code translate="no" v-pre>Select storage</code> as default. Click Next.
+Under Customize settings,
+change the Host device dropdown under <code translate="no" v-pre>CD/DVD Drive 1</code> to Datastore file. Select
+ISOs -&gt; <code translate="no" v-pre>ubuntu-26.04-live-server-amd64.iso</code>. Click Next.
+Review the settings
+and click Finish.
+Observe the Recent Tasks pane at the bottom and wait for the
+task to complete before proceeding to the next step.</p>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Completed successfully</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F4F8;</span> Screenshot the following items:</p>
+<ul>
+<li><span class="docs-emoji">&#x1F4FA;</span> The RDP window</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Once the VM is created, power on the VM by right-clicking the VM → Power →
+Power On. Click on the VM to open the console.
+Go through the Ubuntu
+installation process to install Ubuntu on the VM. Press Enter for selecting
+language and keyboard layout. For the installation type, select Ubuntu Server
+(minimized). Choose the default setting by pressing Enter for the networking
+portions.
+For storage, choose defaults and select Done. A dialog box with
+<code translate="no" v-pre>Confirm destructive action</code> will appear. Select Continue and press Enter. For
+profile configuration, enter <code translate="no" v-pre>test</code> for all fields. Select <code translate="no" v-pre>Skip For Now</code> when
+asked for upgrading to Ubuntu Pro. Select Install OpenSSH server for SSH
+configuration and press Done. Do not install additional snaps and press Done.
+Observe the Recent Tasks pane at the bottom and wait for the task to complete
+before proceeding to the next step.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F4F8;</span> Screenshot the following items:</p>
+<ul>
+<li><span class="docs-emoji">&#x1F4FA;</span> The RDP window</li>
+</ul>
+</li>
+<li>
+<p>Once installation is completed, power off the test machine right-clicking the VM
+→ Power → Power Off. Then right click on the test machine and select Edit
+Settings. Under the VM Hardware tab, change the dropdown for CD/DVD Drive 1 back
+to Host Device and click Save. Power the VM back on.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> After the VM reboots, log in to the newly created Ubuntu VM as the <code translate="no" v-pre>test</code>
+user.</p>
+<retype-table copy-text="| Username | Password
+  |  - | -
+  | test | test">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>test</td>
+<td>test</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to find the <code translate="no" v-pre>192.168.122.X</code> IP address for the newly
+created Linux VM. Save this IP address for the upcoming SSH command.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ip a</code></pre>
+</doc-codeblock></div>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Open a new terminal on the <strong>Linux workstation</strong> <code translate="no" v-pre>hippodraco</code>. Execute the
+below command to SSH into the newly created Ubuntu VM using the vCenter EC2 host
+<code translate="no" v-pre>brachio</code> as a jumpbox. Make sure to replace <code translate="no" v-pre>&lt;ubuntu_vm_ip&gt;</code> with the IP
+address of the Ubuntu VM that you just obtained from the previous <code translate="no" v-pre>ip a</code>
+command. When prompted for the <code translate="no" v-pre>test</code> user password, use <code translate="no" v-pre>test</code>.</p>
+<retype-table copy-text="| Username | Password
+  |  - | -
+  | dnedry | Dune-Nebula">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dnedry</td>
+<td>Dune-Nebula</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ssh -J dnedry@10.22.3.102 test@&lt;ubuntu_vm_ip&gt;</code></pre>
+</doc-codeblock></div>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> After logging into the VM through SSH, run the following command.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">whoami</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">test</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p>In the SSH session, type <code translate="no" v-pre>exit</code> to close the SSH session. Power off the VM by
+right-clicking the VM → Power → Power Off. Close any remaining terminal sessions
+and log out of the vCenter web GUI by clicking on the user name in top right and
+clicking Logout.</p>
+</li>
+</ul>
+<h3 id="reference-tables">Reference Tables</h3>
+<retype-table copy-text="| Tactic | Technique ID | Technique Name | Platform | Detection Criteria | Category | Red Team Activity | Hosts | Users | Source Code Links | Relevant CTI Reports
+|  - | - | - | - | - | - | - | - | - | - | -
+| Defense Evasion | T1078.003 | Valid Accounts: Local Accounts | Linux | vCenter Admin `root` logs into vCenter web interface. | Benign | Legitimate user account `root` logs into vCenter GUI | vcenter.islanublar.net (192.168.122.66) | root | - | -
+| Defense Evasion | T1578.001 | Modify Cloud Compute Infrastructure: Create Snapshot | Linux | Legitimate administrator `root` creates a snapshot of the `vcenter01` VM using the web GUI. | Benign | vCenter admin `root` creates snapshot of the `vcenter01` VM for backup purposes. | vcenter.islanublar.net (192.168.122.66) | root | - | -
+| Defense Evasion | T1578 | Modify Cloud Compute Infrastructure | Linux | vCenter admin deletes a test snapshot of the `vcenter01` VM using the web GUI. | Benign | vCenter admin deletes test snapshot of the `vcenter01` VM after verification that snapshots can be created successfully. | vcenter.islanublar.net (192.168.122.66) | root | - | -
+| Defense Evasion | T1578.002 | Modify Cloud Compute Infrastructure: Create Cloud Instance | Linux | vCenter admin creates a new Ubuntu VM from an ISO in the datastore using the web GUI. | Benign | vCenter admin creates a new VM instance for testing and validation purposes. | vcenter.islanublar.net (192.168.122.66) | root | - | -
+| Defense Evasion | T1578.002 | Modify Cloud Compute Infrastructure: Create Cloud Instance | Linux | vCenter admin completes installation of a new Ubuntu VM by using the web GUI. | Benign | vCenter admin completes Ubuntu installation for internal usage. | vcenter.islanublar.net (192.168.122.66) | root | - | -
+| Defense Evasion | T1078.003 | Valid Accounts: Local Accounts | Linux | User `test` logs into the newly created Ubuntu VM. | Benign | User `test` logs into the newly created Ubuntu VM | test (192.168.122.X) | test | - | -
+| Discovery | T1016 | System Network Configuration Discovery | Linux | User `test` executes the `ip a` command. | Benign | User `test` discovers the IP address of the Linux VM | test (192.168.122.X) | test | - | -
+| Lateral Movement | T1021.004 | Remote Services: SSH | Linux | vCenter admin SSH's into the newly created Ubuntu VM after completing installation. | Benign | vCenter admin tests SSH connectivity to new Ubuntu installation. | vcenter.islanublar.net (192.168.122.66) | test | - | -
+| Lateral Movement | T1021.004 | Remote Services: SSH | Linux | vCenter admin's SSH connection to the newly created Ubuntu VM goes through the vCenter EC2 host as an SSH jump box. | Benign | vCenter admin tests SSH connectivity to new Ubuntu installation using the vCenter EC2 host as an SSH jump box. | brachio (10.22.3.102) | dnedry | - | -
+| Defense Evasion | T1078.003 | Valid Accounts: Local Accounts | Linux | User `test` logs into the newly created Ubuntu VM over SSH. | Benign | User `test` logs into the newly created Ubuntu VM over SSH | test (192.168.122.X) | test | - | -
+| Defense Evasion | T1078.002 | Valid Accounts: Domain Accounts | Linux | User `dnedry` logs into the vCenter EC2 host over SSH. | Benign | User `dnedry` logs into the vCenter EC2 host over SSH | brachio (10.22.3.102) | dnedry | - | -
+| Discovery | T1033 | System Owner/User Discovery | Linux | Newly created test user runs whoami command on the newly created Ubuntu VM. | Benign | Newly created test user runs whoami command on the newly created Ubuntu VM to verify the user context of the session. | test (192.168.122.X) | test | - | -">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Technique ID</th>
+<th>Technique Name</th>
+<th>Platform</th>
+<th>Detection Criteria</th>
+<th>Category</th>
+<th>Red Team Activity</th>
+<th>Hosts</th>
+<th>Users</th>
+<th>Source Code Links</th>
+<th>Relevant CTI Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.003</td>
+<td>Valid Accounts: Local Accounts</td>
+<td>Linux</td>
+<td>vCenter Admin <code translate="no" v-pre>root</code> logs into vCenter web interface.</td>
+<td>Benign</td>
+<td>Legitimate user account <code translate="no" v-pre>root</code> logs into vCenter GUI</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1578.001</td>
+<td>Modify Cloud Compute Infrastructure: Create Snapshot</td>
+<td>Linux</td>
+<td>Legitimate administrator <code translate="no" v-pre>root</code> creates a snapshot of the <code translate="no" v-pre>vcenter01</code> VM using the web GUI.</td>
+<td>Benign</td>
+<td>vCenter admin <code translate="no" v-pre>root</code> creates snapshot of the <code translate="no" v-pre>vcenter01</code> VM for backup purposes.</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1578</td>
+<td>Modify Cloud Compute Infrastructure</td>
+<td>Linux</td>
+<td>vCenter admin deletes a test snapshot of the <code translate="no" v-pre>vcenter01</code> VM using the web GUI.</td>
+<td>Benign</td>
+<td>vCenter admin deletes test snapshot of the <code translate="no" v-pre>vcenter01</code> VM after verification that snapshots can be created successfully.</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1578.002</td>
+<td>Modify Cloud Compute Infrastructure: Create Cloud Instance</td>
+<td>Linux</td>
+<td>vCenter admin creates a new Ubuntu VM from an ISO in the datastore using the web GUI.</td>
+<td>Benign</td>
+<td>vCenter admin creates a new VM instance for testing and validation purposes.</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1578.002</td>
+<td>Modify Cloud Compute Infrastructure: Create Cloud Instance</td>
+<td>Linux</td>
+<td>vCenter admin completes installation of a new Ubuntu VM by using the web GUI.</td>
+<td>Benign</td>
+<td>vCenter admin completes Ubuntu installation for internal usage.</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.003</td>
+<td>Valid Accounts: Local Accounts</td>
+<td>Linux</td>
+<td>User <code translate="no" v-pre>test</code> logs into the newly created Ubuntu VM.</td>
+<td>Benign</td>
+<td>User <code translate="no" v-pre>test</code> logs into the newly created Ubuntu VM</td>
+<td>test (192.168.122.X)</td>
+<td>test</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1016</td>
+<td>System Network Configuration Discovery</td>
+<td>Linux</td>
+<td>User <code translate="no" v-pre>test</code> executes the <code translate="no" v-pre>ip a</code> command.</td>
+<td>Benign</td>
+<td>User <code translate="no" v-pre>test</code> discovers the IP address of the Linux VM</td>
+<td>test (192.168.122.X)</td>
+<td>test</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Lateral Movement</td>
+<td>T1021.004</td>
+<td>Remote Services: SSH</td>
+<td>Linux</td>
+<td>vCenter admin SSH&#x27;s into the newly created Ubuntu VM after completing installation.</td>
+<td>Benign</td>
+<td>vCenter admin tests SSH connectivity to new Ubuntu installation.</td>
+<td>vcenter.islanublar.net (192.168.122.66)</td>
+<td>test</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Lateral Movement</td>
+<td>T1021.004</td>
+<td>Remote Services: SSH</td>
+<td>Linux</td>
+<td>vCenter admin&#x27;s SSH connection to the newly created Ubuntu VM goes through the vCenter EC2 host as an SSH jump box.</td>
+<td>Benign</td>
+<td>vCenter admin tests SSH connectivity to new Ubuntu installation using the vCenter EC2 host as an SSH jump box.</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.003</td>
+<td>Valid Accounts: Local Accounts</td>
+<td>Linux</td>
+<td>User <code translate="no" v-pre>test</code> logs into the newly created Ubuntu VM over SSH.</td>
+<td>Benign</td>
+<td>User <code translate="no" v-pre>test</code> logs into the newly created Ubuntu VM over SSH</td>
+<td>test (192.168.122.X)</td>
+<td>test</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.002</td>
+<td>Valid Accounts: Domain Accounts</td>
+<td>Linux</td>
+<td>User <code translate="no" v-pre>dnedry</code> logs into the vCenter EC2 host over SSH.</td>
+<td>Benign</td>
+<td>User <code translate="no" v-pre>dnedry</code> logs into the vCenter EC2 host over SSH</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1033</td>
+<td>System Owner/User Discovery</td>
+<td>Linux</td>
+<td>Newly created test user runs whoami command on the newly created Ubuntu VM.</td>
+<td>Benign</td>
+<td>Newly created test user runs whoami command on the newly created Ubuntu VM to verify the user context of the session.</td>
+<td>test (192.168.122.X)</td>
+<td>test</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="step-2---vcenter-admin-ops-vcenter-server-management">Step 2 - vCenter Admin Ops: vCenter Server Management</h2>
+<h3 id="voice-track-2">Voice Track</h3>
+<p>The VMware vCenter administrator conducts regular management activities on ESXi
+and vCenter host infrastructure.</p>
+<h3 id="procedures-2">Procedures</h3>
+<ul>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Return to your RDP session to the jumpbox and navigate back to the Guacamole
+session for the Linux workstation <code translate="no" v-pre>hippodraco</code>. Open a new terminal by going to
+Applications -&gt; System -&gt; xfce terminal.
+Log into the vCenter EC2 host <code translate="no" v-pre>brachio</code>
+via <code translate="no" v-pre>ssh</code> using the following command and credentials.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | brachio | dnedry | Dune-Nebula">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>brachio</td>
+<td>dnedry</td>
+<td>Dune-Nebula</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ssh dnedry@brachio.islanublar.net</code></pre>
+</doc-codeblock></div>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In the SSH session, run the following command to determine the version of the
+hypervisor.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo virsh version</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Compiled against library: libvirt 10.0.0
+Using library: libvirt 10.0.0
+Using API: QEMU 10.0.0
+Running hypervisor: QEMU 8.2.2</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to determine the existing storage pools in the
+hypervisor</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo virsh pool-list</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Name   State    Autostart
+----------------------------
+  esxi   active   yes
+  iso    active   yes</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Within your current SSH session, log into the ESXi host via SSH using the
+following command.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo ssh -i /home/ubuntu/.ssh/esxi_autostart root@192.168.122.245</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">The time and date of this login have been sent to the system logs.
+
+WARNING:
+   All commands run on the ESXi shell are logged and may be included in
+   support bundles. Do not provide passwords directly on the command line.
+   Most tools can prompt for secrets or accept them from standard input.
+
+VMware offers supported, powerful system administration tools.  Please
+see www.vmware.com/go/sysadmintools for details.
+
+The ESXi Shell can be disabled by an administrative user. See the
+vSphere Security documentation for more information.
+[root@esxi01:~] </code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to list all registered VMs and their VMIDs.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">vim-cmd vmsvc/getallvms</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Vmid       Name                          File                             Guest OS          Version             Annotation           
+1      vcenter01      [datastore1] vcenter01/vcenter01.vmx         other3xLinux64Guest      vmx-10    VMware vCenter Server Appliance
+11     Test Machine   [datastore1] Test Machine/Test Machine.vmx   ubuntu64Guest            vmx-20                                   
+12     backup-vm      [datastore1] backup-vm/backup-vm.vmx         ubuntu64Guest            vmx-20                                   
+2      ADDC           [datastore1] ADDC/ADDC.vmx                   windows2019srv_64Guest   vmx-20</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to get a summary of the backup VM with VMID 12.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">vim-cmd vmsvc/get.summary 12</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Listsummary:
+(vim.vm.Summary) {
+   vm = 'vim.VirtualMachine:12', 
+   runtime = (vim.vm.RuntimeInfo) {
+      device = &lt;unset&gt;, 
+      host = 'vim.HostSystem:ha-host', 
+      connectionState = &quot;connected&quot;, 
+      powerState = &quot;poweredOff&quot;, 
+      vmFailoverInProgress = false, 
+      faultToleranceState = &quot;notConfigured&quot;, 
+      dasVmProtection = (vim.vm.RuntimeInfo.DasProtectionState) null, 
+      toolsInstallerMounted = false, 
+...</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Once logged into the ESXi host, run the following command to determine the
+system uptime.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">esxcli system stats uptime get</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">XXXXXXXXXX</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to display any VMkernel observation events. Once
+displayed, press <code translate="no" v-pre>Ctrl+C</code> to exit the command.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">tail -n 10 /var/run/log/vobd.log</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">2026-07-29T20:15:47.142Z In(14) vobd[524553]:  [UserLevelCorrelator] 33098170676us: [esx.audit.ssh.session.opened] SSH session was opened for 'root@192.168.122.1'.</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Run the following command to create a log support bundle for offline
+troubleshooting.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">vm-support -w /vmfs/volumes/datastore1/</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">20:59:13: Gathering output from /usr/lib/vmware/vm-support/bin/
+encryption-epilog20:59:13:Done.
+Please attach this file when submitting an incident report.
+To file a support incident, go to http://www.vmware.com/support/sr/sr_login.jsp
+To see the files collected, check '/vmfs/volumes/datastore1/esx-esxi01-2026-07-29--20.56-532128.tgz'</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p>Run the <code translate="no" v-pre>exit</code> command repeatedly until all SSH sessions and bash terminals have
+been exited. Then log out of the Linux workstation and then out of the Guacamole
+session. Close the Guacamole tab when finished.</p>
+</li>
+<li>
+<p>Switch to the SSO dashboard tab and sign out.</p>
+</li>
+</ul>
+<h3 id="reference-tables-1">Reference Tables</h3>
+<retype-table copy-text="| Tactic | Technique ID | Technique Name | Platform | Detection Criteria | Category | Red Team Activity | Hosts | Users | Source Code Links | Relevant CTI Reports
+|  - | - | - | - | - | - | - | - | - | - | -
+| Defense Evasion | T1078.003 | Valid Accounts: Local Accounts | Linux | vCenter Admin logs into brachio. | Benign | Legitimate user logs into host for vCenter administration | brachio (10.22.3.102) | dnedry | - | -
+| Lateral Movement | T1021.004 | Remote Services: SSH | Linux | vCenter Admin `dnedry` logs into `brachio (10.22.3.102)` over SSH | Benign | vCenter admin logs into the vCenter EC2 host over SSH. | brachio (10.22.3.102) | dnedry | - | -
+| Discovery | T1082 | System Information Discovery | Linux | vCenter admin executes `virsh version`. | Benign | vCenter admin verifies the hypervisor version | brachio (10.22.3.102) | dnedry, root | - | -
+| Privilege Escalation | T1548.003 | Abuse Elevation Control Mechanism: Sudo and Sudo Caching | Linux | vCenter admin uses the `sudo` command to run as `root`. | Benign | vCenter admin runs commands using `sudo` | brachio (10.22.3.102) | dnedry, root | - | -
+| Discovery | T1680 | Local Storage Discovery | Linux | vCenter admin executes the `virsh pool-list` command | Benign | vCenter admin views the existing storage pools in the hypervisor | brachio (10.22.3.102) | dnedry, root | - | -
+| Defense Evasion | T1078.003 | Valid Accounts: Local Accounts | Linux, ESXi | vCenter Admin SSHes into `192.168.122.245` as `root`. | Benign | Legitimate user SSHes into ESXi host as root | esxi01 (192.168.122.245) | root | - | -
+| Lateral Movement | T1021.004 | Remote Services: SSH | Linux, ESXi | vCenter Admin SSHes into `192.168.122.245` as `root`. | Benign | Legitimate user SSHes into ESXi host as root | esxi01 (192.168.122.245), brachio (10.22.3.102) | dnedry, root | - | -
+| Discovery | T1673 | Virtual Machine Discovery | Linux, ESXi | `root` executes `vim-cmd vmsvc/getallvms`. | Benign | vCenter admin lists all registered VMs | esxi01 (192.168.122.245) | root | - | -
+| Discovery | T1673 | Virtual Machine Discovery | Linux, ESXi | `root` executes `vim-cmd vmsvc/get.summary 12`. | Benign | vCenter admin views information for the backup VM | esxi01 (192.168.122.245) | root | - | -
+| Discovery | T1082 | System Information Discovery | Linux, ESXi | `root` executes `esxcli system stats uptime get`. | Benign | vCenter admin views the system uptime for the ESXi host | esxi01 (192.168.122.245) | root | - | -
+| Discovery | T1654 | Log Enumeration | Linux, ESXi | `root` accesses `/var/run/log/vobd.log`. | Benign | vCenter admin displays VMkernel observation events from `/var/run/log/vobd.log` | esxi01 (192.168.122.245) | root | - | -
+| Collection | T1005 | Data from Local System | Linux, ESXi | `root` executes `vm-support -w /vmfs/volumes/datastore1/vm-support-bundle`. | Benign | vCenter admin creates a log support bundle for offline troubleshooting | esxi01 (192.168.122.245) | root | - | -">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Technique ID</th>
+<th>Technique Name</th>
+<th>Platform</th>
+<th>Detection Criteria</th>
+<th>Category</th>
+<th>Red Team Activity</th>
+<th>Hosts</th>
+<th>Users</th>
+<th>Source Code Links</th>
+<th>Relevant CTI Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.003</td>
+<td>Valid Accounts: Local Accounts</td>
+<td>Linux</td>
+<td>vCenter Admin logs into brachio.</td>
+<td>Benign</td>
+<td>Legitimate user logs into host for vCenter administration</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Lateral Movement</td>
+<td>T1021.004</td>
+<td>Remote Services: SSH</td>
+<td>Linux</td>
+<td>vCenter Admin <code translate="no" v-pre>dnedry</code> logs into <code translate="no" v-pre>brachio (10.22.3.102)</code> over SSH</td>
+<td>Benign</td>
+<td>vCenter admin logs into the vCenter EC2 host over SSH.</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1082</td>
+<td>System Information Discovery</td>
+<td>Linux</td>
+<td>vCenter admin executes <code translate="no" v-pre>virsh version</code>.</td>
+<td>Benign</td>
+<td>vCenter admin verifies the hypervisor version</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry, root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Privilege Escalation</td>
+<td>T1548.003</td>
+<td>Abuse Elevation Control Mechanism: Sudo and Sudo Caching</td>
+<td>Linux</td>
+<td>vCenter admin uses the <code translate="no" v-pre>sudo</code> command to run as <code translate="no" v-pre>root</code>.</td>
+<td>Benign</td>
+<td>vCenter admin runs commands using <code translate="no" v-pre>sudo</code></td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry, root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1680</td>
+<td>Local Storage Discovery</td>
+<td>Linux</td>
+<td>vCenter admin executes the <code translate="no" v-pre>virsh pool-list</code> command</td>
+<td>Benign</td>
+<td>vCenter admin views the existing storage pools in the hypervisor</td>
+<td>brachio (10.22.3.102)</td>
+<td>dnedry, root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Defense Evasion</td>
+<td>T1078.003</td>
+<td>Valid Accounts: Local Accounts</td>
+<td>Linux, ESXi</td>
+<td>vCenter Admin SSHes into <code translate="no" v-pre>192.168.122.245</code> as <code translate="no" v-pre>root</code>.</td>
+<td>Benign</td>
+<td>Legitimate user SSHes into ESXi host as root</td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Lateral Movement</td>
+<td>T1021.004</td>
+<td>Remote Services: SSH</td>
+<td>Linux, ESXi</td>
+<td>vCenter Admin SSHes into <code translate="no" v-pre>192.168.122.245</code> as <code translate="no" v-pre>root</code>.</td>
+<td>Benign</td>
+<td>Legitimate user SSHes into ESXi host as root</td>
+<td>esxi01 (192.168.122.245), brachio (10.22.3.102)</td>
+<td>dnedry, root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1673</td>
+<td>Virtual Machine Discovery</td>
+<td>Linux, ESXi</td>
+<td><code translate="no" v-pre>root</code> executes <code translate="no" v-pre>vim-cmd vmsvc/getallvms</code>.</td>
+<td>Benign</td>
+<td>vCenter admin lists all registered VMs</td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1673</td>
+<td>Virtual Machine Discovery</td>
+<td>Linux, ESXi</td>
+<td><code translate="no" v-pre>root</code> executes <code translate="no" v-pre>vim-cmd vmsvc/get.summary 12</code>.</td>
+<td>Benign</td>
+<td>vCenter admin views information for the backup VM</td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1082</td>
+<td>System Information Discovery</td>
+<td>Linux, ESXi</td>
+<td><code translate="no" v-pre>root</code> executes <code translate="no" v-pre>esxcli system stats uptime get</code>.</td>
+<td>Benign</td>
+<td>vCenter admin views the system uptime for the ESXi host</td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1654</td>
+<td>Log Enumeration</td>
+<td>Linux, ESXi</td>
+<td><code translate="no" v-pre>root</code> accesses <code translate="no" v-pre>/var/run/log/vobd.log</code>.</td>
+<td>Benign</td>
+<td>vCenter admin displays VMkernel observation events from <code translate="no" v-pre>/var/run/log/vobd.log</code></td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>T1005</td>
+<td>Data from Local System</td>
+<td>Linux, ESXi</td>
+<td><code translate="no" v-pre>root</code> executes <code translate="no" v-pre>vm-support -w /vmfs/volumes/datastore1/vm-support-bundle</code>.</td>
+<td>Benign</td>
+<td>vCenter admin creates a log support bundle for offline troubleshooting</td>
+<td>esxi01 (192.168.122.245)</td>
+<td>root</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div id="retype-backlinks">
+    <h2>See also</h2>
+<div class="card-compact-group">
+<div class="card-compact-container">
+    <a href="/ael/enterprise/armory_castle/emulation_plan/" class="group card-compact no-link">
+        <div class="card-compact-body">
+            <div class="card-compact-header">
+                <span class="card-compact-title">ARMORY CASTLE Emulation Plans</span>
+            </div>
+            <p class="card-compact-description">This directory contains the emulations for Armory Castle (formerly tracked as UNC5221).</p>
+        </div>
+    </a>
+</div>
+</div>
+</div>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/armory_castle/emulation_plan/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">ARMORY CASTLE Emulation Plans</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/armory_castle/emulation_plan/armory_castle_scenario/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">ARMORY CASTLE Scenario</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "ARMORY CASTLE Noise Scenario", level: 4, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/armory_castle/emulation_plan/armory_castle_noise_scenario.md" }</script>
+</body>
+</html>

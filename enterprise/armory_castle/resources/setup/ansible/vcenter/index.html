@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ST8G6EL3M2"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-ST8G6EL3M2');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/ael">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>vCenter Configuration</title>
+    <meta name="title" content="vCenter Configuration">
+    <meta name="description" content="Overview">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/ansible/vcenter/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/ansible/vcenter/">
+    <meta property="og:title" content="vCenter Configuration">
+    <meta property="og:description" content="Overview">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/ansible/vcenter/">
+    <meta name="twitter:title" content="vCenter Configuration">
+    <meta name="twitter:description" content="Overview">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/ansible/vcenter.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../../../../favicon.png" />
+    <link href="../../../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../../../../resources/js/prism.js?v=4.6.0.850146104165" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../enterprise/armory_castle/" class="pr-4">
+                                ARMORY CASTLE
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Resources
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../enterprise/armory_castle/resources/setup/" class="pr-4">
+                                Infrastructure for ATT&amp;​CK Evaluations — Qilin &amp; ARMORY CASTLE (2026)
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../enterprise/armory_castle/resources/setup/ansible/" class="pr-4">
+                                Configuration Overview
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../enterprise/armory_castle/resources/setup/ansible/vcenter/" class="pr-4">
+                                v​Center Configuration
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="vcenter-configuration">vCenter Configuration</h1>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><doc-anchor-trigger to="#overview">Overview</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#installer-versions">Installer versions</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#topology">Topology</doc-anchor-trigger></li>
+</ul>
+</li>
+<li><doc-anchor-trigger to="#building-the-base-image-manual-one-time">Building the base image (manual, one-time)</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#prerequisites">Prerequisites</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#part-1-nested-esxi-on-ec2">Part 1: Nested ESXi on EC2</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#part-2-deploy-the-vcenter-server-appliance">Part 2: Deploy the vCenter Server Appliance</doc-anchor-trigger></li>
+</ul>
+</li>
+<li><doc-anchor-trigger to="#per-range-configuration-ansible">Per-range configuration (Ansible)</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#operations">Operations</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#power-onoff">Power on/off</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#vpostgres-replication-slot-fix">vpostgres replication-slot fix</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#uploading-images-to-esxi">Uploading images to ESXi</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#expanding-the-datastore">Expanding the datastore</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#virsh-quick-reference">virsh quick reference</doc-anchor-trigger></li>
+</ul>
+</li>
+<li><doc-anchor-trigger to="#workloads">Workloads</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#windows-server-2025-vm-from-a-vmdk">Windows Server 2025 VM from a VMDK</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#smb-backup-vm">SMB backup VM</doc-anchor-trigger></li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="overview">Overview</h2>
+<h3 id="installer-versions">Installer versions</h3>
+<p>vCenter was installed using the following installer versions:</p>
+<ul>
+<li>VMware-VCSA-all-8.0.2-22385739.iso</li>
+<li>VMware-VMvisor-Installer-8.0-20513097.x86_64.iso</li>
+</ul>
+<h3 id="topology">Topology</h3>
+<p>ESXi runs nested as a libvirt/KVM guest on a bare-metal EC2 host (<code translate="no" v-pre>c5.metal</code>). The vCenter Server Appliance (VCSA) runs as a VM on that ESXi host. The built host was saved as a self-owned AMI (<code translate="no" v-pre>pin_esxi_vcenter</code> in <code translate="no" v-pre>terraform/&lt;range&gt;/amis.tf</code>), and each range deploys from that AMI.</p>
+<div id="topology-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">EC2 host (c5.metal, Ubuntu)              inventory group: linux_vcenter
+└── libvirt default network  virbr0  192.168.122.0/24  (dnsmasq @ 192.168.122.1)
+    └── esxi01 (libvirt domain)          192.168.122.245
+        └── vCenter VCSA (VMID 1)        192.168.122.66   datastore: datastore1</code></pre>
+</doc-codeblock></div>
+<p>The fixed IPs, VMID, datastore, and bootstrap credentials are in <code translate="no" v-pre>playbooks/vars/vcenter.yml</code>. The playbooks expect these values, so the base image has to match them.</p>
+<hr>
+<h2 id="building-the-base-image-manual-one-time">Building the base image (manual, one-time)</h2>
+<p>These steps produce the AMI. They don&#x27;t need to be repeated per range.</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>AWS EC2 bare-metal instance with:
+<ul>
+<li>RAM: 32 GB+ for the ESXi VM</li>
+<li>Storage: 250 GB+ free disk space</li>
+<li>vCPUs: 8+ cores</li>
+</ul>
+</li>
+<li>ESXi and VCSA ISOs in S3 (see <doc-anchor-trigger to="#installer-versions">Installer versions</doc-anchor-trigger>)</li>
+</ul>
+<h3 id="part-1-nested-esxi-on-ec2">Part 1: Nested ESXi on EC2</h3>
+<h4 id="step-1-install-the-aws-cli">Step 1: Install the AWS CLI</h4>
+<div id="step-1-install-the-aws-cli-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt update
+sudo apt install unzip -y
+curl &quot;https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip&quot; -o &quot;awscliv2.zip&quot;
+unzip awscliv2.zip
+sudo ./aws/install
+aws --version</code></pre>
+</doc-codeblock></div>
+<h4 id="step-2-download-the-isos-from-s3">Step 2: Download the ISOs from S3</h4>
+<div id="step-2-download-the-isos-from-s3-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">aws s3 cp s3://&lt;bucket&gt;/&lt;ESXi installer ISO&gt; .
+aws s3 cp s3://&lt;bucket&gt;/&lt;VCSA ISO&gt; .</code></pre>
+</doc-codeblock></div>
+<h4 id="step-3-install-kvm-and-virtualization-tools">Step 3: Install KVM and virtualization tools</h4>
+<div id="step-3-install-kvm-and-virtualization-tools-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt install -y qemu-kvm libvirt-daemon-system libvirt-clients bridge-utils \
+  virt-manager virtinst virt-viewer libosinfo-bin cpu-checker
+
+# Add user to virtualization groups
+sudo usermod -aG libvirt,kvm $USER</code></pre>
+</doc-codeblock></div>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-info"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-info" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Important</h5>
+<p>Log out and back in (or reboot) for the group membership to take effect.</p>
+        </div>
+    </div>
+</div>
+<h4 id="step-4-verify-nested-virtualization">Step 4: Verify nested virtualization</h4>
+<div id="step-4-verify-nested-virtualization-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl status libvirtd
+
+cat /sys/module/kvm_intel/parameters/nested   # expected: Y
+kvm-ok                                        # expected: &quot;KVM acceleration can be used&quot;</code></pre>
+</doc-codeblock></div>
+<p>If nested virtualization shows <code translate="no" v-pre>N</code>:</p>
+<div id="step-4-verify-nested-virtualization-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">echo &quot;options kvm_intel nested=1&quot; | sudo tee /etc/modprobe.d/kvm.conf
+sudo modprobe -r kvm_intel
+sudo modprobe kvm_intel</code></pre>
+</doc-codeblock></div>
+<h4 id="step-5-prepare-storage-and-isos">Step 5: Prepare storage and ISOs</h4>
+<div id="step-5-prepare-storage-and-isos-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo mkdir -p /var/lib/libvirt/images/esxi
+sudo mkdir -p /var/lib/libvirt/images/iso
+
+sudo mv ~/&lt;ESXi installer ISO&gt; /var/lib/libvirt/images/iso/
+sudo mv ~/&lt;VCSA ISO&gt; /var/lib/libvirt/images/iso/
+
+sudo chown libvirt-qemu:kvm /var/lib/libvirt/images/esxi
+sudo chown libvirt-qemu:kvm /var/lib/libvirt/images/iso/*.iso</code></pre>
+</doc-codeblock></div>
+<h4 id="step-6-create-the-esxi-vm">Step 6: Create the ESXi VM</h4>
+<div id="step-6-create-the-esxi-vm-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo virt-install \
+  --name esxi01 \
+  --memory 32768 \
+  --vcpus 8,maxvcpus=16 \
+  --cpu host-passthrough \
+  --disk path=/var/lib/libvirt/images/esxi/esxi01-os.qcow2,size=32,format=qcow2,bus=sata,cache=none \
+  --disk path=/var/lib/libvirt/images/esxi/esxi01-datastore.qcow2,size=200,format=qcow2,bus=sata,cache=none \
+  --network network=default,model=e1000e \
+  --graphics vnc,listen=0.0.0.0,port=5901 \
+  --cdrom /var/lib/libvirt/images/iso/&lt;ESXi installer ISO&gt; \
+  --os-variant generic \
+  --noautoconsole \
+  --video qxl</code></pre>
+</doc-codeblock></div>
+<ul>
+<li><strong>Memory:</strong> 32 GB. Adjust this to the RAM available.</li>
+<li><strong>Disks:</strong> 32 GB for the ESXi OS and 200 GB for the datastore.</li>
+<li><strong>Network:</strong> ESXi 8.0 requires the <code translate="no" v-pre>e1000e</code> model.</li>
+<li><strong>VNC:</strong> port 5901.</li>
+</ul>
+<p>The libvirt domain name <code translate="no" v-pre>esxi01</code> must match <code translate="no" v-pre>esxi_libvirt_domain</code> in <code translate="no" v-pre>playbooks/vars/vcenter.yml</code>.</p>
+<h4 id="step-7-install-esxi-through-the-vnc-console">Step 7: Install ESXi through the VNC console</h4>
+<p>From your local machine, open a tunnel and connect a VNC viewer (for example RealVNC on Windows) to <code translate="no" v-pre>localhost:5901</code>:</p>
+<div id="step-7-install-esxi-through-the-vnc-console-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ssh -L 5901:localhost:5901 -i &lt;key&gt;.pem ubuntu@&lt;EC2_IP&gt;</code></pre>
+</doc-codeblock></div>
+<p>In the installer:</p>
+<ol>
+<li>Wait for the installer to boot (about 2 minutes).</li>
+<li>Press <strong>Enter</strong> at &quot;Welcome to VMware ESXi&quot;.</li>
+<li>Press <strong>F11</strong> to accept the EULA.</li>
+<li>Select the <strong>32 GB</strong> disk. Pick the OS disk, not the datastore disk.</li>
+<li>Select the keyboard layout (US Default).</li>
+<li>Set the root password.</li>
+<li>Press <strong>F11</strong> to confirm the installation and wait 5–10 minutes.</li>
+<li>Press <strong>Enter</strong> to reboot.</li>
+</ol>
+<p>After the reboot, start the VM if it isn&#x27;t running:</p>
+<div id="step-7-install-esxi-through-the-vnc-console-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">virsh start esxi01
+virsh list --all</code></pre>
+</doc-codeblock></div>
+<h4 id="step-8-enable-ssh-in-esxi-dcui">Step 8: Enable SSH in ESXi (DCUI)</h4>
+<p>Reconnect to VNC (<code translate="no" v-pre>localhost:5901</code>) and note the DHCP-assigned IP shown on screen.</p>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+            <h5>Note</h5>
+<p>The playbooks expect ESXi at <code translate="no" v-pre>192.168.122.245</code> (<code translate="no" v-pre>esxi_ip</code>). Make sure the ESXi VM gets that address, either with a static IP in the DCUI or a DHCP reservation on the libvirt <code translate="no" v-pre>default</code> network.</p>
+        </div>
+    </div>
+</div>
+<ol>
+<li>Press <strong>F2</strong> and log in as root.</li>
+<li>Go to <strong>Troubleshooting Options</strong>.</li>
+<li>Enable <strong>ESXi Shell</strong>, then enable <strong>SSH</strong>.</li>
+<li>Press <strong>Esc</strong> to exit.</li>
+</ol>
+<h4 id="step-9-open-the-esxi-host-client">Step 9: Open the ESXi Host Client</h4>
+<div id="step-9-open-the-esxi-host-client-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ssh -L 8443:&lt;ESXi_IP&gt;:443 -i &lt;key&gt;.pem ubuntu@&lt;EC2_IP&gt;</code></pre>
+</doc-codeblock></div>
+<p>Browse to <code translate="no" v-pre>https://localhost:8443</code>, accept the self-signed certificate, and log in as <code translate="no" v-pre>root</code> with the ESXi root password.</p>
+<h4 id="step-10-verify-the-datastore">Step 10: Verify the datastore</h4>
+<p>If <strong>Storage</strong> shows no datastore:</p>
+<ol>
+<li><strong>Storage → Datastores → New datastore → Create new VMFS datastore → Next</strong>.</li>
+<li>Name it <code translate="no" v-pre>datastore1</code>. This must match <code translate="no" v-pre>esxi_datastore</code>.</li>
+<li>Select the 200 GB disk, then <strong>Next → Finish</strong>.</li>
+</ol>
+<p>The datastore should show about 198 GB free.</p>
+<h3 id="part-2-deploy-the-vcenter-server-appliance">Part 2: Deploy the vCenter Server Appliance</h3>
+<h4 id="step-1-mount-the-vcsa-iso">Step 1: Mount the VCSA ISO</h4>
+<div id="step-1-mount-the-vcsa-iso-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo mkdir -p /mnt/vcsa
+sudo mount -o loop /var/lib/libvirt/images/iso/&lt;VCSA ISO&gt; /mnt/vcsa
+ls /mnt/vcsa   # expect vcsa-cli-installer, vcsa-ui-installer, vcsa/</code></pre>
+</doc-codeblock></div>
+<p>The message <code translate="no" v-pre>WARNING: source write-protected, mounted read-only</code> is normal for an ISO.</p>
+<h4 id="step-2-create-the-deployment-config">Step 2: Create the deployment config</h4>
+<p>The appliance IP must be <code translate="no" v-pre>192.168.122.66</code> to match <code translate="no" v-pre>vcenter_ip</code>.</p>
+<div id="step-2-create-the-deployment-config-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cat &gt; ~/vcsa-deploy.json &lt;&lt; 'EOF'
+{
+    &quot;__version&quot;: &quot;2.13.0&quot;,
+    &quot;new_vcsa&quot;: {
+        &quot;esxi&quot;: {
+            &quot;hostname&quot;: &quot;&lt;ESXI IP ADDRESS&gt;&quot;,
+            &quot;username&quot;: &quot;root&quot;,
+            &quot;password&quot;: &quot;&lt;ESXI ROOT PASSWORD&gt;&quot;,
+            &quot;deployment_network&quot;: &quot;VM Network&quot;,
+            &quot;datastore&quot;: &quot;datastore1&quot;
+        },
+        &quot;appliance&quot;: {
+            &quot;thin_disk_mode&quot;: true,
+            &quot;deployment_option&quot;: &quot;small&quot;,
+            &quot;name&quot;: &quot;vcenter01&quot;
+        },
+        &quot;network&quot;: {
+            &quot;ip_family&quot;: &quot;ipv4&quot;,
+            &quot;mode&quot;: &quot;static&quot;,
+            &quot;ip&quot;: &quot;192.168.122.66&quot;,
+            &quot;prefix&quot;: &quot;24&quot;,
+            &quot;gateway&quot;: &quot;192.168.122.1&quot;,
+            &quot;dns_servers&quot;: [&quot;192.168.122.1&quot;],
+            &quot;system_name&quot;: &quot;&lt;DESIRED HOSTNAME&gt;&quot;
+        },
+        &quot;os&quot;: {
+            &quot;password&quot;: &quot;&lt;VCENTER ROOT PASSWORD&gt;&quot;,
+            &quot;ssh_enable&quot;: true,
+            &quot;time_tools_sync&quot;: true
+        },
+        &quot;sso&quot;: {
+            &quot;password&quot;: &quot;&lt;VCENTER ROOT PASSWORD&gt;&quot;,
+            &quot;domain_name&quot;: &quot;vsphere.local&quot;
+        }
+    },
+    &quot;ceip&quot;: {
+        &quot;settings&quot;: {
+            &quot;ceip_enabled&quot;: false
+        }
+    }
+}
+EOF</code></pre>
+</doc-codeblock></div>
+<h4 id="step-3-run-the-installer">Step 3: Run the installer</h4>
+<div id="step-3-run-the-installer-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd /mnt/vcsa/vcsa-cli-installer/lin64/
+sudo ./vcsa-deploy install \
+  --accept-eula \
+  --no-ssl-certificate-verification \
+  --verbose \
+  ~/vcsa-deploy.json</code></pre>
+</doc-codeblock></div>
+<p>Deployment takes 40–60 minutes. A successful run ends with:</p>
+<div id="step-3-run-the-installer-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">[SUCCEEDED] Successfully executed Task 'Deploying vCenter Server Appliance'
+...
+vCenter Server deployment completed successfully</code></pre>
+</doc-codeblock></div>
+<p>Note the IP address in the output. You can also find it on the VM&#x27;s <strong>Summary</strong> tab in the ESXi Host Client.</p>
+<h4 id="step-4-open-the-vsphere-client">Step 4: Open the vSphere Client</h4>
+<p>On your local machine (not the EC2 instance), add the vCenter hostname to your hosts file:</p>
+<ul>
+<li>Mac/Linux: <code translate="no" v-pre>/etc/hosts</code></li>
+<li>Windows: <code translate="no" v-pre>C:\Windows\System32\drivers\etc\hosts</code></li>
+</ul>
+<div id="step-4-open-the-vsphere-client-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">127.0.0.1   ip-&lt;IPADDRESS&gt;.ec2.internal</code></pre>
+</doc-codeblock></div>
+<p>Replace <code translate="no" v-pre>ip-&lt;IPADDRESS&gt;.ec2.internal</code> with the vCenter hostname. Then open a tunnel:</p>
+<div id="step-4-open-the-vsphere-client-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo ssh -L 443:&lt;VCENTER_IP&gt;:443 -i &lt;key&gt;.pem ubuntu@&lt;EC2_PUBLIC_IP&gt;</code></pre>
+</doc-codeblock></div>
+<p>Browse to <code translate="no" v-pre>https://ip-&lt;IPADDRESS&gt;.ec2.internal</code> and log in as <code translate="no" v-pre>administrator@vsphere.local</code> with the SSO password from <code translate="no" v-pre>vcsa-deploy.json</code>.</p>
+<p>Once a range is configured, the port forwarding playbook exposes the vSphere Client directly on the EC2 host&#x27;s port 443 (see <doc-anchor-trigger to="#per-range-configuration-ansible">Per-range configuration</doc-anchor-trigger>), so you don&#x27;t need the tunnel.</p>
+<h4 id="step-5-add-the-esxi-host-to-vcenter">Step 5: Add the ESXi host to vCenter</h4>
+<p>If no datacenter exists:</p>
+<ol>
+<li><strong>Menu → Hosts and Clusters</strong>.</li>
+<li>Right-click <strong>vcenter01</strong> (the root) → <strong>New Datacenter…</strong>, name it <code translate="no" v-pre>Datacenter</code>, and click <strong>OK</strong>.</li>
+</ol>
+<p>Then:</p>
+<ol>
+<li>Right-click the datacenter → <strong>Add Host…</strong>.</li>
+<li>Enter the ESXi IP and root credentials, then accept the SSL certificate.</li>
+<li>Under <strong>Host Lifecycle</strong>, uncheck <strong>Manage host with an image</strong>.</li>
+<li>The ESXi IP should now appear under <strong>Hosts and Clusters</strong>.</li>
+</ol>
+<hr>
+<h2 id="per-range-configuration-ansible">Per-range configuration (Ansible)</h2>
+<p>Run the Make and Ansible commands below from the <code translate="no" v-pre>ansible/</code> directory.</p>
+<p>Configure a range that was deployed from the AMI with:</p>
+<div id="per-range-configuration-ansible-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">make configure-vcenter V=&lt;range&gt;</code></pre>
+</doc-codeblock></div>
+<p>This target runs the playbooks below in order. <code translate="no" v-pre>playbooks/scenario/_deploy.yml</code> imports the same playbooks in the same order. The first five playbooks target <code translate="no" v-pre>linux_vcenter</code>; <code translate="no" v-pre>vcenter-staging.yml</code> targets only hosts in both <code translate="no" v-pre>linux_vcenter</code> and <code translate="no" v-pre>detections</code> (<code translate="no" v-pre>linux_vcenter:&amp;detections</code>). All six target the EC2 host; some connect to ESXi or vCenter over SSH across <code translate="no" v-pre>virbr0</code>.</p>
+<h3 id="1-vcenteryml-esxivcenter-autostart">1. <code translate="no" v-pre>vcenter.yml</code>: ESXi/vCenter autostart</h3>
+<ul>
+<li>Installs the libvirt packages and makes sure the <code translate="no" v-pre>esxi01</code> domain is running, with <code translate="no" v-pre>virsh autostart</code> set so that it boots with the host.</li>
+<li>Creates an RSA keypair <code translate="no" v-pre>~ubuntu/.ssh/esxi_autostart</code>. The first time, it uses <code translate="no" v-pre>sshpass</code> with the ESXi root password to add the public key to ESXi <code translate="no" v-pre>/etc/ssh/keys-root/authorized_keys</code>. After that it confirms that key-based SSH works.</li>
+<li>Turns on ESXi SSH at boot (<code translate="no" v-pre>chkconfig SSH on</code>).</li>
+<li>Powers on the vCenter VM (<code translate="no" v-pre>vim-cmd vmsvc/power.on 1</code>) and adds an ESXi autostart entry for it (<code translate="no" v-pre>PowerOn</code>, <code translate="no" v-pre>guestShutdown</code>, wait for heartbeat).</li>
+<li>Runs <code translate="no" v-pre>/sbin/auto-backup.sh</code> so that the ESXi config changes survive a reboot.</li>
+</ul>
+<h3 id="2-vcenter-port-forwardingyml-exposing-the-uis">2. <code translate="no" v-pre>vcenter-port-forwarding.yml</code>: exposing the UIs</h3>
+<ul>
+<li>Installs <code translate="no" v-pre>iptables-persistent</code>/<code translate="no" v-pre>netfilter-persistent</code> without interactive prompts.</li>
+<li>Adds the <code translate="no" v-pre>disable-offload.service</code> systemd unit, which turns off NIC offloads on <code translate="no" v-pre>enp125s0</code>. Without it, forwarded TLS traffic gets corrupted.</li>
+<li>Turns on <code translate="no" v-pre>net.ipv4.ip_forward</code> in <code translate="no" v-pre>/etc/sysctl.d/99-vcenter-fwd.conf</code>.</li>
+<li>Adds DNAT, FORWARD, and hairpin MASQUERADE rules (each tagged with a <code translate="no" v-pre>vcenter-fwd:</code> comment) and saves them:</li>
+</ul>
+<retype-table copy-text="| EC2 host port | Destination     | Purpose                     |
+|---------------|-----------------|-----------------------------|
+| 443           | vCenter `:443`  | vSphere Client              |
+| 5480          | vCenter `:5480` | VAMI (appliance management) |
+| 9443          | ESXi `:443`     | ESXi host client            |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>EC2 host port</th>
+<th>Destination</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>443</td>
+<td>vCenter <code translate="no" v-pre>:443</code></td>
+<td>vSphere Client</td>
+</tr>
+<tr>
+<td>5480</td>
+<td>vCenter <code translate="no" v-pre>:5480</code></td>
+<td>VAMI (appliance management)</td>
+</tr>
+<tr>
+<td>9443</td>
+<td>ESXi <code translate="no" v-pre>:443</code></td>
+<td>ESXi host client</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="3-vcenter-dnsyml-name-resolution">3. <code translate="no" v-pre>vcenter-dns.yml</code>: name resolution</h3>
+<p>vCenter&#x27;s PNID is <code translate="no" v-pre>vcenter.&lt;domain_dns_domain_name&gt;</code> and ESXi is <code translate="no" v-pre>esxi01.&lt;domain&gt;</code>.</p>
+<ul>
+<li>Adds both names to the EC2 host&#x27;s <code translate="no" v-pre>/etc/hosts</code> and sends SIGHUP to the libvirt dnsmasq (<code translate="no" v-pre>virbr0</code>) so that it picks them up.</li>
+<li>Adds <code translate="no" v-pre>dns-host</code> records to the libvirt <code translate="no" v-pre>default</code> network (<code translate="no" v-pre>virsh net-update ... --live --config</code>).</li>
+<li>Checks that forward and reverse lookups for vCenter work against <code translate="no" v-pre>192.168.122.1</code>.</li>
+</ul>
+<p>The libvirt network-XML template (<code translate="no" v-pre>playbooks/files/vcenter/libvirt-default-network.xml.j2</code>) and the AD forwarder tasks are currently commented out.</p>
+<h3 id="4-vcenter-ssoyml-ad-identity-source">4. <code translate="no" v-pre>vcenter-sso.yml</code>: AD identity source</h3>
+<p>Over password SSH to <code translate="no" v-pre>root@vcenter</code>, this playbook uses <code translate="no" v-pre>/opt/vmware/bin/sso-config.sh</code> to:</p>
+<ul>
+<li>Remove any identity source other than the range&#x27;s domain, <code translate="no" v-pre>vsphere.local</code>, and <code translate="no" v-pre>localos</code>.</li>
+<li>Add the range&#x27;s AD as an <code translate="no" v-pre>adldap</code> identity source:
+<ul>
+<li>URL: <code translate="no" v-pre>ldap://&lt;range subnet&gt;.100:389</code> (plain LDAP)</li>
+<li>Base DN for users and groups: <code translate="no" v-pre>CN=Users,DC=...</code></li>
+<li>Bind account: <code translate="no" v-pre>vcenter@&lt;domain&gt;</code></li>
+</ul>
+</li>
+<li>Make AD the default identity source, then print the final list.</li>
+</ul>
+<p>Requirements:</p>
+<ul>
+<li>The AD account <code translate="no" v-pre>vcenter@&lt;domain&gt;</code> must already exist with the password set in <code translate="no" v-pre>vcenter_root_password</code>.</li>
+<li>Root&#x27;s login shell on the VCSA must be bash. If it isn&#x27;t, run <code translate="no" v-pre>chsh -s /bin/bash root</code> on the appliance.</li>
+</ul>
+<h3 id="5-vcenter-sshyml-key-based-ssh-to-the-vcsa">5. <code translate="no" v-pre>vcenter-ssh.yml</code>: key-based SSH to the VCSA</h3>
+<ul>
+<li>Installs <code translate="no" v-pre>sshfs</code>, creates the ed25519 key <code translate="no" v-pre>~ubuntu/.ssh/vcenter_sshfs</code>, and the first time adds it to the appliance&#x27;s <code translate="no" v-pre>/root/.ssh/authorized_keys</code>.</li>
+<li>Adds a <code translate="no" v-pre>Host vcenter</code> entry to <code translate="no" v-pre>/root/.ssh/config</code>.</li>
+<li><code translate="no" v-pre>fix-vcenter-postgres-replslot.yml</code> needs this key.</li>
+</ul>
+<h3 id="6-vcenter-stagingyml-access-notes">6. <code translate="no" v-pre>vcenter-staging.yml</code>: access notes</h3>
+<p>Copies <code translate="no" v-pre>playbooks/files/vcenter/vcenter_access_instructions.md</code> to <code translate="no" v-pre>/home/jhammond/</code> on detections ranges only (<code translate="no" v-pre>linux_vcenter:&amp;detections</code>).</p>
+<hr>
+<h2 id="operations">Operations</h2>
+<h3 id="power-onoff">Power on/off</h3>
+<retype-table copy-text="| Task | Command |
+|---|---|
+| Power vCenter on (also takes ESXi out of maintenance mode) | `make vcenter-on V=&lt;range&gt;` |
+| Power vCenter off and wait for &quot;Powered off&quot; | `make vcenter-off V=&lt;range&gt;` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power vCenter on (also takes ESXi out of maintenance mode)</td>
+<td><code translate="no" v-pre>make vcenter-on V=&lt;range&gt;</code></td>
+</tr>
+<tr>
+<td>Power vCenter off and wait for &quot;Powered off&quot;</td>
+<td><code translate="no" v-pre>make vcenter-off V=&lt;range&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h3 id="vpostgres-replication-slot-fix">vpostgres replication-slot fix</h3>
+<retype-table copy-text="| Task | Command |
+|---|---|
+| Detect only (dry run) | `make check-vcenter-postgres-replslot V=&lt;range&gt;` |
+| Fix | `make fix-vcenter-postgres-replslot V=&lt;range&gt;` |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Task</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detect only (dry run)</td>
+<td><code translate="no" v-pre>make check-vcenter-postgres-replslot V=&lt;range&gt;</code></td>
+</tr>
+<tr>
+<td>Fix</td>
+<td><code translate="no" v-pre>make fix-vcenter-postgres-replslot V=&lt;range&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p>Symptom: the vSphere Client shows &quot;No healthy upstream&quot;, because <code translate="no" v-pre>vmware-vpostgres</code> won&#x27;t start after <code translate="no" v-pre>PANIC: replication slot file &quot;pg_replslot/&lt;name&gt;/state&quot; has wrong magic number</code>.</p>
+<p>The playbook only takes action when vpostgres is down <strong>and</strong> that PANIC appears in the log. When both are true, it:</p>
+<ol>
+<li>Stops vpostgres.</li>
+<li>Moves the bad slot(s) and <code translate="no" v-pre>pg_logical/replorigin_checkpoint</code> to <code translate="no" v-pre>/storage/core/backup/&lt;timestamp&gt;/</code>.</li>
+<li>Restarts vpostgres, retrying if another slot PANICs.</li>
+<li>Starts vpxd and then all services, and runs a health check.</li>
+</ol>
+<p>Take a snapshot of the vCenter VM before running it. To reboot the appliance and check health again after remediation, run the playbook directly with <code translate="no" v-pre>verify_reboot=true</code> (replace <code translate="no" v-pre>&lt;range&gt;</code> with your range name):</p>
+<div id="vpostgres-replication-slot-fix-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ansible-playbook -v -i &quot;inventory/&lt;range&gt;.yml&quot; \
+  -e &quot;range_name=&lt;range&gt; ansible_ssh_private_key_file=../terraform/&lt;range&gt;/aws1 verify_reboot=true&quot; \
+  playbooks/scenario/fix-vcenter-postgres-replslot.yml</code></pre>
+</doc-codeblock></div>
+<p>The reboot check runs only on hosts remediated during this invocation.</p>
+<h3 id="uploading-images-to-esxi">Uploading images to ESXi</h3>
+<div id="uploading-images-to-esxi-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ansible-playbook -i &lt;inventory&gt; playbooks/scenario/vcenter-upload.yml -e vm_s3_key=&lt;key&gt;</code></pre>
+</doc-codeblock></div>
+<p><code translate="no" v-pre>vcenter-upload.yml</code> was used to stream VMs, including of the environment&#x27;s domain controller, from S3 to the vCenter instance. It skips the upload if the sizes already match and checks the size afterwards. It is not part of a <code translate="no" v-pre>make</code> target.</p>
+<h3 id="expanding-the-datastore">Expanding the datastore</h3>
+<ol>
+<li>Shut down the ESXi VM:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo virsh shutdown esxi01</code></pre>
+</doc-codeblock></div>
+</li>
+<li>Check that the host filesystem has free space:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">df -h /var/lib/libvirt/images/esxi</code></pre>
+</doc-codeblock></div>
+</li>
+<li>Grow the datastore disk. This example adds 200 GB:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo qemu-img resize /var/lib/libvirt/images/esxi/esxi01-datastore.qcow2 +200G
+sudo qemu-img info /var/lib/libvirt/images/esxi/esxi01-datastore.qcow2   # virtual size shows the new total</code></pre>
+</doc-codeblock></div>
+</li>
+<li>Start ESXi again and wait for vSphere to come back up:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo virsh start esxi01</code></pre>
+</doc-codeblock></div>
+</li>
+<li>In vSphere, go to <strong>Host → Configure → Storage Adapters → Rescan Storage</strong> and tick both boxes. The QEMU HARDDISK under <strong>Storage Devices</strong> should show the new capacity.</li>
+<li>Go to <strong>Storage → datastore → Configure → General → Increase Capacity</strong>, pick the same device, and use the new free space.</li>
+</ol>
+<h3 id="virsh-quick-reference">virsh quick reference</h3>
+<div id="virsh-quick-reference-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">virsh list --all                                    # Show all VMs
+virsh start esxi01                                  # Start VM
+virsh shutdown esxi01                               # Graceful shutdown
+virsh destroy esxi01                                # Force stop
+virsh undefine esxi01 --nvram --remove-all-storage  # Complete removal (destructive)</code></pre>
+</doc-codeblock></div>
+<hr>
+<h2 id="workloads">Workloads</h2>
+<h3 id="windows-server-2025-vm-from-a-vmdk">Windows Server 2025 VM from a VMDK</h3>
+<p>This assumes the <code translate="no" v-pre>.vmdk</code> is already in the datastore (see <doc-anchor-trigger to="#uploading-images-to-esxi">Uploading images to ESXi</doc-anchor-trigger>).</p>
+<ol>
+<li>SSH to the EC2 host, then to ESXi. The ESXi root password is <code translate="no" v-pre>esxi_root_password</code> in <code translate="no" v-pre>playbooks/vars/vcenter.yml</code>. You can also use the <code translate="no" v-pre>esxi_autostart</code> key on a configured range.
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ssh -i aws1.pem ubuntu@&lt;EC2_IP&gt;
+ssh root@192.168.122.245</code></pre>
+</doc-codeblock></div>
+</li>
+<li>Convert the disk to a thin ESXi disk:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">cd /vmfs/volumes/datastore1/templates
+vmkfstools -i &lt;VMDK_FILE_NAME&gt;.vmdk -d thin &lt;VMDK_FILE_NAME&gt;-esxi.vmdk</code></pre>
+</doc-codeblock></div>
+</li>
+<li>In the vSphere Client, expand <strong>vcenter → Datacenter</strong>, right-click the ESXi host, and select <strong>New Virtual Machine</strong>.</li>
+<li>Create the VM:
+<ul>
+<li><strong>Creation type:</strong> Create a new virtual machine</li>
+<li><strong>Name / folder / compute resource / storage:</strong> as normal</li>
+<li><strong>Compatibility:</strong> ESXi 8.0 and later</li>
+<li><strong>Guest OS:</strong> Windows, Microsoft Windows Server 2022 (64-bit)</li>
+</ul>
+</li>
+<li>On <strong>Customize Hardware</strong>:
+<ul>
+<li>Remove the default new hard disk (<strong>⋮ → Remove device</strong>).</li>
+<li><strong>Add New Device → Existing Hard Disk</strong>, browse to <code translate="no" v-pre>*-esxi.vmdk</code>, and click <strong>OK</strong>.</li>
+<li><strong>SCSI controller:</strong> LSI Logic SAS</li>
+<li><strong>Other hardware:</strong> 2+ vCPU, 8+ GB RAM, VMXNET3 NIC on your port group</li>
+</ul>
+</li>
+<li>On <strong>VM Options → Boot Options</strong>, confirm <strong>Firmware</strong> is <strong>EFI</strong>.</li>
+<li>Click <strong>Next → Finish</strong>, wait a minute, and power on the VM.</li>
+</ol>
+<h3 id="smb-backup-vm">SMB backup VM</h3>
+<p>An Ubuntu VM on ESXi that serves an SMB share as a backup target for the VCSA.</p>
+<h4 id="phase-1-create-the-vm">Phase 1: Create the VM</h4>
+<ol>
+<li>Right-click the cluster or host → <strong>New Virtual Machine → Create a new virtual machine</strong>.
+<ul>
+<li><strong>Name:</strong> <code translate="no" v-pre>ubuntu-backup</code> (or similar)</li>
+<li><strong>Compute resource / storage:</strong> your host / datastore</li>
+<li><strong>Compatibility:</strong> ESXi 8.0 U2 and later (hardware version 21)</li>
+<li><strong>Guest OS:</strong> Linux → Ubuntu Linux (64-bit)</li>
+</ul>
+</li>
+<li>On <strong>Customize Hardware</strong>:
+<ul>
+<li><strong>CPU:</strong> 2 vCPU</li>
+<li><strong>Memory:</strong> 4 GB</li>
+<li><strong>Hard disk:</strong> 60 GB, thin-provisioned (one disk for the OS and the backups)</li>
+<li><strong>SCSI controller:</strong> VMware Paravirtual</li>
+<li><strong>CD/DVD drive:</strong> Datastore ISO File → <code translate="no" v-pre>ISOs/ubuntu-24.04.1-live-server-amd64.iso</code>, with <strong>Connect At Power On</strong> ticked</li>
+</ul>
+</li>
+<li>On <strong>VM Options → Boot Options</strong>, set <strong>Firmware</strong> to <strong>EFI</strong>. Secure Boot is optional.</li>
+<li>Click <strong>Finish</strong>.</li>
+</ol>
+<h4 id="phase-2-install-ubuntu">Phase 2: Install Ubuntu</h4>
+<p>Power on the VM, open the Web Console, and go through the installer:</p>
+<ul>
+<li><strong>Language, keyboard:</strong> defaults</li>
+<li><strong>Installation type:</strong> Ubuntu Server (minimized is fine)</li>
+<li><strong>Network:</strong> set a static IP, or note the DHCP one. You need it for the SMB path later.</li>
+<li><strong>Storage:</strong> use the entire disk with the default LVM layout</li>
+<li><strong>Profile:</strong> create a user (for example <code translate="no" v-pre>admin</code>) and set the hostname</li>
+<li><strong>SSH:</strong> tick <strong>Install OpenSSH server</strong></li>
+<li>Skip the featured server snaps.</li>
+</ul>
+<p>After the install reboots, untick <strong>Connected</strong> on the CD/DVD drive in <strong>Edit Settings</strong> so the installer doesn&#x27;t mount again.</p>
+<h4 id="phase-3-configure-samba">Phase 3: Configure Samba</h4>
+<p>SSH in to the VM, then run:</p>
+<div id="phase-3-configure-samba-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y open-vm-tools samba
+sudo mkdir -p /srv/vcsa-backup
+sudo useradd -r -s /usr/sbin/nologin vcsabackup
+sudo smbpasswd -a vcsabackup        # set a strong password and save it
+sudo smbpasswd -e vcsabackup
+sudo chown -R vcsabackup:vcsabackup /srv/vcsa-backup
+sudo chmod 770 /srv/vcsa-backup</code></pre>
+</doc-codeblock></div>
+<p>Edit <code translate="no" v-pre>/etc/samba/smb.conf</code>. In <code translate="no" v-pre>[global]</code>, add or confirm:</p>
+<div id="phase-3-configure-samba-code-2" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-ini"><code v-pre class="language-ini">   server min protocol = SMB2_10
+   server signing = auto</code></pre>
+</doc-codeblock></div>
+<p>At the bottom of the file, add the share:</p>
+<div id="phase-3-configure-samba-code-3" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-ini"><code v-pre class="language-ini">[vcsa-backup]
+   path = /srv/vcsa-backup
+   browseable = no
+   read only = no
+   guest ok = no
+   valid users = vcsabackup
+   force user = vcsabackup
+   create mask = 0660
+   directory mask = 0770</code></pre>
+</doc-codeblock></div>
+<p>Validate the config, restart and enable the services, and test the share:</p>
+<div id="phase-3-configure-samba-code-4" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo testparm
+sudo systemctl restart smbd nmbd
+sudo systemctl enable smbd nmbd
+smbclient -L //localhost -U vcsabackup</code></pre>
+</doc-codeblock></div>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../../../../tags/infrastructure/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>infrastructure</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../../../tags/enterprise2026/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>enterprise2026</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../../../tags/ansible/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>ansible</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../../../tags/setup/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>setup</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../../../tags/vcenter/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>vcenter</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../../../enterprise/armory_castle/resources/setup/ansible/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Configuration Overview</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../../../enterprise/armory_castle/resources/setup/ansible/postdeploy/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Post-​Deployment</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "vCenter Configuration", level: 6, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/armory_castle/resources/setup/ansible/vcenter.md" }</script>
+</body>
+</html>

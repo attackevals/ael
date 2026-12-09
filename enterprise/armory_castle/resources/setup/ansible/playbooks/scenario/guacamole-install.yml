@@ -1,0 +1,50 @@
+---
+- name: Deploy Guacamole (Detections)
+  hosts: detections-dmz-guac-srv1
+  become: true
+  vars:
+    domain_info: "{{ domain_info_detections }}"
+    domain_name: "{{ domain_info.dns_domain_name }}"
+    authentik_admin_token: "{{ authentik.admin_token }}"
+    authentik_port: "{{ authentik.port }}"
+    authentik_domain: "{{ authentik.site }}.{{ domain_name }}"
+
+    guac_postgres_db: "guacamole_db"
+    guac_postgres_user: "guacamole_user"
+    guac_postgres_password: "{{ app_configuration.guac_postgres_password }}"
+    guacamole_domain: "guac.{{ domain_name }}"
+    guac_port: "{{ app_configuration.guac_port }}"
+    oidc_client_id: "guacamole"
+  vars_files:
+    - ../vars/domain_vars_detections.yml
+    - ../vars/cert_vars.yml
+    - ../vars/vars.yml
+  roles:
+    - guacamole
+
+- import_playbook: guacamole-populate-a.yml
+
+- name: Deploy Guacamole (Protections)
+  hosts: protections-dmz-guac-srv1
+  become: true
+  vars:
+    domain_info: "{{ domain_info_protections }}"
+    domain_name: "{{ domain_info.dns_domain_name }}"
+    authentik_admin_token: "{{ authentik.admin_token }}"
+    authentik_port: "{{ authentik.port }}"
+    authentik_domain: "{{ authentik.site }}.{{ domain_name }}"
+
+    guac_postgres_db: "guacamole_db"
+    guac_postgres_user: "guacamole_user"
+    guac_postgres_password: "{{ app_configuration.guac_postgres_password }}"
+    guacamole_domain: "guac.{{ domain_name }}"
+    guac_port: "{{ app_configuration.guac_port }}"
+    oidc_client_id: "guacamole"
+  vars_files:
+    - ../vars/domain_vars_protections.yml
+    - ../vars/cert_vars.yml
+    - ../vars/vars.yml
+  roles:
+    - guacamole
+
+- import_playbook: guacamole-populate-b.yml

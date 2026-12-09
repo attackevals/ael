@@ -1,0 +1,42 @@
+---
+## base config
+- import_playbook: configure-dns.yml
+- import_playbook: prep-linux.yml
+- import_playbook: linux-disable-updates.yml
+- import_playbook: allow-ping.yml
+- import_playbook: configure-linux-docker.yml
+- import_playbook: portainer.yml
+- import_playbook: autologon-disabled-win11.yml
+- import_playbook: configure-shadow-copy.yml
+- import_playbook: configure-addc-detections.yml
+- import_playbook: configure-addc-protections.yml
+- import_playbook: update-admx-templates.yml
+- import_playbook: configure-addc-detections-gpo.yml
+- import_playbook: configure-addc-protections-gpo.yml
+- import_playbook: choco-mirror-setup.yml
+
+- import_playbook: join-linux-victim-detections.yml
+- import_playbook: join-linux-victim-protections.yml
+- import_playbook: join-win-victim-detections.yml # hosts need to be joined to domain so DNS resolves to internal choco mirror
+- import_playbook: join-win-victim-protections.yml
+- import_playbook: install-packages-win-dev.yml
+- import_playbook: install-packages-win-srv.yml
+- import_playbook: win-reverse-dns.yml
+- import_playbook: add-system-local-admin.yml
+- import_playbook: disable-win-update.yml
+- import_playbook: util-fix-expired-login-windows.yml
+
+- import_playbook: configure-rdp-domain-users.yml
+- import_playbook: configure-file-servers.yml
+- import_playbook: configure-linux-docker.yml
+- import_playbook: configure-preflights.yml
+
+- import_playbook: postfix.yml
+- import_playbook: generate-certs.yml
+- import_playbook: distribute-certs.yml
+- import_playbook: deploy-crl.yml # dns
+- import_playbook: install-authentik-detections.yml
+- import_playbook: install-authentik-protections.yml
+- import_playbook: exchange-certs-install.yml
+- import_playbook: exchange2019.yml
+- import_playbook: fix-exchange-admin-perms.yml

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ST8G6EL3M2"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-ST8G6EL3M2');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/ael">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>ClickFix/Qilin Noise Scenario</title>
+    <meta name="title" content="ClickFix/Qilin Noise Scenario">
+    <meta name="description" content="No setup needed for noise">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario/">
+    <meta property="og:title" content="ClickFix/Qilin Noise Scenario">
+    <meta property="og:description" content="No setup needed for noise">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario/">
+    <meta name="twitter:title" content="ClickFix/Qilin Noise Scenario">
+    <meta name="twitter:description" content="No setup needed for noise">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../../favicon.png" />
+    <link href="../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../../resources/js/prism.js?v=4.6.0.850146104165" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/clickfix_qilin/" class="pr-4">
+                                Click​Fix/Qilin
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/clickfix_qilin/emulation_plan/" class="pr-4">
+                                Click​Fix/Qilin Emulation Plans
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario/" class="pr-4">
+                                Click​Fix/Qilin Noise Scenario
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="clickfixqilin-noise-scenario">ClickFix/Qilin Noise Scenario</h1>
+<h2 id="step-0---setup">Step 0 - Setup</h2>
+<h3 id="procedures">Procedures</h3>
+<ul>
+<li>No setup needed for noise</li>
+</ul>
+<h2 id="step-1---morning-login--session-establishment">Step 1 - Morning Login &amp; Session Establishment</h2>
+<h3 id="voice-track">Voice Track</h3>
+<p>User <code translate="no" v-pre>esattler</code> logs on to their workstation, remotely from home, at the start
+of the day and performs routine tasks such as checking email, opening
+applications, opening file explorer, editing local documents, and accessing
+shared files. <code translate="no" v-pre>esattler</code> inputs the incorrect password a few times before
+successfully logging in to SSO. The user also generates backup MFA tokens and
+saves them to their workstation. These activities represent typical user
+behavior during the initial access phase of a workday, simulating normal
+interactions with corporate resources and setting the stage for subsequent
+administrative actions.</p>
+<h3 id="procedures-1">Procedures</h3>
+<ul>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Notify your Execution Coordinator that you are starting execution of the
+Detections MANUAL noise step. From the Windows jumpbox <code translate="no" v-pre>jumpbox (11.11.110.37)</code>,
+open Edge and browse to <code translate="no" v-pre>https://sso.islanublar.net/</code>. In the authentication
+screen, enter <code translate="no" v-pre>esattler</code> into the username field. In the password field, enter
+<strong>12345</strong> and press Enter. Once this fails, repeat the failed login for a second
+time.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | https://sso.islanublar.net/ | esattler | 12345">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sso.islanublar.net/" class="outbound" target="_blank"><span>https://sso.islanublar.net/</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></td>
+<td>esattler</td>
+<td>12345</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> After two failed login attempts, input the correct password to advance to the
+MFA step.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | https://sso.islanublar.net/ | esattler | Pixel-Sunset">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sso.islanublar.net/" class="outbound" target="_blank"><span>https://sso.islanublar.net/</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></td>
+<td>esattler</td>
+<td>Pixel-Sunset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> When prompted for the MFA token, switch to the existing Kali RDP session and
+open a new terminal window if one does not already exist. Execute the TOTP CLI
+utility to generate a new token using the following command, entering the
+following password when prompted. Copy the OTP and paste it into the SSO portal,
+then click Continue.</p>
+<retype-table copy-text="| Password
+  |  -
+  | Dreamland-Gondola">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dreamland-Gondola</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">totp-cli generate detsso esattler</code></pre>
+</doc-codeblock></div>
+<ul>
+<li>
+<p><em><strong>Expected Output</strong></em></p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-none"><code v-pre class="language-none">Password: ***
+######</code></pre>
+</doc-codeblock></div>
+</li>
+</ul>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In the SSO dashboard, open the Guacamole application in a new tab and select
+the domain workstation host <code translate="no" v-pre>dimetrodon</code> to connect to it. When prompted,
+provide the following credentials. Set <code translate="no" v-pre>islanublar.net</code> as the domain.</p>
+<retype-table copy-text="| Destination | Username | Password | Domain
+  |  - | - | - | -
+  | dimetrodon | esattler | Pixel-Sunset | islanublar.net">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dimetrodon</td>
+<td>esattler</td>
+<td>Pixel-Sunset</td>
+<td>islanublar.net</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p>Note: when copy-pasting or transferring files through the Guacamole session, you
+will need to use the Guacamole menu, which is hidden unless explicitly activated
+using Ctrl+Alt+Shift (if on Mac, use ctrl+option+shift). Once the menu appears,
+you can use the clipboard box to interact with the clipboard for the Guacamole
+session. If you are using a mobile or touchscreen device that lacks a keyboard,
+you can also show the menu by swiping right from the left edge of the screen. To
+hide the menu, you press Ctrl+Alt+Shift again (if on Mac, use ctrl+option+shift)
+or swipe left across the screen.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Return to the SSO dashboard, open account settings (cog icon) in a new tab and
+select the MFA Devices tab on the left. Click <code translate="no" v-pre>Enroll</code>, then <code translate="no" v-pre>Static Tokens</code>.
+Copy the tokens, switch to your Guacamole RDP session to the domain workstation,
+and open notepad. Open the Guacamole sidebar menu and paste the MFA tokens in
+the clipboard. Exit the sidebar menu and paste the tokens in the open notepad
+file and then save the file as <code translate="no" v-pre>C:\Users\esattler\Desktop\backuptokens.txt</code> with
+save-as type set to <code translate="no" v-pre>All Files</code>. Close notepad when finished.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Go back to the SSO static tokens browser tab and click <code translate="no" v-pre>Continue</code> and confirm
+that <code translate="no" v-pre>Static Tokens</code> shows up in the list of MFA devices for the user.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In your Guacamole session to the workstation, open File Explorer and browse
+the Downloads, Documents, and Desktop folders one at a time, respectively. In
+the Desktop folder, review the list of files. Pause briefly to simulate a user
+looking for a file they recently saved.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In the workstation, open Firefox and browse to <code translate="no" v-pre>https://sso.islanublar.net/</code>.
+Log in using the following credentials.</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | https://sso.islanublar.net/ | esattler | Pixel-Sunset">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://sso.islanublar.net/" class="outbound" target="_blank"><span>https://sso.islanublar.net/</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></td>
+<td>esattler</td>
+<td>Pixel-Sunset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F551;</span> Record the timestamp</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> When prompted for an MFA token, select <code translate="no" v-pre>Select another authentication method</code>,
+then select <code translate="no" v-pre>Recovery keys</code>.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Open the <code translate="no" v-pre>backuptokens.txt</code> file from the Desktop folder in notepad. Scroll
+through the file briefly, copy the <strong>final</strong> token, and then close the file
+without making changes.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Go back to the SSO login page in Firefox and paste the copied code and log in.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Open a new tab in Firefox and navigate to Outlook at
+<code translate="no" v-pre>https://mammoth.islanublar.net/owa</code>. Log in using the provided credentials</p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | https://mammoth.islanublar.net/owa | islanublar.net\esattler | Pixel-Sunset">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://mammoth.islanublar.net/owa" class="outbound" target="_blank"><span>https://mammoth.islanublar.net/owa</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></td>
+<td>islanublar.net\esattler</td>
+<td>Pixel-Sunset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In the Outlook web interface, click on the &#x27;Inbox&#x27; folder to view your emails.
+Open each email one at a time, leaving it open for a few seconds to simulate a
+user browsing through their inbox.</p>
+</li>
+</ul>
+<h3 id="reference-tables">Reference Tables</h3>
+<retype-table copy-text="| Tactic | Technique ID | Technique Name | Platform | Detection Criteria | Category | Red Team Activity | Hosts | Users | Source Code Links | Relevant CTI Reports
+|  - | - | - | - | - | - | - | - | - | - | -
+| Credential Access | T1110.001 | Brute Force: Password Guessing | IaaS | esattler fails SSO login on giantsloth (10.22.2.101) | Benign | esattler fails SSO login with incorrect password, then successfully logs in with correct password | giantsloth (10.22.2.101) | esattler | - | -
+| Initial Access | T1133 | External Remote Services | Windows | esattler successfully authenticates on giantsloth (10.22.2.101) from a remote address | Benign | esattler logs into SSO | giantsloth (10.22.2.101) | esattler | - | -
+| Initial Access | T1078.002 | Valid Accounts: Domain Accounts | Windows | esattler successfully authenticates through SSO on giantsloth 10.22.2.101 | Benign | User authenticates to SSO using legitimate credentials for `esattler` | giantsloth (10.22.2.101) | esattler | - | -
+| Persistence | T1556.006 | Modify Authentication Process: Multi-Factor Authentication | IaaS | esattler generates static MFA backup tokens in Authentik | Benign | esattler generates static MFA backup tokens. | giantsloth (10.22.2.101) | esattler | - | -
+| Initial Access | T1021.001 | Remote Services: Remote Desktop Protocol | Windows | esattler logs into dimetrodon (10.22.4.101) | Benign | esattler RDPs into workstation through Guacamole | dimetrodon (10.22.4.101), iguanadon (10.22.2.103) | esattler | - | -
+| Credential Access | T1552.001 | Unsecured Credentials: Credentials In Files | Windows | notepad.exe saves `C:\Users\esattler\Desktop\backuptokens.txt` | Benign | esattler saves backup MFA tokens to Desktop at `backuptokens.txt` | dimetrodon (10.22.4.101) | esattler | - | -
+| Discovery | T1083 | File and Directory Discovery | Windows | explorer.exe lists and traverses directories on dimetrodon (10.22.4.101) | Benign | esattler browses file explorer, reviews and lists files and directories | dimetrodon (10.22.4.101) | esattler | - | -
+| Collection | T1005 | Data from Local System | Windows | notepad.exe opens and reads `C:\Users\esattler\Desktop\backuptokens.txt` | Benign | esattler opens and views local file, `backuptokens.txt`, on desktop | dimetrodon (10.22.4.101) | esattler | - | -
+| Initial Access | T1078.002 | Valid Accounts: Domain Accounts | Windows | esattler successfully authenticates to Outlook Web Access on mammoth (10.22.2.100) | Benign | esattler opens a web browser and successfully logs into Outlook Web Access using valid credentials | dimetrodon (10.22.4.101), mammoth (10.22.2.100) | esattler | - | -
+| Collection | T1114.002 | Email Collection: Remote Email Collection | Windows | esattler has inbox activity on mammoth (10.22.2.100) | Benign | esattler reviews email inbox and opens multiple email messages to read their contents | mammoth (10.22.2.100) | esattler | - | -">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Technique ID</th>
+<th>Technique Name</th>
+<th>Platform</th>
+<th>Detection Criteria</th>
+<th>Category</th>
+<th>Red Team Activity</th>
+<th>Hosts</th>
+<th>Users</th>
+<th>Source Code Links</th>
+<th>Relevant CTI Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credential Access</td>
+<td>T1110.001</td>
+<td>Brute Force: Password Guessing</td>
+<td>IaaS</td>
+<td>esattler fails SSO login on giantsloth (10.22.2.101)</td>
+<td>Benign</td>
+<td>esattler fails SSO login with incorrect password, then successfully logs in with correct password</td>
+<td>giantsloth (10.22.2.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1133</td>
+<td>External Remote Services</td>
+<td>Windows</td>
+<td>esattler successfully authenticates on giantsloth (10.22.2.101) from a remote address</td>
+<td>Benign</td>
+<td>esattler logs into SSO</td>
+<td>giantsloth (10.22.2.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1078.002</td>
+<td>Valid Accounts: Domain Accounts</td>
+<td>Windows</td>
+<td>esattler successfully authenticates through SSO on giantsloth 10.22.2.101</td>
+<td>Benign</td>
+<td>User authenticates to SSO using legitimate credentials for <code translate="no" v-pre>esattler</code></td>
+<td>giantsloth (10.22.2.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>T1556.006</td>
+<td>Modify Authentication Process: Multi-Factor Authentication</td>
+<td>IaaS</td>
+<td>esattler generates static MFA backup tokens in Authentik</td>
+<td>Benign</td>
+<td>esattler generates static MFA backup tokens.</td>
+<td>giantsloth (10.22.2.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1021.001</td>
+<td>Remote Services: Remote Desktop Protocol</td>
+<td>Windows</td>
+<td>esattler logs into dimetrodon (10.22.4.101)</td>
+<td>Benign</td>
+<td>esattler RDPs into workstation through Guacamole</td>
+<td>dimetrodon (10.22.4.101), iguanadon (10.22.2.103)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Credential Access</td>
+<td>T1552.001</td>
+<td>Unsecured Credentials: Credentials In Files</td>
+<td>Windows</td>
+<td>notepad.exe saves <code translate="no" v-pre>C:\Users\esattler\Desktop\backuptokens.txt</code></td>
+<td>Benign</td>
+<td>esattler saves backup MFA tokens to Desktop at <code translate="no" v-pre>backuptokens.txt</code></td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1083</td>
+<td>File and Directory Discovery</td>
+<td>Windows</td>
+<td>explorer.exe lists and traverses directories on dimetrodon (10.22.4.101)</td>
+<td>Benign</td>
+<td>esattler browses file explorer, reviews and lists files and directories</td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>T1005</td>
+<td>Data from Local System</td>
+<td>Windows</td>
+<td>notepad.exe opens and reads <code translate="no" v-pre>C:\Users\esattler\Desktop\backuptokens.txt</code></td>
+<td>Benign</td>
+<td>esattler opens and views local file, <code translate="no" v-pre>backuptokens.txt</code>, on desktop</td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1078.002</td>
+<td>Valid Accounts: Domain Accounts</td>
+<td>Windows</td>
+<td>esattler successfully authenticates to Outlook Web Access on mammoth (10.22.2.100)</td>
+<td>Benign</td>
+<td>esattler opens a web browser and successfully logs into Outlook Web Access using valid credentials</td>
+<td>dimetrodon (10.22.4.101), mammoth (10.22.2.100)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>T1114.002</td>
+<td>Email Collection: Remote Email Collection</td>
+<td>Windows</td>
+<td>esattler has inbox activity on mammoth (10.22.2.100)</td>
+<td>Benign</td>
+<td>esattler reviews email inbox and opens multiple email messages to read their contents</td>
+<td>mammoth (10.22.2.100)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<h2 id="step-2---outlook-web-access-and-file-management">Step 2 - Outlook Web Access and File Management</h2>
+<h3 id="voice-track-1">Voice Track</h3>
+<p>User <code translate="no" v-pre>esattler</code> travels into the office for the second half of the day.
+<code translate="no" v-pre>esattler</code> logs into Outlook again (if needed) and continues managing files.
+After creating a new file, the user sends an email out to the team with an
+attached new file.</p>
+<h3 id="procedures-2">Procedures</h3>
+<ul>
+<li>
+<p>Notify your Execution Coordinator that you are starting execution of the
+Detections MANUAL noise step. From the Windows jumpbox <code translate="no" v-pre>jumpbox (11.11.110.37)</code>,
+RDP into the workstation <code translate="no" v-pre>dimetrodon (10.22.4.101)</code></p>
+<retype-table copy-text="| Destination | Username | Password
+  |  - | - | -
+  | dimetrodon.islanublar.net | islanublar\esattler | Pixel-Sunset">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Destination</th>
+<th>Username</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dimetrodon.islanublar.net</td>
+<td>islanublar\esattler</td>
+<td>Pixel-Sunset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Open File Explorer and navigate to the mapped network share drive located at
+<code translate="no" v-pre>Z:\</code>. If the shared drive is not already mapped, open a <strong>non-elevated</strong>
+PowerShell terminal and run the following command to map it: <code translate="no" v-pre>net use Z: \\stego.islanublar.net\projects /user:islanublar.net\esattler Pixel-Sunset</code>.
+Once the shared drive is accessible, browse through the directories and review
+the list of files.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Launch Notepad from the Start Menu to create a new blank document for meeting
+notes, reporting and status documentation.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> In the document, copy and paste the following narrative content text: <code translate="no" v-pre>Weekly Meeting Summary: Project Milestones, Task Progress, and Meeting Notes</code>. Save the
+document to Desktop as <code translate="no" v-pre>Weekly Meeting Summary.txt</code> and then close notepad.</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-batch"><code v-pre class="language-batch">Weekly Meeting Summary: Project Milestones, Task Progress, and Meeting Notes</code></pre>
+</doc-codeblock></div>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> After saving the document to Desktop, go back into File Explorer and
+copy/paste the file (<code translate="no" v-pre>Weekly Meeting Summary.txt</code>) to the <code translate="no" v-pre>Z:\</code> shared drive to
+ensure team visibility and centralized storage.</p>
+</li>
+<li>
+<p><span class="docs-emoji">&#x1F47B;</span> Return to your Outlook tab in Firefox and composes a new email to the team.
+Select <code translate="no" v-pre>New</code> in the top left of the Outlook window and in the <code translate="no" v-pre>To</code> field, enter
+the following user emails one at a time: <code translate="no" v-pre>imalcolm@islanublar.net</code>,
+<code translate="no" v-pre>jhammond@islanublar.net</code>, and <code translate="no" v-pre>lmurphy@islanublar.net</code>.
+In the subject line,
+enter <code translate="no" v-pre>Weekly Meeting Summary</code>, and in the body of the email, copy/paste this
+brief message: <code translate="no" v-pre>Weekly Meeting Summary</code>. Attach the newly created <code translate="no" v-pre>Weekly Meeting Summary.txt</code> document from the <strong>shared drive</strong>. Click send to send the
+email out to the team. Go to your Sent outbox to verify that the email was sent.</p>
+</li>
+</ul>
+<h3 id="reference-tables-1">Reference Tables</h3>
+<retype-table copy-text="| Tactic | Technique ID | Technique Name | Platform | Detection Criteria | Category | Red Team Activity | Hosts | Users | Source Code Links | Relevant CTI Reports
+|  - | - | - | - | - | - | - | - | - | - | -
+| Initial Access | T1021.001 | Remote Services: Remote Desktop Protocol | Windows | esattler logs into dimetrodon (10.22.4.101) from a remote IP | Benign | esattler RDPs into workstation | dimetrodon (10.22.4.101) | esattler | - | -
+| Initial Access | T1078.002 | Valid Accounts: Domain Accounts | Windows | esattler successfully authenticates into dimetrodon (10.22.4.101) | Benign | esattler authenticates into the workstation. | dimetrodon (10.22.4.101) | esattler | - | -
+| Discovery | T1083 | File and Directory Discovery | Windows | explorer.exe lists and traverses directories on dimetrodon (10.22.4.101) | Benign | esattler browses file explorer, reviews and lists files and directories | dimetrodon (10.22.4.101) | esattler | - | -
+| Collection | T1039 | Data from Network Shared Drive | Windows | esattler accesses a network shared drive \\stego.islanublar.net\projects | Benign | esattler accesses a network shared drive, browses its files, and accesses some of them | dimetrodon (10.22.4.101), stego (10.22.3.101) | esattler | - | -
+| Collection | T1074.002 | Data Staged: Remote Data Staging | Windows | esattler saves a file `Weekly Meeting Summary.txt` to the Desktop and to the network share \\stego.islanublar.net\projects | Benign | esattler creates new .txt document, saves to Desktop, then copies it to the network share | dimetrodon (10.22.4.101), stego (10.22.3.101) | esattler | - | -
+| Initial Access | T1566.001 | Phishing: Spearphishing Attachment | Windows | esattler sends an email with an attachment `Weekly Meeting Summary.txt`. | Benign | esattler sends email with meeting notes to team distribution list with attached document | dimetrodon (10.22.4.101), mammoth (10.22.2.100) | esattler | - | -
+| Exfiltration | T1567 | Exfiltration Over Web Service | Windows | esattler sends an email with an attachment `Weekly Meeting Summary.txt` | Benign | esattler sends attachment from shared drive to team distribution list via Outlook Web Access | dimetrodon (10.22.4.101), mammoth (10.22.2.100), stego (10.22.3.101) | esattler | - | -">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th>Tactic</th>
+<th>Technique ID</th>
+<th>Technique Name</th>
+<th>Platform</th>
+<th>Detection Criteria</th>
+<th>Category</th>
+<th>Red Team Activity</th>
+<th>Hosts</th>
+<th>Users</th>
+<th>Source Code Links</th>
+<th>Relevant CTI Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial Access</td>
+<td>T1021.001</td>
+<td>Remote Services: Remote Desktop Protocol</td>
+<td>Windows</td>
+<td>esattler logs into dimetrodon (10.22.4.101) from a remote IP</td>
+<td>Benign</td>
+<td>esattler RDPs into workstation</td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1078.002</td>
+<td>Valid Accounts: Domain Accounts</td>
+<td>Windows</td>
+<td>esattler successfully authenticates into dimetrodon (10.22.4.101)</td>
+<td>Benign</td>
+<td>esattler authenticates into the workstation.</td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>T1083</td>
+<td>File and Directory Discovery</td>
+<td>Windows</td>
+<td>explorer.exe lists and traverses directories on dimetrodon (10.22.4.101)</td>
+<td>Benign</td>
+<td>esattler browses file explorer, reviews and lists files and directories</td>
+<td>dimetrodon (10.22.4.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>T1039</td>
+<td>Data from Network Shared Drive</td>
+<td>Windows</td>
+<td>esattler accesses a network shared drive \stego.islanublar.net\projects</td>
+<td>Benign</td>
+<td>esattler accesses a network shared drive, browses its files, and accesses some of them</td>
+<td>dimetrodon (10.22.4.101), stego (10.22.3.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Collection</td>
+<td>T1074.002</td>
+<td>Data Staged: Remote Data Staging</td>
+<td>Windows</td>
+<td>esattler saves a file <code translate="no" v-pre>Weekly Meeting Summary.txt</code> to the Desktop and to the network share \stego.islanublar.net\projects</td>
+<td>Benign</td>
+<td>esattler creates new .txt document, saves to Desktop, then copies it to the network share</td>
+<td>dimetrodon (10.22.4.101), stego (10.22.3.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Initial Access</td>
+<td>T1566.001</td>
+<td>Phishing: Spearphishing Attachment</td>
+<td>Windows</td>
+<td>esattler sends an email with an attachment <code translate="no" v-pre>Weekly Meeting Summary.txt</code>.</td>
+<td>Benign</td>
+<td>esattler sends email with meeting notes to team distribution list with attached document</td>
+<td>dimetrodon (10.22.4.101), mammoth (10.22.2.100)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Exfiltration</td>
+<td>T1567</td>
+<td>Exfiltration Over Web Service</td>
+<td>Windows</td>
+<td>esattler sends an email with an attachment <code translate="no" v-pre>Weekly Meeting Summary.txt</code></td>
+<td>Benign</td>
+<td>esattler sends attachment from shared drive to team distribution list via Outlook Web Access</td>
+<td>dimetrodon (10.22.4.101), mammoth (10.22.2.100), stego (10.22.3.101)</td>
+<td>esattler</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<div id="retype-backlinks">
+    <h2>See also</h2>
+<div class="card-compact-group">
+<div class="card-compact-container">
+    <a href="/ael/enterprise/clickfix_qilin/emulation_plan/" class="group card-compact no-link">
+        <div class="card-compact-body">
+            <div class="card-compact-header">
+                <span class="card-compact-title">ClickFix/Qilin Emulation Plans</span>
+            </div>
+            <p class="card-compact-description">This directory contains the emulations for ClickFix/Qilin.</p>
+        </div>
+    </a>
+</div>
+</div>
+</div>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/clickfix_qilin/emulation_plan/cleanup_clickfix_qilin_guide/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Click​Fix/Qilin Cleanup Guide</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_scenario/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Click​Fix/Qilin Scenario</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "ClickFix/Qilin Noise Scenario", level: 4, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/clickfix_qilin/emulation_plan/clickfix_qilin_noise_scenario.md" }</script>
+</body>
+</html>

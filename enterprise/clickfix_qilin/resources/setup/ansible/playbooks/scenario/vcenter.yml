@@ -1,0 +1,216 @@
+---
+# vcenter.yml
+# Configure the libvirt EC2 host that runs ESXi -> vCenter:
+#   1. Auto-start ESXi (libvirt) on host boot
+#   2. Auto-start vCenter (via vim-cmd on ESXi) once ESXi is reachable
+- name: Configure vCenter / ESXi libvirt host
+  hosts: linux_vcenter
+  become: true
+  gather_facts: true   # need ansible_user_id / paths
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # Network identity
+    ec2_host_ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+
+    # vim-cmd hostsvc/autostartmanager/update_autostartentry [VMID] [StartAction] [StartDelay] [StartOrder] [StopAction] [StopDelay] [WaitForHeartbeat]
+    # vim-cmd hostsvc/autostartmanager/update_autostartentry 1 PowerOn 1 1 guestShutdown 1 yes
+    esxi_autostart_vcenter: "vim-cmd hostsvc/autostartmanager/update_autostartentry {{ vcenter_vmid }} PowerOn 1 1 guestShutdown 1 yes"
+    # vim-cmd vmsvc/power.on 1
+    esxi_start_vcenter: "vim-cmd vmsvc/power.on {{ vcenter_vmid }}"
+    # saves changes on ESXi
+    esxi_persist: "/sbin/auto-backup.sh"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  handlers:
+    - name: persist iptables
+      ansible.builtin.command: netfilter-persistent save
+      listen: save_iptables
+
+    - name: reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+      listen: reload_systemd
+
+  tasks:
+    # ---------------------------------------------------------------------
+    # 1. libvirt: ESXi VM autostarts when libvirtd starts
+    # ---------------------------------------------------------------------
+    - name: Install libvirt packages
+      ansible.builtin.apt:
+        name:
+          - python3-libvirt
+          - python3-lxml
+          - libvirt-clients
+          - libvirt-daemon-system
+        state: present
+      tags: portforward
+
+    - name: Ensure {{ esxi_libvirt_domain }} is running
+      community.libvirt.virt:
+        name: "{{ esxi_libvirt_domain }}"
+        state: running
+
+    - name: Get libvirt domain info for ESXi VM
+      ansible.builtin.command: "virsh dominfo {{ esxi_libvirt_domain }}"
+      register: esxi_dominfo
+      changed_when: false
+      tags: autostart_libvirt
+
+    - name: Mark ESXi VM as autostart
+      ansible.builtin.command: "virsh autostart {{ esxi_libvirt_domain }}"
+      when: not (esxi_dominfo.stdout is search('Autostart:\\s+enable'))
+      tags: autostart_libvirt
+
+    # ---------------------------------------------------------------------
+    # 2. SSH key from ubuntu@ec2 -> root@esxi (no-password, for autostart)
+    #    + ESXi service policy (TSM-SSH starts with host)
+    # ---------------------------------------------------------------------
+    - name: Ensure ubuntu has an RSA SSH keypair for ESXi
+      ansible.builtin.user:
+        name: "{{ autostart_user }}"
+        generate_ssh_key: true
+        ssh_key_type: rsa
+        ssh_key_bits: 4096
+        ssh_key_file: ".ssh/esxi_autostart"
+        ssh_key_comment: "{{ autostart_user }}@ec2 -> root@esxi autostart"
+      tags: autostart_esxi_ssh
+
+    - name: Read ESXi pubkey
+      ansible.builtin.slurp:
+        src: "{{ esxi_ssh_key }}.pub"
+      register: esxi_pubkey_b64
+      tags: autostart_esxi_ssh
+
+    - name: Cache ESXi pubkey as fact
+      ansible.builtin.set_fact:
+        esxi_pubkey: "{{ esxi_pubkey_b64.content | b64decode | trim }}"
+      tags: autostart_esxi_ssh
+
+    - name: Test whether key-based SSH to ESXi already works
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} 'echo ok'
+      register: esxi_keytest
+      failed_when: false
+      changed_when: false
+      tags: autostart_esxi_ssh
+
+    - name: Install sshpass (one-time bootstrap only)
+      ansible.builtin.apt:
+        name: sshpass
+        state: present
+      when: esxi_keytest.rc != 0
+      tags: autostart_esxi_ssh
+
+    - name: Wait for ESXi SSH to be reachable
+      ansible.builtin.wait_for:
+        host: "{{ esxi_ip }}"
+        port: 22
+        delay: 5
+        timeout: 900
+
+    - name: Bootstrap pubkey into ESXi /etc/ssh/keys-root/authorized_keys
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        PUBKEY="$(cat {{ esxi_ssh_key }}.pub)"
+        sshpass -e ssh \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ esxi_known_hosts }} \
+          {{ esxi_root_user }}@{{ esxi_ip }} \
+          sh -s <<EOF
+        mkdir -p /etc/ssh/keys-root
+        chmod 755 /etc/ssh/keys-root
+        touch /etc/ssh/keys-root/authorized_keys
+        chmod 600 /etc/ssh/keys-root/authorized_keys
+        if grep -qxF "${PUBKEY}" /etc/ssh/keys-root/authorized_keys; then
+          echo BOOTSTRAP_ALREADY_PRESENT
+        else
+          echo "${PUBKEY}" >> /etc/ssh/keys-root/authorized_keys
+          echo BOOTSTRAP_ADDED
+        fi
+        EOF
+      args:
+        executable: /bin/bash
+      environment:
+        SSHPASS: "{{ esxi_root_password }}"
+      register: bootstrap_result
+      when: esxi_keytest.rc != 0
+      tags: autostart_esxi_ssh
+
+    - name: Show bootstrap outcome
+      ansible.builtin.debug:
+        var: bootstrap_result.stdout
+      when: bootstrap_result is defined and bootstrap_result.stdout is defined
+      tags: autostart_esxi_ssh
+
+    - name: Re-verify key-based SSH to ESXi works after bootstrap
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} 'echo ok'
+      register: esxi_keytest_after
+      changed_when: false
+      tags: autostart_esxi_ssh
+      # Fail loudly if key bootstrap does not succeed
+
+    - name: Set SSH to start with vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        SSH="ssh -i {{ esxi_ssh_key }} -o BatchMode=yes \
+              -o StrictHostKeyChecking=accept-new \
+              -o UserKnownHostsFile={{ esxi_known_hosts }} \
+              {{ esxi_root_user }}@{{ esxi_ip }}"
+        current=$($SSH 'chkconfig --list 2>/dev/null | awk "/SSH/{print \$2}"')
+        if [ "$current" != "on" ]; then
+          $SSH 'chkconfig SSH on'
+          echo CHANGED
+        fi
+      register: ssh_set
+      changed_when: "'CHANGED' in ssh_set.stdout"
+      tags: autostart_esxi_ssh
+
+    - name: Start vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_start_vcenter }}'
+      ignore_errors: true
+
+    - name: Autostart vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_autostart_vcenter }}'
+
+    - name: Persist changes to ESXi
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_persist }}'

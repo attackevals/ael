@@ -1,0 +1,151 @@
+---
+- name: Send Emails with Populated Variables
+  hosts: redirect-srv1
+  gather_facts: yes
+  vars:
+    mail_server: jurassicparkmailroom.com
+    email_domain: "{{ hostvars['detections-addc-srv1'].domain_dns_domain_name }}"
+    email_script_path: "/tmp/email_scripts/send_email.py"
+    local_script_path: "{{ playbook_dir }}/../files/email-population/email_generation_script/send_email.py"
+    local_templates_path: "{{ playbook_dir }}/../files/email-population/html-templates"
+
+    # Email configurations
+    emails:
+      - name: project_sync_agenda
+        template: "internal/message.html.j2"
+        to: "esattler@{{ email_domain }},jhammond@{{ email_domain }},imalcolm@{{ email_domain }}"
+        from: "lmurphy@{{ email_domain }}"
+        subject: "Project Sync Agenda"
+        body_html: |
+          <p>Hi team,</p>
+          <p>Just a reminder that our weekly project sync is scheduled for tomorrow at 10:00 AM in Conference Room B and on Teams for anyone joining remotely.</p>
+          <p>Please take a few minutes to review the updated timeline before the meeting. We'll be covering:</p>
+          <ul>
+            <li>Progress on current deliverables</li>
+            <li>Any blockers or dependencies</li>
+            <li>Planning for next week's milestones</li>
+            <li>Open questions from stakeholders</li>
+          </ul>
+          <p>If you'd like to add anything to the agenda, send it over before the end of today.</p>
+          <p>Thanks,<br>Lex</p>
+
+      - name: project_sync_reply
+        template: "internal/message.html.j2"
+        to: "esattler@{{ email_domain }},lmurphy@{{ email_domain }},imalcolm@{{ email_domain }}"
+        from: "jhammond@{{ email_domain }}"
+        subject: "Re: Project Sync Agenda"
+        body_html: |
+          <p>Hi Lex,</p>
+          <p>Thanks for sending this out.</p>
+          <p>Could we add a few minutes to discuss the status of the client feedback from last week's demo?</p>
+          <p>Other than that, everything on my end is on track, and I'll come prepared with a brief update on the documentation progress.</p>
+          <p>See you tomorrow.</p>
+          <p>Best,<br>Jon</p>
+
+      - name: quarterly_budget_review
+        template: "internal/message.html.j2"
+        to: "esattler@{{ email_domain }}"
+        from: "jhammond@{{ email_domain }}"
+        subject: "Quarterly Budget Review"
+        body_html: |
+          <p>Good morning Ellie,</p>
+          <p>I've attached the latest budget summary for this quarter. There are a few items that still need confirmation before we finalize the report, particularly around travel expenses and software renewals.</p>
+          <p>If you're responsible for any outstanding line items, please update the spreadsheet by Thursday afternoon so we can submit everything on time.</p>
+          <p>Let me know if you have any questions or notice anything that looks incorrect.</p>
+          <p>Best,<br>Jon</p>
+
+  tasks:
+    # Create directories on remote host
+    - name: Ensure script directory exists
+      ansible.builtin.file:
+        path: "/tmp/email_scripts"
+        state: directory
+        mode: '0755'
+
+    # No need to create templates directory on remote host since we render locally
+
+    # Copy necessary files to remote host
+    - name: Copy email script to remote host
+      ansible.builtin.copy:
+        src: "{{ local_script_path }}"
+        dest: "{{ email_script_path }}"
+        mode: '0755'
+
+    # No need to copy raw templates to remote host since we'll render them locally
+
+    # Create local temporary directory for rendered templates
+    - name: Create local temporary directory for rendered templates
+      ansible.builtin.tempfile:
+        state: directory
+        suffix: email_templates
+      register: local_temp_dir
+      delegate_to: localhost
+
+    # Render all templates locally
+    - name: Render email templates locally
+      ansible.builtin.template:
+        src: "{{ local_templates_path }}/{{ item.template }}"
+        dest: "{{ local_temp_dir.path }}/{{ item.name }}.html"
+      loop: "{{ emails }}"
+      loop_control:
+        label: "{{ item.name }}"
+      delegate_to: localhost
+
+    # Create remote temporary directory
+    - name: Create remote temporary directory for rendered templates
+      ansible.builtin.tempfile:
+        state: directory
+        suffix: email_templates
+      register: remote_temp_dir
+
+    # Copy rendered templates to remote host
+    - name: Copy rendered templates to remote host
+      ansible.builtin.copy:
+        src: "{{ local_temp_dir.path }}/{{ item.name }}.html"
+        dest: "{{ remote_temp_dir.path }}/{{ item.name }}.html"
+        mode: '0644'
+      loop: "{{ emails }}"
+      loop_control:
+        label: "{{ item.name }}"
+
+    # Send all emails
+    - name: Send emails
+      ansible.builtin.command: >
+        python3 {{ email_script_path }} {{ mail_server }} {{ remote_temp_dir.path }}/{{ item.name }}.html
+        -t {{ item.to }}
+        -f {{ item.from }}
+        -s "{{ item.subject }}"
+      register: email_results
+      loop: "{{ emails }}"
+      loop_control:
+        label: "{{ item.name }}"
+      ignore_errors: yes
+
+    # Clean up remote directory
+    - name: Remove remote temporary directory
+      ansible.builtin.file:
+        path: "{{ remote_temp_dir.path }}"
+        state: absent
+      when: remote_temp_dir.path is defined
+
+    # Clean up local directory
+    - name: Remove local temporary directory
+      ansible.builtin.file:
+        path: "{{ local_temp_dir.path }}"
+        state: absent
+      when: local_temp_dir.path is defined
+      delegate_to: localhost
+
+    - name: Clean up script (optional)
+      ansible.builtin.file:
+        path: "/tmp/email_scripts"
+        state: absent
+      when: cleanup_remote_files | default(true)
+
+    # Display results
+    - name: Show email sending results
+      ansible.builtin.debug:
+        msg: "{{ item.item.name }}: {{ 'Success' if item.rc == 0 else 'Failed' }}"
+      loop: "{{ email_results.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"

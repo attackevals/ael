@@ -1,0 +1,96 @@
+---
+- name: Stage ransomware files
+  hosts: windows:&victim
+  strategy: free
+  become: yes
+  gather_facts: yes
+  vars:
+    ransomware_staged_src_dir: "{{ playbook_dir }}/../files/ransomware-staged-files"
+    ransomware_sql_backup_dir: "C:\\Users\\Public\\Documents\\FinanceRecords"
+    ransomware_veeam_backup_dir: "C:\\Users\\Public\\Documents\\RestoreArchive"
+    ransomware_public_restore_dir: "C:\\Users\\Public\\Documents\\OperationsExports"
+    ransomware_shadow_copy_dir: "C:\\Users\\Public\\Documents\\ImageCatalog"
+    ransomware_system_state_dir: "C:\\Users\\Public\\Documents\\SystemReports"
+    ransomware_vm_backup_dir: "C:\\Users\\Public\\Documents\\VirtualDisks"
+#    ransomware_blacklist:
+#      - "C:\\ProgramData\\Microsoft\\Windows\\SQLBackups"
+#      - "C:\\ProgramData\\Veeam\\Backup\\Archive"
+#      - "C:\\Users\\Public\\Documents\\RestorePoints"
+#      - "C:\\Windows\\Temp\\ShadowCopy"
+#      - "C:\\Backup\\SystemState"
+#      - "C:\\ProgramData\\VMware\\VMBackups"
+    ransomware_staged_dirs:
+      - "{{ ransomware_sql_backup_dir }}"
+      - "{{ ransomware_veeam_backup_dir }}"
+      - "{{ ransomware_public_restore_dir }}"
+      - "{{ ransomware_shadow_copy_dir }}"
+      - "{{ ransomware_system_state_dir }}"
+      - "{{ ransomware_vm_backup_dir }}"
+    ransomware_staged_files:
+      - src: "finance-ledger-primary.mdf"
+        dest_dir: "{{ ransomware_sql_backup_dir }}"
+      - src: "finance-ledger-log.ldf"
+        dest_dir: "{{ ransomware_sql_backup_dir }}"
+      - src: "accounting-full-2026.bak"
+        dest_dir: "{{ ransomware_sql_backup_dir }}"
+      - src: "sqlserver-diff.sqb"
+        dest_dir: "{{ ransomware_sql_backup_dir }}"
+      - src: "transaction-log.trn"
+        dest_dir: "{{ ransomware_sql_backup_dir }}"
+      - src: "veeam-increment-001.vib"
+        dest_dir: "{{ ransomware_veeam_backup_dir }}"
+      - src: "veeam-full-2026-06.vbk"
+        dest_dir: "{{ ransomware_veeam_backup_dir }}"
+      - src: "veeam-metadata.vbm"
+        dest_dir: "{{ ransomware_veeam_backup_dir }}"
+      - src: "veeam-rollup.vrb"
+        dest_dir: "{{ ransomware_veeam_backup_dir }}"
+      - src: "vm-file-server-disk.vmdk"
+        dest_dir: "{{ ransomware_vm_backup_dir }}"
+      - src: "hyperv-snapshot.pvhd"
+        dest_dir: "{{ ransomware_vm_backup_dir }}"
+      - src: "legacy-vpc.vpcbackup"
+        dest_dir: "{{ ransomware_vm_backup_dir }}"
+      - src: "endpoint-configuration.backup"
+        dest_dir: "{{ ransomware_public_restore_dir }}"
+      - src: "weekly-export.bkup"
+        dest_dir: "{{ ransomware_public_restore_dir }}"
+      - src: "previous-license.old"
+        dest_dir: "{{ ransomware_public_restore_dir }}"
+      - src: "protected-folder-index.pfi"
+        dest_dir: "{{ ransomware_public_restore_dir }}"
+      - src: "profile-backup.pbf"
+        dest_dir: "{{ ransomware_public_restore_dir }}"
+      - src: "image-catalog.abk"
+        dest_dir: "{{ ransomware_shadow_copy_dir }}"
+      - src: "archive-set.bkz"
+        dest_dir: "{{ ransomware_shadow_copy_dir }}"
+      - src: "disk-image-map.dim"
+        dest_dir: "{{ ransomware_shadow_copy_dir }}"
+      - src: "workstation-ghost.gho"
+        dest_dir: "{{ ransomware_shadow_copy_dir }}"
+      - src: "monthly-archive.arc"
+        dest_dir: "{{ ransomware_system_state_dir }}"
+      - src: "tape-manifest.mtf"
+        dest_dir: "{{ ransomware_system_state_dir }}"
+      - src: "ntbackup-catalog.bkf"
+        dest_dir: "{{ ransomware_system_state_dir }}"
+      - src: "baremetal-restore.dr"
+        dest_dir: "{{ ransomware_system_state_dir }}"
+      - src: "workstation-image.tibx"
+        dest_dir: "{{ ransomware_system_state_dir }}"
+
+  tasks:
+    - name: Create directories for ransomware staged files
+      ansible.windows.win_file:
+        path: "{{ item }}"
+        state: directory
+      loop: "{{ ransomware_staged_dirs }}"
+
+    - name: Copy ransomware staged files
+      ansible.windows.win_copy:
+        src: "{{ ransomware_staged_src_dir }}/{{ item.src }}"
+        dest: "{{ item.dest_dir }}\\{{ item.src }}"
+      loop: "{{ ransomware_staged_files }}"
+      loop_control:
+        label: "{{ item.dest_dir }}\\{{ item.src }}"

@@ -1,0 +1,15 @@
+---
+# Default variables for PowerShell logging role
+# domain controller group name
+domain_controller_group_name: "windows_domain_controllers"
+
+# GPO settings
+powershell_logging_gpo_name: "PowerShell Logging - Blue Team"
+powershell_logging_gpo_comment: "PowerShell logging settings for blue team runs"
+
+# PowerShell logging settings
+powershell_logging_dir: "C:\\PSLogging"
+powershell_logging_flag_file: "{{ powershell_logging_dir }}\\ps_logging_enabled.flag"
+
+# Blue team flag
+blue_team_flag_file: "C:\\blue_team_run_active.flag"

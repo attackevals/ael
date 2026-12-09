@@ -1,0 +1,47 @@
+---
+# base config
+#- import_playbook: ../core/_baseline.yml
+
+# scenario configs
+
+# pre-stage
+- import_playbook: fix-rdp.yml
+- import_playbook: fix-etckeeper.yml
+- import_playbook: fix-update-display-name-addc.yml
+- import_playbook: disable-ipv6.yml
+- import_playbook: single-host-share-mount.yml
+- import_playbook: winrar-config.yml
+- import_playbook: disable-defender.yml
+- import_playbook: ubuntu-desktop.yml
+
+# linux
+####################################
+## services
+- import_playbook: guacamole-install.yml
+- import_playbook: update-authentik-postdeploy.yml
+- import_playbook: vuln-edge-servers.yml  # authentik edge
+- import_playbook: vcenter.yml
+- import_playbook: vcenter-port-forwarding.yml
+- import_playbook: vcenter-dns.yml
+- import_playbook: vcenter-sso.yml
+- import_playbook: vcenter-ssh.yml
+- import_playbook: vcenter-staging.yml
+####################################
+
+- import_playbook: redirect-setup.yml
+- import_playbook: configure-redirect4-danted.yml
+- import_playbook: file-staging.yml
+- import_playbook: red-stage-dc-files.yml
+- import_playbook: spino-staged-files.yml
+- import_playbook: decoy-files.yml
+- import_playbook: victim-linux-decoy-files.yml
+- import_playbook: victim-populate.yml
+- import_playbook: send-staged-emails.yml
+- import_playbook: stage-mfa-backup-codes.yml
+- import_playbook: stage_s3_detections_files.yml
+- import_playbook: stage_s3_protections_files.yml
+
+# config
+- import_playbook: deploy-certs-clients.yml
+- import_playbook: cleanup-linux.yml
+- import_playbook: cleanup-win.yml

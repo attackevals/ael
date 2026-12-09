@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ST8G6EL3M2"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-ST8G6EL3M2');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/ael">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Infrastructure for ATT&amp;CK Evaluations — Qilin &amp; ARMORY CASTLE (2026)</title>
+    <meta name="title" content="Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)">
+    <meta name="description" content="Note: During development, the threat actors were referred to by the codenames \"Clever Girl\" (Qilin) and \"Magic Word\" (ARMORY CASTLE). These codenames may still appear in internal documentation and configuration files outside of this public release.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/">
+    <meta property="og:title" content="Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)">
+    <meta property="og:description" content="Note: During development, the threat actors were referred to by the codenames \"Clever Girl\" (Qilin) and \"Magic Word\" (ARMORY CASTLE). These codenames may still appear in internal documentation and configuration files outside of this public release.">
+    <meta property="og:image" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/assets/enterprise-2026-infrastructure-diagram.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/">
+    <meta name="twitter:title" content="Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)">
+    <meta name="twitter:description" content="Note: During development, the threat actors were referred to by the codenames \"Clever Girl\" (Qilin) and \"Magic Word\" (ARMORY CASTLE). These codenames may still appear in internal documentation and configuration files outside of this public release.">
+    <meta name="twitter:image" content="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/assets/enterprise-2026-infrastructure-diagram.svg">
+    <meta name="twitter:image:alt" content="Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/armory_castle/resources/setup/readme.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../../favicon.png" />
+    <link href="../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/armory_castle/" class="pr-4">
+                                ARMORY CASTLE
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Resources
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../enterprise/armory_castle/resources/setup/" class="pr-4">
+                                Infrastructure for ATT&amp;​CK Evaluations — Qilin &amp; ARMORY CASTLE (2026)
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="infrastructure-for-attck-evaluations--qilin--armory-castle-2026">Infrastructure for <a href="https://evals.mitre.org/" class="outbound" target="_blank"><span>ATT&amp;CK Evaluations</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a> — Qilin &amp; ARMORY CASTLE (2026)</h1>
+<p><strong>Note:</strong> During development, the threat actors were referred to by the codenames &quot;Clever Girl&quot; (Qilin) and &quot;Magic Word&quot; (ARMORY CASTLE). These codenames may still appear in internal documentation and configuration files outside of this public release.</p>
+<p>Please see <a href="gettingstarted/">Getting Started</a> for prerequisites, tooling, and setup guidance for the emulation of Qilin and ARMORY CASTLE.</p>
+<p>Intermediate understanding of Terraform, Ansible, AWS, and AWS Billing are considered prerequisites to deploy the infrastructure configuration.</p>
+<h2 id="providers">Providers</h2>
+<div class="flex mb-6">
+    <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-primary"></div>
+    <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
+        <div class="flex items-center ml-4 h-7">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-primary" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+                <g fill="currentColor"><g>
+                    <path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm0 20c-4.96 0-9-4.04-9-9s4.04-9 9-9 9 4.04 9 9-4.04 9-9 9z"></path>
+                    <path d="M12 11c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1s1-.45 1-1v-4c0-.55-.45-1-1-1zM12.01 7c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
+                    <path fill="none" d="M0 0h24v24H0z"></path>
+                </g></g>
+            </svg>
+        </div>
+        <div class="pr-5 ml-3 w-full">
+<p><strong>NOTE</strong>: Access to at least two AWS accounts is required:</p>
+<ol>
+<li><code translate="no" v-pre>aws.default</code> — an AWS account with cross-account permissions, where on-prem scenarios are emulated.</li>
+<li><code translate="no" v-pre>aws.cloud</code> — an AWS account with organizations permissions, where cloud-based scenarios are emulated.</li>
+</ol>
+<p>Alternatively, you can deploy the infrastructure with existing Detections/Protections accounts:</p>
+<ol>
+<li><code translate="no" v-pre>aws.default</code> — an AWS account for emulating on-prem scenarios, with cross-account permissions into <code translate="no" v-pre>aws.cloud-detections</code> and <code translate="no" v-pre>aws.cloud-protections</code>.</li>
+<li><code translate="no" v-pre>aws.cloud-detections</code>  — an AWS account for emulating cloud-based Detections scenarios.</li>
+<li><code translate="no" v-pre>aws.cloud-protections</code> — an AWS account for emulating cloud-based Protections scenarios.</li>
+</ol>
+<p>Please see the <a href="terraform/enterpriseround8/orgs/"><code translate="no" v-pre>orgs</code></a> deployment for approaches to AWS Organizations &amp; Accounts.</p>
+        </div>
+    </div>
+</div>
+<h2 id="infrastructure-overview">Infrastructure Overview</h2>
+<p>The infrastructure below was staged for both Qilin &amp; ARMORY CASTLE (2026).</p>
+<p>Initial infrastructure was setup using Terraform, with configurations applied via scripts and configuration files.
+Please see the <a href="terraform/">Deployment Overview</a> and <a href="ansible/">Configuration Overview</a> for technical documentation.</p>
+<p>For an overview of traffic redirection used for obfuscation during emulation of Qilin and ARMORY CASTLE adversaries, please see <a href="traffic-redirection/">Traffic Redirection</a>.</p>
+<hr>
+<ul>
+<li><doc-anchor-trigger to="#infrastructure-for-attck-evaluations--qilin--warp-panda-2026">Infrastructure for ATT&amp;CK Evaluations — Qilin &amp; ARMORY CASTLE (2026)</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#scenario-domains--hosts">Scenario Domains &amp; Hosts</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#detections-domain--islanublarnet">Detections Domain — <code translate="no" v-pre>islanublar[.]net</code></doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#protections-domain--islasornaorg">Protections Domain — <code translate="no" v-pre>islasorna[.]org</code></doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#cloud-environments">Cloud Environments</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#support-and-red-team-hosts">Support and Red Team Hosts</doc-anchor-trigger>
+<ul>
+<li><doc-anchor-trigger to="#validation-hosts">Validation Hosts</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#external-benevolent-hosts">External Benevolent Hosts</doc-anchor-trigger></li>
+<li><doc-anchor-trigger to="#red-team-hosts">Red Team Hosts</doc-anchor-trigger></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><doc-anchor-trigger to="#network-diagram">Network Diagram</doc-anchor-trigger></li>
+</ul>
+</li>
+</ul>
+<h2 id="scenario-domains--hosts">Scenario Domains &amp; Hosts</h2>
+<p>This document provides an overview of the infrastructure support used for the evaluation.
+In addition to setup and configuration of virtual machines, this document covers infrastructure support services —
+such as domain name services (DNS), mail, and traffic redirection — used to support the evaluation.
+Support services are used throughout the evaluation for resource efficiency.</p>
+<p>The <a href="https://en.wikipedia.org/wiki/Jurassic_Park" class="outbound" target="_blank"><span>Jurassic Park</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a> franchise inspired the naming scheme for this evaluation&#x27;s infrastructure.</p>
+<p>Enterprise 2026 infrastructure consists of an organization with on-premises resources and an AWS-provided cloud environment,
+with network isolation into two environments for Detections and Protections.
+Twenty-one (21) hosts are in scope across Detections and Protections.</p>
+<hr>
+<h2 id="detections-domain--islanublarnet">Detections Domain — <code translate="no" v-pre>islanublar[.]net</code></h2>
+<p>The Detections domain <code translate="no" v-pre>islanublar[.]net</code> contains eleven (11) virtual machines joined to the <code translate="no" v-pre>islanublar[.]net</code> Active Directory domain.</p>
+<p>Detections resources are provisioned under <doc-anchor-trigger to="#providers"><code translate="no" v-pre>aws.default</code></doc-anchor-trigger>.</p>
+<blockquote>
+<p><em>DMZ Subnet — 10.22.2.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname** | **OS**              | **IP**        | **Role**                      |
+|:-------------|:--------------------|:--------------|:------------------------------|
+| `mammoth`    | Windows Server 2025 | `10.22.2.100` | Mail Server                   |
+| `giantsloth` | Ubuntu 24.04 LTS    | `10.22.2.101` | Identity Provider (Authentik) |
+| `iguanadon`  | Ubuntu 24.04 LTS    | `10.22.2.103` | Guacamole Server              |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>mammoth</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.2.100</code></td>
+<td style="text-align: left;">Mail Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>giantsloth</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.2.101</code></td>
+<td style="text-align: left;">Identity Provider (Authentik)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>iguanadon</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.2.103</code></td>
+<td style="text-align: left;">Guacamole Server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<blockquote>
+<p><em>Servers Subnet — 10.22.3.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname**  | **OS**                    | **IP**        | **Role**          |
+|:--------------|:--------------------------|:--------------|:------------------|
+| `triceratops` | Windows Server 2025       | `10.22.3.100` | Domain Controller |
+| `stego`       | Windows Server 2025       | `10.22.3.101` | File Server       |
+| `brachio`     | Ubuntu 24.04 LTS; ESXi    | `10.22.3.102` | vCenter Server    |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>triceratops</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.3.100</code></td>
+<td style="text-align: left;">Domain Controller</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>stego</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.3.101</code></td>
+<td style="text-align: left;">File Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>brachio</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS; ESXi</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.3.102</code></td>
+<td style="text-align: left;">vCenter Server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<blockquote>
+<p><em>Desktops Subnet — 10.22.4.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname**  | **OS**           | **IP**        | **Role**    |
+|:--------------|:-----------------|:--------------|:------------|
+| `dimetrodon`  | Windows 11       | `10.22.4.101` | Workstation |
+| `pterodactyl` | Windows 11       | `10.22.4.102` | Workstation |
+| `megalo`      | Windows 11       | `10.22.4.103` | Workstation |
+| `cerato`      | Windows 11       | `10.22.4.104` | Workstation |
+| `hippodraco`  | Ubuntu 24.04 LTS | `10.22.4.105` | Workstation |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>dimetrodon</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.4.101</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>pterodactyl</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.4.102</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>megalo</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.4.103</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>cerato</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.4.104</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>hippodraco</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.22.4.105</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<hr>
+<h2 id="protections-domain--islasornaorg">Protections Domain — <code translate="no" v-pre>islasorna[.]org</code></h2>
+<p>The Protections domain <code translate="no" v-pre>islasorna[.]org</code> contains ten (10) virtual machines joined to the <code translate="no" v-pre>islasorna[.]org</code> Active Directory domain.</p>
+<p>Protections resources are provisioned under <doc-anchor-trigger to="#providers"><code translate="no" v-pre>aws.default</code></doc-anchor-trigger>.</p>
+<blockquote>
+<p><em>DMZ Subnet — 10.23.2.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname** | **OS**              | **IP**        | **Role**                      |
+|:-------------|:--------------------|:--------------|:------------------------------|
+| `mastodon`   | Windows Server 2025 | `10.23.2.100` | Mail Server                   |
+| `sabertooth` | Ubuntu 24.04 LTS    | `10.23.2.101` | Identity Provider (Authentik) |
+| `diplo`      | Ubuntu 24.04 LTS    | `10.23.2.103` | Guacamole Server              |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>mastodon</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.2.100</code></td>
+<td style="text-align: left;">Mail Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>sabertooth</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.2.101</code></td>
+<td style="text-align: left;">Identity Provider (Authentik)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>diplo</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.2.103</code></td>
+<td style="text-align: left;">Guacamole Server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<blockquote>
+<p><em>Servers Subnet — 10.23.3.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname**   | **OS**                 | **IP**        | **Role**          |
+|:---------------|:-----------------------|:--------------|:------------------|
+| `velociraptor` | Windows Server 2025    | `10.23.3.100` | Domain Controller |
+| `allo`         | Windows Server 2025    | `10.23.3.101` | File Server       |
+| `bronto`       | Ubuntu 24.04 LTS; ESXi | `10.23.3.102` | vCenter Server    |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>velociraptor</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.3.100</code></td>
+<td style="text-align: left;">Domain Controller</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>allo</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.3.101</code></td>
+<td style="text-align: left;">File Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>bronto</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS; ESXi</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.3.102</code></td>
+<td style="text-align: left;">vCenter Server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<blockquote>
+<p><em>Desktops Subnet — 10.23.4.0/24</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname** | **OS**           | **IP**        | **Role**    |
+|:-------------|:-----------------|:--------------|:------------|
+| `ankylo`     | Windows 11       | `10.23.4.101` | Workstation |
+| `spino`      | Windows 11       | `10.23.4.102` | Workstation |
+| `dilopho`    | Windows 11       | `10.23.4.103` | Workstation |
+| `gigano`     | Ubuntu 24.04 LTS | `10.23.4.104` | Workstation |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>ankylo</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.4.101</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>spino</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.4.102</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>dilopho</code></td>
+<td style="text-align: left;">Windows 11</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.4.103</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>gigano</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>10.23.4.104</code></td>
+<td style="text-align: left;">Workstation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<hr>
+<h2 id="cloud-environments">Cloud Environments</h2>
+<p>The Detections and Protections cloud environments do not involve any EC2 hosts.</p>
+<p>Cloud resources are provisioned under <doc-anchor-trigger to="#providers"><code translate="no" v-pre>aws.cloud-detections</code></doc-anchor-trigger> and <doc-anchor-trigger to="#providers"><code translate="no" v-pre>aws.cloud-protections</code></doc-anchor-trigger>.</p>
+<br>
+<hr>
+<h2 id="support-and-red-team-hosts">Support and Red Team Hosts</h2>
+<p>The following hosts are dedicated to networking support and red team use.</p>
+<h3 id="validation-hosts">Validation Hosts</h3>
+<p>The host below is used to perform validation on victim infrastructure in each scenario domain.</p>
+<retype-table copy-text="| **Hostname** | **OS**     | **IP**        | **Role**                 |
+|:-------------|:-----------|:--------------|:-------------------------|
+| `preflights` | Kali Linux | `11.11.0.120` | Preflights Validation    |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>preflights</code></td>
+<td style="text-align: left;">Kali Linux</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.120</code></td>
+<td style="text-align: left;">Preflights Validation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<h3 id="external-benevolent-hosts">External Benevolent Hosts</h3>
+<p>The hosts below are not accessible by evaluation participants.</p>
+<blockquote>
+<p><em>Support Subnet — 11.11.0.0/16</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname** | **OS**           | **IP**        | **Role**          |
+|:-------------|:-----------------|:--------------|:------------------|
+| `trilobyte`  | Ubuntu 24.04 LTS | `11.11.0.60`  | DNS Server        |
+| `dunkle`     | Ubuntu 24.04 LTS | `11.11.0.92`  | Chocolatey Mirror |
+| `ammonite`   | Ubuntu 24.04 LTS | `11.11.0.95`  | Postfix Server    |
+| `opabinia`   | Ubuntu 24.04 LTS | `11.11.0.97`  | Apache Web Server |
+| `utahraptor` | Ubuntu 24.04 LTS | `11.11.0.98`  | Apache Web Server |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>trilobyte</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.60</code></td>
+<td style="text-align: left;">DNS Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>dunkle</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.92</code></td>
+<td style="text-align: left;">Chocolatey Mirror</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>ammonite</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.95</code></td>
+<td style="text-align: left;">Postfix Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>opabinia</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.97</code></td>
+<td style="text-align: left;">Apache Web Server</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>utahraptor</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.0.98</code></td>
+<td style="text-align: left;">Apache Web Server</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<blockquote>
+<p><em>Redirector Subnets</em></p>
+</blockquote>
+<retype-table copy-text="| **Hostname**  | **OS**           | **Subnet**       | **IP**         | **Role**             |
+|:--------------|:-----------------|:-----------------|:---------------|:---------------------|
+| `microraptor` | Ubuntu 24.04 LTS | `27.45.0.0/16`   | `27.45.12.9`   | Redirection Server 1 |
+| `picoraptor`  | Ubuntu 24.04 LTS | `61.7.0.0/16`    | `61.7.12.8`    | Redirection Server 2 |
+| `nanoraptor`  | Ubuntu 24.04 LTS | `86.109.0.0/16`  | `86.109.12.7`  | Redirection Server 3 |
+| `milliraptor` | Ubuntu 24.04 LTS | `17.56.0.0/16`   | `17.56.12.6`   | Attacker Proxy       |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>Subnet</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>microraptor</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>27.45.0.0/16</code></td>
+<td style="text-align: left;"><code translate="no" v-pre>27.45.12.9</code></td>
+<td style="text-align: left;">Redirection Server 1</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>picoraptor</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>61.7.0.0/16</code></td>
+<td style="text-align: left;"><code translate="no" v-pre>61.7.12.8</code></td>
+<td style="text-align: left;">Redirection Server 2</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>nanoraptor</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>86.109.0.0/16</code></td>
+<td style="text-align: left;"><code translate="no" v-pre>86.109.12.7</code></td>
+<td style="text-align: left;">Redirection Server 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>milliraptor</code></td>
+<td style="text-align: left;">Ubuntu 24.04 LTS</td>
+<td style="text-align: left;"><code translate="no" v-pre>17.56.0.0/16</code></td>
+<td style="text-align: left;"><code translate="no" v-pre>17.56.12.6</code></td>
+<td style="text-align: left;">Attacker Proxy</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<p><em>For more about redirection, please see <a href="traffic-redirection/">Traffic Redirection</a>.</em></p>
+<br>
+<h3 id="red-team-hosts">Red Team Hosts</h3>
+<p>The hosts below are not accessible by evaluation participants.</p>
+<retype-table copy-text="| **Hostname** | **OS**              | **IP**          | **Role**         |
+|:-------------|:--------------------|:----------------|:-----------------|
+| `trex`       | Kali Linux          | `75.2.0.70`     | Attacker         |
+| `jumpbox`    | Windows Server 2025 | `11.11.110.37`  | Windows Jumpbox  |
+| `jumpbox2`   | Windows Server 2025 | `17.56.0.38`    | Windows Jumpbox  |">
+<div class="table-wrapper scrollbar overflow-hidden">
+<table class="comfortable">
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Hostname</strong></th>
+<th style="text-align: left;"><strong>OS</strong></th>
+<th style="text-align: left;"><strong>IP</strong></th>
+<th style="text-align: left;"><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>trex</code></td>
+<td style="text-align: left;">Kali Linux</td>
+<td style="text-align: left;"><code translate="no" v-pre>75.2.0.70</code></td>
+<td style="text-align: left;">Attacker</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>jumpbox</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>11.11.110.37</code></td>
+<td style="text-align: left;">Windows Jumpbox</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code translate="no" v-pre>jumpbox2</code></td>
+<td style="text-align: left;">Windows Server 2025</td>
+<td style="text-align: left;"><code translate="no" v-pre>17.56.0.38</code></td>
+<td style="text-align: left;">Windows Jumpbox</td>
+</tr>
+</tbody>
+</table>
+</div>
+</retype-table>
+<br>
+<hr>
+<h2 id="network-diagram">Network Diagram</h2>
+<p>The diagram below shows the layout of all victim hosts, attack platform, and support hosts.
+<figure class="content-center">
+    <img src="assets/enterprise-2026-infrastructure-diagram.svg" alt="Evaluations Enterprise 2026" class="max-w-full h-auto rounded-image-rounded border-image-border border-image-border-width" />
+    <figcaption class="caption">Evaluations Enterprise 2026</figcaption>
+</figure>
+</p>
+<h2 id="notice">Notice</h2>
+<p>© 2026 MITRE. Approved for public release. Document number .</p>
+<p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this
+file except in compliance with the License. You may obtain a copy of the License at</p>
+<p><a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a></p>
+<p>Unless required by applicable law or agreed to in writing, software distributed under
+the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied. See the License for the specific language governing
+permissions and limitations under the License.</p>
+
+                <div id="retype-tags" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-6 mb-6 clear-both">
+                    <span>
+                        <a href="../../../../tags/">
+                            <svg class="inline-block -mb-px mr-1.5 text-body-link hover:text-body-link-hover" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" overflow="visible" fill="currentColor"><g><path d="M21.3 9.88l-8.59-8.59C12.52 1.11 12.27 1 12 1H2c-.55 0-1 .45-1 1v10c0 .27.11.52.29.71l8.59 8.58c.57.57 1.32.88 2.12.88s1.55-.31 2.12-.88l7.17-7.17a3.009 3.009 0 00.01-4.24zm-1.42 2.82l-7.17 7.17c-.39.39-1.02.39-1.42 0L3 11.59V3h8.59l8.29 8.29c.39.39.39 1.03 0 1.41z" /><path d="M7.01 6C6.45 6 6 6.45 6 7s.45 1 1 1 1-.45 1-1-.44-1-.99-1z" /></g></svg>
+                        </a>
+                        <span class="mr-2"><a href="../../../../tags/infrastructure/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>infrastructure</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../tags/enterprise2026/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>enterprise2026</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../tags/cloud/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>cloud</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../tags/diagram/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>diagram</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../tags/networking/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>networking</span>
+                </a></span>
+                        <span class="mr-2"><a href="../../../../tags/hosts/" class="no-link inline-flex align-middle items-center justify-center font-medium leading-none whitespace-nowrap text-badge-info-text bg-badge-info border border-badge-info-border hover:text-badge-info-text-hover hover:bg-badge-info-hover hover:border-badge-info-border-hover transition-colors duration-200 ease-out h-6 px-2 text-xs rounded-md">
+                    <span>hosts</span>
+                </a></span>
+                    </span>
+                
+                </div>
+
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+                <nav id="retype-nextprev" class="print:hidden flex mt-14">
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 h-full flex items-center break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-l-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/armory_castle/resources/controlserver/handlers/simplefileserver/">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                            <span>
+                                <span class="block text-xs font-normal text-base-text-muted">Previous</span>
+                                <span class="block mt-1">Simple File Server</span>
+                            </span>
+                        </a>
+                    </div>
+            
+                    <div class="w-1/2">
+                        <a class="px-5 py-4 -mx-px h-full flex items-center justify-end break-normal font-medium text-body-link border border-base-border hover:border-base-border-hover rounded-r-lg transition-colors duration-150 relative hover:z-5" href="../../../../enterprise/armory_castle/resources/setup/terraform/">
+                            <span>
+                                <span class="block text-xs font-normal text-right text-base-text-muted">Next</span>
+                                <span class="block mt-1">Deployment Overview</span>
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="ml-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19.92 12.38a1 1 0 00-.22-1.09l-7-7a.996.996 0 10-1.41 1.41l5.3 5.3H5c-.55 0-1 .45-1 1s.45 1 1 1h11.59l-5.29 5.29a.996.996 0 000 1.41c.19.2.44.3.7.3s.51-.1.71-.29l7-7c.09-.09.16-.21.21-.33z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
+                        </a>
+                    </div>
+                </nav>
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Infrastructure for ATT&CK Evaluations — Qilin & ARMORY CASTLE (2026)", level: 4, icon: "file", hasPrism: false, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/armory_castle/resources/setup/readme.md" }</script>
+</body>
+</html>

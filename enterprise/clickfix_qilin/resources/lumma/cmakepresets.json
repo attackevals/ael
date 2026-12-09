@@ -1,0 +1,97 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+      "major": 3,
+      "minor": 26,
+      "patch": 0
+    },
+    "configurePresets": [
+      {
+        "name": "default",
+        "binaryDir": "${sourceDir}/build",
+        "installDir": "${sourceDir}/build/install",
+        "generator": "Ninja Multi-Config",
+        "cacheVariables": {
+          "CMAKE_MODULE_PATH": "${sourceDir}/cmake"
+        }
+      }
+    ],
+    "buildPresets": [
+      {
+        "name": "release",
+        "description": "Build Example target with release configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "configuration": "Release",
+        "targets": [
+            "stealer",
+            "shellcode",
+            "installer"
+        ]
+      },
+      {
+        "name": "debug",
+        "description": "Build Example and Test 4 targets with debug configuration",
+        "configurePreset": "default",
+        "inheritConfigureEnvironment": true,
+        "configuration": "Debug",
+        "targets": [
+            "stealer",
+            "shellcode",
+            "installer"
+        ]
+      }
+    ],
+    "testPresets": [
+      {
+        "name": "debug",
+        "configurePreset": "default",
+        "configuration": "Debug",
+        "inheritConfigureEnvironment": true
+      },
+      {
+        "name": "release",
+        "configurePreset": "default",
+        "configuration": "Release",
+        "inheritConfigureEnvironment": true
+      }
+    ],
+    "workflowPresets": [
+      {
+        "name": "cicd-debug",
+        "description": "Build all Example debug targets",
+        "steps": [
+          {
+            "type": "configure",
+            "name": "default"
+          },
+          {
+            "type": "build",
+            "name": "debug"
+          },
+          {
+            "type": "test",
+            "name": "debug"
+          }
+        ]
+      },
+      {
+        "name": "cicd-release",
+        "description": "Build all Example release targets",
+        "steps": [
+          {
+            "type": "configure",
+            "name": "default"
+          },
+          {
+            "type": "build",
+            "name": "release"
+          },
+          {
+            "type": "test",
+            "name": "release"
+          }
+        ]
+      }
+    ]
+  }

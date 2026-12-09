@@ -1,0 +1,25 @@
+---
+- name: "Configure Windows Domain — Detections"
+  hosts: detections:cloud:&windows:!detections-addc-srv1:!red
+  become: yes
+  become_method: runas
+  become_user: Administrator
+  strategy: free
+  gather_facts: no
+  vars:
+    deploy_dir: "C:\\deploy"
+  vars_files:
+    - ../vars/domain_vars_detections.yml
+  tags:
+    - joindomain
+    - scenario
+    - detections
+
+  tasks:
+    - ansible.builtin.include_tasks: ../library/configure-and-join-domain-win-all.yml
+      vars:
+        domain_shortname: "{{ domain_info_detections.shortname }}"
+        domain_dns_name: "{{ domain_info_detections.dns_domain_name }}"
+        domain_admin_user: "{{ domain_info_detections.admin_user }}"
+        domain_admin_pass: "{{ domain_info_detections.admin_pass }}"
+        ad_ip_addr: "{{ domain_info_detections.ad_ip_addr }}"

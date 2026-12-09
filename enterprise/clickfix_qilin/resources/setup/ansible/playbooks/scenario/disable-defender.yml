@@ -1,0 +1,9 @@
+---
+- name: Disable defender on windows systems
+  hosts: windows
+  gather_facts: yes
+  become: yes
+  become_user: Administrator
+  tasks:
+    - name: Disable defender
+      include_tasks: ../library/disable-defender-task.yml

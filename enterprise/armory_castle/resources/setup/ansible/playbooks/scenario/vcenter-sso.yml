@@ -1,0 +1,189 @@
+---
+# vcenter-sso.yml
+# Add the per-range Active Directory as an identity source in each vCenter's
+# SSO. Runs from the EC2 host (already in inventory), SSHes into the vCenter
+# appliance via password (sshpass), and drives /opt/vmware/bin/sso-config.sh.
+#
+# Inventory group: linux_vcenter
+# Run:    ansible-playbook -i inventory vcenter-sso-ad.yml --ask-vault-pass
+# Tags:   sso_ad
+#
+# Per-range overrides (host_vars/<host>.yml) — only ad_server_ip differs by
+# default; the rest can be shared in group_vars unless your ranges genuinely
+# have different AD domain names.
+
+#  419  cat /etc/hosts
+#  423  cat /etc/resolv.conf
+#  428  nslookup vcenter.islanublar.net
+#  429  nslookup 192.168.122.66
+
+- name: Configure vCenter SSO with Active Directory identity source
+  hosts: linux_vcenter
+  become: false
+  gather_facts: false
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    ec2_host_ip:  "{{ hostvars[inventory_hostname].ansible_host }}"
+    ad_domain:    "{{ hostvars[inventory_hostname].domain_dns_domain_name }}"
+    ad_server_ip: "{{ ec2_host_ip | regex_replace('\\.\\d+$', '.100') }}"
+    paired_addc:  "{{ inventory_hostname | replace('vcenter', 'addc') }}"
+
+    # DN derived from the domain: islanublar.net  ->  DC=islanublar,DC=net
+    ad_base_dn:       "DC={{ ad_domain.split('.') | join(',DC=') }}"
+    ad_base_user_dn:  "CN=Users,{{ ad_base_dn }}"
+    ad_base_group_dn: "CN=Users,{{ ad_base_dn }}"
+    ad_domain_alias:  "{{ ad_domain.split('.')[0] | upper }}"
+    ad_bind_user:     "vcenter@{{ ad_domain }}"
+    ad_bind_password: "{{ vcenter_root_password  }}"
+    ad_primary_url:   "ldap://{{ ad_server_ip }}:389"
+
+    # User on EC2 host (we SSH from this user to vCenter)
+    autostart_user: "ubuntu"
+    vcenter_known_hosts: "/home/{{ autostart_user }}/.ssh/known_hosts_vcenter"
+
+    # ---- Cert paths ----
+    cert_local:      "../files/vcenter/{{ paired_addc }}.pem"
+    cert_on_ec2:     "/home/{{ autostart_user }}/{{ paired_addc }}.pem"
+    cert_on_vcenter: "/tmp/{{ paired_addc }}.pem"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  tasks:
+    - name: Ensure sshpass is installed on the EC2 host
+      ansible.builtin.apt:
+        name: sshpass
+        state: present
+      become: true
+      tags: sso_ad
+
+    - name: Ensure vCenter is reachable on SSH
+      ansible.builtin.wait_for:
+        host: "{{ vcenter_ip }}"
+        port: 22
+        timeout: 60
+      tags: sso_ad
+
+    - name: Verify root's login shell on vCenter is bash
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        sshpass -e ssh -T \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ vcenter_known_hosts }} \
+          {{ vcenter_root_user }}@{{ vcenter_ip }} \
+          'getent passwd root | cut -d: -f7'
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: vcenter_root_shell
+      changed_when: false
+      failed_when: "'/bin/bash' not in vcenter_root_shell.stdout"
+      tags: sso_ad
+    # If errors because bash is not default shell, run on vCenter host:
+    #   chsh -s /bin/bash root
+
+    - name: Remove any obsolete identity sources (not matching {{ ad_domain }})
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        sshpass -e ssh -T \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ vcenter_known_hosts }} \
+          {{ vcenter_root_user }}@{{ vcenter_ip }} <<'EOF'
+        set -e
+        SSO=/opt/vmware/bin/sso-config.sh
+        "$SSO" -list_identity_sources 2>/dev/null \
+          | awk -F: '/Domain Name:/ {gsub(/^[ \t]+/,"",$2); print $2}' \
+          | while read -r d; do
+              case "$d" in
+                "{{ ad_domain }}"|vsphere.local|localos) continue ;;
+                *) echo "DELETING $d"; "$SSO" -delete_identity_source -domain "$d" ;;
+              esac
+            done
+        EOF
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: sso_cleanup
+      changed_when: "'DELETING' in sso_cleanup.stdout"
+      tags: sso_ad
+
+    ## LDAP
+    - name: Add AD-over-LDAP identity source on vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        sshpass -e ssh -T \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ vcenter_known_hosts }} \
+          {{ vcenter_root_user }}@{{ vcenter_ip }} <<'EOF'
+        set -e
+        SSO=/opt/vmware/bin/sso-config.sh
+        if "$SSO" -list_identity_sources 2>/dev/null \
+           | grep -q "Domain Name:[[:space:]]*{{ ad_domain }}"; then
+          echo SSO_AD_ALREADY_PRESENT
+          exit 0
+        fi
+        "$SSO" -add_identity_source \
+          -type adldap \
+          -baseUserDN  "{{ ad_base_user_dn }}" \
+          -baseGroupDN "{{ ad_base_group_dn }}" \
+          -domain      "{{ ad_domain }}" \
+          -alias       "{{ ad_domain_alias }}" \
+          -username    "{{ ad_bind_user }}" \
+          -password    '{{ ad_bind_password }}' \
+          -primaryURL  "{{ ad_primary_url }}"
+        echo SSO_AD_ADDED
+        EOF
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: sso_ad_result
+      changed_when: "'SSO_AD_ADDED' in sso_ad_result.stdout"
+      failed_when:
+        - sso_ad_result.rc != 0
+        - "'already' not in sso_ad_result.stderr"
+      tags: sso_ad
+
+    - name: Set AD as default identity source
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        sshpass -e ssh -T \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ vcenter_known_hosts }} \
+          {{ vcenter_root_user }}@{{ vcenter_ip }} <<'EOF'
+        set -e
+        SSO=/opt/vmware/bin/sso-config.sh
+        current=$("$SSO" -get_default_identity_sources 2>/dev/null \
+                  | awk -F: '/^Default identity source/ {gsub(/^[ \t]+/,"",$2); print $2}')
+        if [ "$current" = "{{ ad_domain }}" ]; then
+          echo SSO_DEFAULT_ALREADY_SET
+          exit 0
+        fi
+        "$SSO" -set_default_identity_sources -i "{{ ad_domain }}"
+        echo SSO_DEFAULT_UPDATED
+        EOF
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: sso_default_result
+      changed_when: "'SSO_DEFAULT_UPDATED' in sso_default_result.stdout"
+      tags: sso_ad
+
+    - name: Final verification — list identity sources after configuration
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        sshpass -e ssh -T \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile={{ vcenter_known_hosts }} \
+          {{ vcenter_root_user }}@{{ vcenter_ip }} \
+          '/opt/vmware/bin/sso-config.sh -get_identity_sources'
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: sso_final
+      changed_when: false
+      tags: sso_ad
+
+    - name: SSO configuration summary
+      ansible.builtin.debug:
+        msg: "{{ sso_final.stdout_lines }}"
+      tags: sso_ad

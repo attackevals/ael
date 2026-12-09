@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ST8G6EL3M2"></script>
+    <script data-cfasync="false">window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-ST8G6EL3M2');</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="turbo-root" content="/ael">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.850146104165">
+
+    <!-- See retype.com -->
+    <meta name="generator" content="Retype 4.6.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Fleet Activity Log Exporter for Splunk</title>
+    <meta name="title" content="Fleet Activity Log Exporter for Splunk">
+    <meta name="description" content="This solution extracts Fleet activity logs directly from the MySQL database and formats them for Splunk ingestion, bypassing the need for Fleet Premium licensing.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://attackevals.github.io/ael/enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://attackevals.github.io/ael/sitemap.xml">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://attackevals.github.io/ael/enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/">
+    <meta property="og:title" content="Fleet Activity Log Exporter for Splunk">
+    <meta property="og:description" content="This solution extracts Fleet activity logs directly from the MySQL database and formats them for Splunk ingestion, bypassing the need for Fleet Premium licensing.">
+    <meta property="og:site_name" content="ATTACK Evaluation Library">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://attackevals.github.io/ael/enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/">
+    <meta name="twitter:title" content="Fleet Activity Log Exporter for Splunk">
+    <meta name="twitter:description" content="This solution extracts Fleet activity logs directly from the MySQL database and formats them for Splunk ingestion, bypassing the need for Fleet Premium licensing.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://attackevals.github.io/ael/enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/readme.md">
+
+    <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
+
+    <link id="retype-favicon" rel="icon" href="../../../../../../../../../favicon.png" />
+    <link href="../../../../../../../../../resources/css/retype.css?v=4.6.0.850146104165" rel="stylesheet">
+
+    <script data-cfasync="false" src="../../../../../../../../../resources/js/config.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../../../../../../../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../../../../../../../../resources/js/lunr.js?v=4.6.0.850146104165" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../../../../../../../../../resources/js/prism.js?v=4.6.0.850146104165" defer></script>
+</head>
+<body>
+    <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
+    <div class="absolute bottom-0 left-0" style="top: 5rem; right: 50%"></div>
+
+    <header id="retype-header" class="sticky top-0 z-30 flex w-full h-16 bg-header-bg border-b border-header-border md:h-20">
+        <div class="container relative flex items-center justify-between pr-6 grow md:justify-start">
+            <!-- Mobile menu button skeleton -->
+            <button v-cloak class="skeleton retype-mobile-menu-button flex items-center justify-center shrink-0 overflow-hidden dark:text-white focus:outline-hidden rounded-full w-10 h-10 ml-3.5 md:hidden"><svg xmlns="http://www.w3.org/2000/svg" class="mb-px shrink-0" width="24" height="24" viewBox="0 0 24 24" role="presentation" style="margin-bottom: 0px;"><g fill="currentColor"><path d="M2 4h20v2H2zM2 11h20v2H2zM2 18h20v2H2z"></path></g></svg></button>
+            <div v-cloak id="retype-sidebar-left-toggle-button"></div>
+    
+            <!-- Logo -->
+            <div class="flex items-center justify-between h-full py-2 md:w-75">
+                <div class="flex items-center px-2 md:px-6">
+                    <a id="retype-branding-logo" href="https://attackevals.github.io/ael/" class="flex items-center leading-snug text-xl">
+                        <span class="w-10 mr-2 grow-0 shrink-0 overflow-hidden">
+                            <img class="max-h-10 md:inline-block" src="../../../../../../../../../images/attackevals-logo.png" alt="" width="40" height="40">
+                        </span>
+                        <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">ATTACK Evaluation Library</span>
+                    </a>
+                </div>
+    
+                <span class="hidden h-8 border-r md:inline-block border-base-border"></span>
+            </div>
+    
+            <div class="flex justify-between md:grow">
+                <!-- Top Nav -->
+                <nav id="retype-header-nav" class="hidden md:flex">
+                    <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
+                        <li class="mr-6">
+                            <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                        </li>
+    
+                    </ul>
+                </nav>
+    
+                <div v-cloak class="flex justify-end grow">
+                    <div id="retype-mobile-search-button"></div>
+                    <doc-search-desktop></doc-search-desktop>
+    
+                    <doc-theme-switch class="lg:ml-2"></doc-theme-switch>
+                    <doc-history></doc-history>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <div id="retype-container" class="container relative flex bg-white">
+        <!-- Sidebar Skeleton -->
+        <div v-cloak class="fixed flex flex-col shrink-0 duration-300 ease-in-out bg-sidebar-left-bg border-sidebar-left-border sidebar top-20 w-75 border-r h-screen md:sticky transition-transform skeleton">
+        
+            <div class="flex items-center h-16 px-6">
+                <input id="retype-filter-input-mock" class="w-full h-10 pl-8 px-3 py-2 transition-colors duration-200 ease-linear bg-filter-bg border border-filter-border rounded-lg shadow-none md:text-sm hover:border-filter-border-hover focus:outline-hidden focus:border-filter-border-focus placeholder-filter-placeholder" type="text">
+            </div>
+        
+            <div class="pl-6 mt-1 mb-4">
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+                <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            </div>
+        
+        </div>
+        
+        <!-- Sidebar component -->
+        <doc-sidebar v-cloak>
+            <template #sidebar-footer>
+                <div class="shrink-0 mt-auto border-t md:bg-transparent md:border-none dark:border-base-border">
+        
+                    <div class="py-3 px-6 md:hidden border-b dark:border-base-border">
+                        <nav>
+                            <ul class="flex flex-wrap justify-center items-center">
+                                <li class="mr-6">
+                                    <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://attackevals.mitre-engenuity.org">Attack Evaluations</a>
+                                </li>
+        
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </template>
+        </doc-sidebar>
+
+        <div class="grow min-w-0 bg-body-bg">
+            <!-- Render "toolbar" template here on api pages --><!-- Render page content -->
+<div class="flex">
+    <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
+        <main class="relative pb-12 lg:pt-2">
+            <div class="relative retype-markdown" id="retype-content">
+                <!-- Rendered if sidebar right is enabled -->
+                <div id="retype-sidebar-right-toggle"></div>
+                <nav id="retype-breadcrumb" class="breadcrumb" aria-label="Breadcrumb">
+                    <ol role="list">
+                        <li class="pr-4">
+                            <a href="../../../../../../../../../" class="pr-4">
+                                ATT&amp;​CK Evaluations Library
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Enterprise
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../../../../enterprise/clickfix_qilin/" class="pr-4">
+                                Click​Fix/Qilin
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Resources
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../../../../enterprise/clickfix_qilin/resources/setup/" class="pr-4">
+                                Infrastructure for ATT&amp;​CK Evaluations — Qilin &amp; ARMORY CASTLE (2026)
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../../../../enterprise/clickfix_qilin/resources/setup/ansible/" class="pr-4">
+                                Configuration Overview
+                            </a>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Files
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <span class="pr-4">
+                                Blue
+                            </span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
+                            </svg>
+                        </li>
+                        <li class="pr-4">
+                            <a href="../../../../../../../../../enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/" class="pr-4">
+                                Fleet Activity Log Exporter for Splunk
+                            </a>
+                        </li>
+                    </ol>
+                </nav>
+
+                <doc-page-actions></doc-page-actions>
+
+                <!-- Page content  -->
+<h1 id="fleet-activity-log-exporter-for-splunk">Fleet Activity Log Exporter for Splunk</h1>
+<p>This solution extracts Fleet activity logs directly from the MySQL database and formats them for Splunk ingestion, bypassing the need for Fleet Premium licensing.</p>
+<h2 id="files-created">Files Created</h2>
+<ol>
+<li><strong>extract-fleet-activities-now.sh</strong> - Manual extraction script for immediate use</li>
+<li><strong>fleet_activity_exporter.py</strong> - Automated Python script with error handling</li>
+<li><strong>fleet-activity-exporter.sh</strong> - Simple bash version</li>
+<li><strong>fleet-activity-exporter.service</strong> - Systemd service file</li>
+<li><strong>fleet-activity-exporter.timer</strong> - Systemd timer for hourly execution</li>
+<li><strong>configure-fleet-activity-exporter.yml</strong> - Ansible playbook for deployment</li>
+</ol>
+<h2 id="quick-start-manual-extraction">Quick Start (Manual Extraction)</h2>
+<ol>
+<li>SSH to your Fleet server (b3-mdm-srv1)</li>
+<li>Copy the <code translate="no" v-pre>extract-fleet-activities-now.sh</code> script to the server</li>
+<li>Run it:
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">./extract-fleet-activities-now.sh</code></pre>
+</doc-codeblock></div>
+</li>
+</ol>
+<p>This will create a <code translate="no" v-pre>fleet-activities-export/</code> directory with JSON files containing the last 24 hours of activities.</p>
+<h2 id="automated-deployment-with-ansible">Automated Deployment with Ansible</h2>
+<p>This will:</p>
+<ul>
+<li>Install the Python exporter script</li>
+<li>Set up systemd service and timer for hourly execution</li>
+<li>Configure log rotation</li>
+<li>Test the initial extraction</li>
+</ul>
+<h2 id="manual-setup-alternative">Manual Setup (Alternative)</h2>
+<ol>
+<li>
+<p>Copy files to the Fleet server:</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">scp fleet_activity_exporter.py user@fleet-server:/opt/scripts/
+scp fleet-activity-exporter.service /etc/systemd/system/
+scp fleet-activity-exporter.timer /etc/systemd/system/</code></pre>
+</doc-codeblock></div>
+</li>
+<li>
+<p>Enable the service:</p>
+<div class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl daemon-reload
+sudo systemctl enable fleet-activity-exporter.timer
+sudo systemctl start fleet-activity-exporter.timer</code></pre>
+</doc-codeblock></div>
+</li>
+</ol>
+<h2 id="database-schema">Database Schema</h2>
+<p>The script extracts from the <code translate="no" v-pre>activities</code> table with these fields:</p>
+<ul>
+<li><code translate="no" v-pre>id</code> - Unique activity ID</li>
+<li><code translate="no" v-pre>created_at</code> - Timestamp of the activity</li>
+<li><code translate="no" v-pre>user_id</code> - ID of the user who performed the action</li>
+<li><code translate="no" v-pre>user_name</code> - Name of the user</li>
+<li><code translate="no" v-pre>activity_type</code> - Type of activity (e.g., &quot;created_pack&quot;, &quot;deleted_query&quot;)</li>
+<li><code translate="no" v-pre>details</code> - JSON details of the activity</li>
+<li><code translate="no" v-pre>streamed</code> - Whether the activity was streamed</li>
+</ul>
+<h2 id="output-format">Output Format</h2>
+<p>Activities are exported as JSON arrays:</p>
+<div id="output-format-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-json"><code v-pre class="language-json">[
+  {
+    &quot;id&quot;: &quot;123&quot;,
+    &quot;created_at&quot;: &quot;2024-01-15 10:30:00&quot;,
+    &quot;user_id&quot;: &quot;1&quot;,
+    &quot;user_name&quot;: &quot;admin&quot;,
+    &quot;activity_type&quot;: &quot;created_query&quot;,
+    &quot;details&quot;: &quot;{\&quot;query_name\&quot;:\&quot;test_query\&quot;}&quot;,
+    &quot;streamed&quot;: &quot;0&quot;
+  }
+]</code></pre>
+</doc-codeblock></div>
+<h2 id="splunk-configuration">Splunk Configuration</h2>
+<p>Configure Splunk Universal Forwarder to monitor the output directory:</p>
+<div id="splunk-configuration-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-ini"><code v-pre class="language-ini"># Fleet Logs (if applicable)
+[monitor:////var/log/fleet-activities//*.json]
+sourcetype = _json
+disabled = 0
+crcSalt = &lt;SOURCE&gt;</code></pre>
+</doc-codeblock></div>
+<h2 id="customization">Customization</h2>
+<h3 id="change-export-frequency">Change Export Frequency</h3>
+<p>Edit the timer file to change from hourly:</p>
+<div id="change-export-frequency-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-ini"><code v-pre class="language-ini"># For every 30 minutes
+OnCalendar=*:0/30
+
+# For daily at 2 AM
+OnCalendar=daily</code></pre>
+</doc-codeblock></div>
+<h3 id="change-time-range">Change Time Range</h3>
+<p>Modify the Python script or pass hours as argument:</p>
+<div id="change-time-range-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">python3 fleet_activity_exporter.py 6  # Last 6 hours</code></pre>
+</doc-codeblock></div>
+<h3 id="database-connection">Database Connection</h3>
+<p>Update these variables in the scripts if your setup differs:</p>
+<ul>
+<li><code translate="no" v-pre>mysql_container</code> - Docker container name</li>
+<li><code translate="no" v-pre>db_name</code> - Database name (default: &quot;fleet&quot;)</li>
+<li><code translate="no" v-pre>db_user</code> - Database user (default: &quot;fleet&quot;)</li>
+<li><code translate="no" v-pre>db_pass</code> - Database password (default: &quot;insecure&quot;)</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="check-if-fleet-containers-are-running">Check if Fleet containers are running:</h3>
+<div id="check-if-fleet-containers-are-running-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker ps | grep fleet</code></pre>
+</doc-codeblock></div>
+<h3 id="test-database-connection">Test database connection:</h3>
+<div id="test-database-connection-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">docker exec fleetdm-mysql-1 mysql -ufleet -pinsecure fleet -e &quot;SELECT COUNT(*) FROM activities;&quot;</code></pre>
+</doc-codeblock></div>
+<h3 id="check-systemd-service-status">Check systemd service status:</h3>
+<div id="check-systemd-service-status-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">sudo systemctl status fleet-activity-exporter.timer
+sudo journalctl -u fleet-activity-exporter.service</code></pre>
+</doc-codeblock></div>
+<h3 id="verify-output-files">Verify output files:</h3>
+<div id="verify-output-files-code-1" class="codeblock-wrapper"><doc-codeblock>
+<pre translate="no" class="language-bash"><code v-pre class="language-bash">ls -la /var/log/fleet-activities/</code></pre>
+</doc-codeblock></div>
+<h2 id="security-notes">Security Notes</h2>
+<ul>
+<li>The database password is hardcoded as &quot;insecure&quot; in your current setup</li>
+<li>Output files are readable by all users (644 permissions) for Splunk access</li>
+</ul>
+<h2 id="performance-considerations">Performance Considerations</h2>
+<ul>
+<li>The script only queries the last hour by default to minimize database load</li>
+<li>Old export files are automatically cleaned up after 24 hours</li>
+</ul>
+
+                
+                <!-- Required only on API pages -->
+                <doc-toolbar-member-filter-no-results></doc-toolbar-member-filter-no-results>
+            </div>
+            <footer id="retype-content-footer" class="clear-both">
+            
+            </footer>
+        </main>
+
+        <div id="retype-page-footer" class="print:border-none border-t border-base-border pt-6 mb-8">
+            <footer class="flex flex-wrap items-center justify-between print:justify-center">
+                <div id="retype-footer-links" class="print:hidden">
+                    <ul class="flex flex-wrap items-center text-sm">
+                        <li>
+                            <a class="inline-flex items-center mr-4 py-2 text-sm whitespace-nowrap transition-colors duration-200 ease-linear text-footer-link hover:text-footer-link-hover md:mb-0" href="https://github.com/attackevals/ael">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
+                                    <g fill="currentColor">
+                                        <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
+                                    </g>
+                                </svg>
+                                <span>ATTACK Evaluations Library GitHub</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div id="retype-copyright" class="print:justify-center py-2 text-footer-text font-footer-link text-sm leading-relaxed"><p>© Copyright 2026. All rights reserved.</p></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Rendered if sidebar right is enabled -->
+    <!-- Sidebar right skeleton-->
+    <div v-cloak class="fixed top-0 bottom-0 right-0 translate-x-full bg-sidebar-right-bg border-sidebar-right-border lg:sticky lg:border-l lg:shrink-0 lg:pt-6 lg:translate-x-0 sm:w-1/2 lg:w-64 lg:z-0 md:w-104 sidebar-right skeleton">
+        <div class="pl-5">
+            <div class="w-32 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-48 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+            <div class="w-40 h-3 mb-4 bg-skeleton-bg rounded-full loading"></div>
+        </div>
+    </div>
+
+    <!-- User should be able to hide sidebar right -->
+    <doc-sidebar-right v-cloak></doc-sidebar-right>
+</div>
+
+        </div>
+    </div>
+
+    <doc-search-mobile></doc-search-mobile>
+    <doc-back-to-top></doc-back-to-top>
+</div>
+
+
+    <div id="retype-overlay-target"></div>
+
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Fleet Activity Log Exporter for Splunk", level: 9, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/enterprise/clickfix_qilin/resources/setup/ansible/playbooks/files/blue/fleet/readme.md" }</script>
+</body>
+</html>
