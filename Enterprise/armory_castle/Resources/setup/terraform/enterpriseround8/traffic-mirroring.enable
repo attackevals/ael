@@ -1,0 +1,172 @@
+#### Traffic Mirroring Servers (usually provided by vendor)
+locals {
+  traffic_mirror_names = {
+    tmt-srv1 = "tmt-srv1"
+    tmt-srv2 = "tmt-srv2"
+  }
+
+  traffic_mirror = {
+    detections_vmname          = "${local.name-prefix}-${local.context.detections}-${local.traffic_mirror_names.tmt-srv1}"
+    detections_desktops_vmname = "${local.name-prefix}-${local.context.detections}-desktop-${local.traffic_mirror_names.tmt-srv2}"
+    protections_vmname         = "${local.name-prefix}-${local.context.protections}-${local.traffic_mirror_names.tmt-srv1}"
+    detections_dmz_vmname      = "${local.name-prefix}-${local.context.detections}-dmz-${local.traffic_mirror_names.tmt-srv1}"
+    protections_dmz_vmname     = "${local.name-prefix}-${local.context.protections}-dmz-${local.traffic_mirror_names.tmt-srv1}"
+
+    detections_ip          = cidrhost(local.detections-cidr-srv, 99)
+    detections_desktops_ip = cidrhost(local.detections-cidr-srv, 98)
+    protections_ip         = cidrhost(local.protections-cidr-srv, 99)
+    detections_dmz_ip      = cidrhost(local.detections-cidr-dmz, 99)
+    protections_dmz_ip     = cidrhost(local.protections-cidr-dmz, 99)
+
+    detections_hostname          = "north"
+    detections_desktops_hostname = "north-desktops"
+    protections_hostname         = "south"
+    detections_dmz_hostname      = "east"
+    protections_dmz_hostname     = "west"
+  }
+}
+
+module "mirror-detections" {
+  source            = "../../modules/aws/base-vm"
+  description       = "[Detections] Traffic Mirror Server"
+  platform          = "ubuntu-noble"
+  snapshot_required = true
+  scope             = "internal"
+
+  ami_id            = module.amis.linux-ubuntu-noble
+  instance_type     = local.instance-type-large
+  availability_zone = var.aws-region-az
+  iam_role          = local.roles.cwagent-policy
+
+  name               = local.traffic_mirror.detections_vmname
+  hostname           = local.traffic_mirror.detections_hostname
+  subnet_id          = aws_subnet.detections-servers.id
+  private_ip         = local.traffic_mirror.detections_ip
+  admin_username     = var.admin_username
+  admin_password     = var.admin_password
+  security_group_ids = [aws_security_group.detections.id]
+  key_name           = aws_key_pair.ssh-key-pair.key_name
+  disk_size          = local.disk-size.traffic-mirror
+  disk_type          = local.standard-disk
+  tags               = module.defaults.tags
+}
+
+module "mirror-detections-desktops" {
+  source            = "../../modules/aws/base-vm"
+  description       = "[Detections] Desktop Traffic Mirror Server"
+  platform          = "ubuntu-noble"
+  snapshot_required = true
+  scope             = "internal"
+
+  ami_id            = module.amis.linux-ubuntu-noble
+  instance_type     = local.instance-type-large
+  availability_zone = var.aws-region-az
+  iam_role          = local.roles.cwagent-policy
+
+  name               = local.traffic_mirror.detections_desktops_vmname
+  hostname           = local.traffic_mirror.detections_desktops_hostname
+  subnet_id          = aws_subnet.detections-servers.id
+  private_ip         = local.traffic_mirror.detections_desktops_ip
+  admin_username     = var.admin_username
+  admin_password     = var.admin_password
+  security_group_ids = [aws_security_group.detections.id]
+  key_name           = aws_key_pair.ssh-key-pair.key_name
+  disk_size          = local.disk-size.traffic-mirror
+  disk_type          = local.standard-disk
+  tags               = module.defaults.tags
+}
+
+module "mirror-protections" {
+  source            = "../../modules/aws/base-vm"
+  description       = "[Protections] Traffic Mirror Server"
+  platform          = "ubuntu-noble"
+  snapshot_required = true
+  scope             = "internal"
+
+  ami_id            = module.amis.linux-ubuntu-noble
+  instance_type     = local.instance-type-large
+  availability_zone = var.aws-region-az
+  iam_role          = local.roles.cwagent-policy
+
+  name               = local.traffic_mirror.protections_vmname
+  hostname           = local.traffic_mirror.protections_hostname
+  subnet_id          = aws_subnet.protections-servers.id
+  private_ip         = local.traffic_mirror.protections_ip
+  admin_username     = var.admin_username
+  admin_password     = var.admin_password
+  security_group_ids = [aws_security_group.protections.id]
+  key_name           = aws_key_pair.ssh-key-pair.key_name
+  disk_size          = local.disk-size.traffic-mirror
+  disk_type          = local.standard-disk
+  tags               = module.defaults.tags
+}
+
+
+module "traffic-mirror-detections" {
+  source        = "../../modules/aws/traffic-mirror"
+  description   = "Traffic Mirror - Detections Servers"
+  target_nic_id = ""
+  name          = local.traffic_mirror.detections_vmname
+
+  interface_ids = [
+    for m in [
+      module.detections-addc-srv1,
+      module.detections-file-srv1,
+      module.detections-vcenter-srv1,
+      module.detections-dmz-exchange-srv1,
+      module.detections-dmz-guac-srv1,
+      module.detections-dmz-sso-srv1,
+      ] : {
+      name                 = m.name
+      network_interface_id = m.network_interface_id
+    }
+  ]
+  tags = aws_vpc.detections.tags
+}
+
+module "traffic-mirror-detections-desktops" {
+  source        = "../../modules/aws/traffic-mirror"
+  description   = "Traffic Mirror - Detections Desktops"
+  target_nic_id = ""
+  name          = local.traffic_mirror.detections_desktops_vmname
+
+  interface_ids = [
+    for m in [
+      module.detections-ubuntu-desk1,
+      module.detections-win11-desk1,
+      module.detections-win11-desk2,
+      module.detections-win11-desk3,
+      module.detections-win11-desk4,
+      ] : {
+      name                 = m.name
+      network_interface_id = m.network_interface_id
+    }
+  ]
+  tags = aws_vpc.detections.tags
+}
+
+module "traffic-mirror-protections" {
+  source        = "../../modules/aws/traffic-mirror"
+  description   = "Traffic Mirror - Protections"
+  target_nic_id = ""
+  name          = local.traffic_mirror.protections_vmname
+
+  interface_ids = [
+    for m in [
+      module.protections-addc-srv1,
+      module.protections-file-srv1,
+      module.protections-vcenter-srv1,
+      module.protections-dmz-exchange-srv1,
+      module.protections-dmz-guac-srv1,
+      module.protections-dmz-sso-srv1,
+      module.protections-ubuntu-desk1,
+      module.protections-win11-desk1,
+      module.protections-win11-desk2,
+      module.protections-win11-desk3,
+      ] : {
+      name                 = m.name
+      network_interface_id = m.network_interface_id
+    }
+  ]
+  tags = aws_vpc.protections.tags
+}

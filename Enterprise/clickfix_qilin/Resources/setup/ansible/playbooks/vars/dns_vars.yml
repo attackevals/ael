@@ -1,0 +1,71 @@
+---
+dns_domain_name: "laboratory.ie"
+dns_server_ip: "{{ hostvars['dns-srv1'].ansible_host }}"
+dns_server_hostname: "{{ hostvars['dns-srv1'].hostname }}"
+dns_server_fqdn: "{{ dns_server_hostname }}.{{ dns_domain_name }}"
+upstream_primary_dns_server_ip: "1.1.1.1"
+upstream_secondary_dns_server_ip: "1.0.0.1"
+
+choco_domain_name: "raptorpen.ie"
+choco_hostname: "{{ hostvars['choco-srv1'].hostname }}"
+choco_ip: "{{ hostvars['choco-srv1'].ansible_host }}"
+choco_fqdn: "{{ hostvars['choco-srv1'].hostname }}.{{ choco_domain_name }}"
+choco_mirror_url: "http://{{ choco_fqdn }}/repository/chocolatey-proxy/"
+
+dns_records:
+  - fqdn: "{{ hostvars['detections-addc-srv1'].fqdn }}.{{ hostvars['detections-addc-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['detections-addc-srv1'].ansible_host }}"
+  - fqdn: "{{ hostvars['protections-addc-srv1'].fqdn }}.{{ hostvars['protections-addc-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['protections-addc-srv1'].ansible_host }}"
+  - fqdn: "vcenter.{{ hostvars['detections-vcenter-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['detections-vcenter-srv1'].ansible_host }}"
+  - fqdn: "vcenter.{{ hostvars['protections-vcenter-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['protections-vcenter-srv1'].ansible_host }}"
+  - fqdn: "{{ dns_server_fqdn }}"
+    ip: "{{ dns_server_ip }}"
+  - fqdn: "{{ choco_fqdn }}"
+    ip: "{{ hostvars['choco-srv1'].ansible_host }}"
+  - fqdn: "mail.unicorn.com" # todo
+    ip: "{{ hostvars['postfix-srv1'].ansible_host }}" # postfix 1
+  - fqdn: "{{ hostvars['red-kali1'].ansible_host }}.redhound.co.nz" # todo
+    ip: "{{ hostvars['red-kali1'].ansible_host }}"
+  - fqdn: "welc0metojurassicp4rk.org"
+    ip: "{{ hostvars['web-srv1'].ansible_host }}"
+  - fqdn: "itsadangeroust0goalon3.org"
+    ip: "{{ hostvars['web-srv2'].ansible_host }}"
+  - fqdn: "web.{{ hostvars['detections-dmz-sso-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['detections-dmz-sso-srv1'].ansible_host }}"
+  - fqdn: "web.{{ hostvars['protections-dmz-sso-srv1'].domain_dns_domain_name }}"
+    ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+#  - fqdn: "mail.lorath.com"
+#    ip: "{{ hostvars['postfix-srv2'].ansible_host }}" # postfix 2
+#  - fqdn: "mail.pentos.com"
+#    ip: "{{ hostvars['postfix-srv3'].ansible_host }}" # postfix 3
+#  - fqdn: "kingslanding-it.net" # needs to be resolvable so postfix will allow email from sender domain, ip does not matter
+#    ip: "12.78.0.114"
+#  - fqdn: "braavos.net" # needs to be resolvable so postfix will allow email from sender domain, ip does not matter
+#    ip: "86.234.22.11"
+#  - fqdn: "tyrosh.com" # needs to be resolvable so postfix will allow email from sender domain, ip does not matter
+#    ip: "49.67.12.104"
+  - fqdn: "councilcasecurity.com"
+    ip: "{{ hostvars['dns-srv1'].ansible_host }}"
+
+# 10.x already included
+# cidrs list used to allow access to dns server from those cidrs
+cidrs_list:
+  - prefix: "11.11.0.0/16"
+    usage: "support"
+  - prefix: "{{ hostvars['redirect-srv1'].cidr }}"
+    usage: "redirect 1"
+  - prefix: "{{ hostvars['redirect-srv2'].cidr }}"
+    usage: "redirect 2"
+  - prefix: "{{ hostvars['redirect-srv3'].cidr }}"
+    usage: "redirect 3"
+  - prefix: "{{ hostvars['redirect-srv4'].cidr }}"
+    usage: "redirect 4"
+  - prefix: "75.2.0.0/16"
+    usage: "attacker"
+
+postfix:
+  smtp_port: 2525
+  password: "Tableware-Matador"

@@ -1,0 +1,139 @@
+---
+- name: Enable Linux RDP with Desktop Environment and Firefox
+  hosts: detections-ubuntu-desk1:protections-ubuntu-desk1
+  become: true
+
+  vars:
+    desktop_packages:
+      - xfce4
+      - xfce4-terminal
+      - xfce4-goodies
+      - xrdp
+      - dbus-x11
+
+  tasks:
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install desktop environment and XRDP
+      ansible.builtin.apt:
+        name: "{{ desktop_packages }}"
+        state: present
+
+    - name: Set XFCE4 as default session for XRDP
+      ansible.builtin.copy:
+        dest: /etc/xrdp/startwm.sh
+        mode: "0755"
+        content: |
+          #!/bin/sh
+          if [ -r /etc/default/locale ]; then
+            . /etc/default/locale
+            export LANG LANGUAGE LC_ALL
+          fi
+          exec startxfce4
+
+    - name: Enable and start XRDP service
+      ansible.builtin.systemd:
+        name: xrdp
+        enabled: true
+        state: started
+
+    - name: Add xrdp user to ssl-cert group (fixes common auth issues)
+      ansible.builtin.user:
+        name: xrdp
+        groups: ssl-cert
+        append: true
+
+    - name: Remove snap Firefox if present
+      community.general.snap:
+        name: firefox
+        state: absent
+      ignore_errors: true
+
+    - name: Add Mozilla TeamPPA for apt-managed Firefox
+      ansible.builtin.apt_repository:
+        repo: ppa:mozillateam/ppa
+        state: present
+
+    - name: Pin Mozilla PPA over snap
+      ansible.builtin.copy:
+        dest: /etc/apt/preferences.d/mozilla-firefox
+        mode: "0644"
+        content: |
+          Package: *
+          Pin: release o=LP-PPA-mozillateam
+          Pin-Priority: 1001
+
+    - name: Update apt cache after adding Mozilla PPA
+      ansible.builtin.apt:
+        update_cache: true
+
+    - name: Install Firefox from apt (not snap)
+      ansible.builtin.apt:
+        name: firefox
+        state: present
+
+    - name: Refresh desktop application database so Firefox appears in menus
+      ansible.builtin.command: update-desktop-database
+      changed_when: false
+
+    - name: Allow XRDP through UFW (if active)
+      community.general.ufw:
+        rule: allow
+        port: "3389"
+        proto: tcp
+      ignore_errors: true
+
+    - name: Reboot the instance to ensure desktop environment initializes cleanly
+      ansible.builtin.reboot:
+        msg: "Rebooting to complete desktop/XRDP setup"
+        reboot_timeout: 300
+        post_reboot_delay: 30
+
+- name: Configure XFCE per-user settings
+  hosts: detections-ubuntu-desk1:protections-ubuntu-desk1
+  become: true
+
+  vars:
+    xfce_users:
+      - host: detections-ubuntu-desk1
+        user: agrant
+      - host: protections-ubuntu-desk1
+        user: pludlow
+
+  tasks:
+
+    - name: Set per-host user variable
+      ansible.builtin.set_fact:
+        firefox_user: >-
+          {{ (xfce_users | selectattr('host', 'equalto', inventory_hostname) | first).user }}
+
+    - name: Grant sudo to XFCE users
+      ansible.builtin.user:
+        name: "{{ firefox_user }}"
+        groups: sudo
+        append: true
+
+    - name: Ensure XFCE4 config directory exists
+      ansible.builtin.file:
+        path: "/home/{{ firefox_user }}/.config/xfce4"
+        state: directory
+        owner: "{{ firefox_user }}"
+        mode: "0755"
+
+    - name: Set xfce4-terminal as default terminal emulator
+      ansible.builtin.copy:
+        dest: "/home/{{ firefox_user }}/.config/xfce4/helpers.rc"
+        owner: "{{ firefox_user }}"
+        mode: "0644"
+        content: |
+          TerminalEmulator=xfce4-terminal
+
+    - name: Refresh XFCE application menu cache
+      ansible.builtin.command: xdg-user-dirs-update
+      become_user: "{{ firefox_user }}"
+      changed_when: false
+      ignore_errors: true

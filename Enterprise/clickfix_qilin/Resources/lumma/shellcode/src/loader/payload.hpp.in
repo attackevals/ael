@@ -1,0 +1,16 @@
+// This template is populated with the SSN table resolver and direct
+// syscall PIC at build time by the bin2h tool.
+#pragma once
+#include <stdint.h>
+#include <stddef.h>
+
+#pragma section(".text")
+
+namespace embedded {
+
+__declspec(allocate(".text"))
+inline const uint8_t payload[PAYLOAD_SIZE] = {
+PAYLOAD_DATA
+};
+
+} // namespace embedded

@@ -1,0 +1,199 @@
+---
+# vcenter_sshfs.yml
+# Configure sshfs mount of vCenter logs on the Ubuntu EC2 host:
+#   1. Generate SSH keypair on Ubuntu for vCenter access
+#   2. Bootstrap pubkey into vCenter authorized_keys
+#   3. Configure SSH config entry for sshfs
+#   4. Deploy systemd mount unit for persistent sshfs mount
+
+- name: Configure vCenter sshfs log mount
+  hosts: linux_vcenter
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../vars/vcenter.yml
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  handlers:
+    - name: reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+      listen: reload_systemd
+
+  tasks:
+    # ---------------------------------------------------------------------
+    # 1. sshfs installed on Ubuntu host
+    # ---------------------------------------------------------------------
+    - name: Install sshfs
+      ansible.builtin.apt:
+        name: sshfs
+        state: present
+
+    # ---------------------------------------------------------------------
+    # 2. SSH keypair on Ubuntu for vCenter access
+    # ---------------------------------------------------------------------
+    - name: Ensure ubuntu user has SSH keypair for vCenter sshfs
+      ansible.builtin.user:
+        name: "{{ autostart_user }}"
+        generate_ssh_key: true
+        ssh_key_type: ed25519
+        ssh_key_file: ".ssh/vcenter_sshfs"
+        ssh_key_comment: "{{ autostart_user }}@ec2 -> root@vcenter sshfs"
+      tags: bootstrap_vcenter_ssh
+
+    - name: Read vCenter sshfs pubkey
+      ansible.builtin.slurp:
+        src: "/home/{{ autostart_user }}/.ssh/vcenter_sshfs.pub"
+      register: vcenter_pubkey_b64
+      tags: bootstrap_vcenter_ssh
+
+    - name: Cache vCenter pubkey as fact
+      ansible.builtin.set_fact:
+        vcenter_pubkey: "{{ vcenter_pubkey_b64.content | b64decode | trim }}"
+      tags: bootstrap_vcenter_ssh
+
+    # ---------------------------------------------------------------------
+    # 3. Test whether key-based SSH to vCenter already works
+    # ---------------------------------------------------------------------
+    - name: Test whether key-based SSH to vCenter already works
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i /home/{{ autostart_user }}/.ssh/vcenter_sshfs
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile=/home/{{ autostart_user }}/.ssh/vcenter_known_hosts
+            -o ConnectTimeout=5
+            root@{{ vcenter_ip }} 'echo ok'
+      register: vcenter_keytest
+      failed_when: false
+      changed_when: false
+      tags: bootstrap_vcenter_ssh
+
+    # ---------------------------------------------------------------------
+    # 4. Bootstrap pubkey into vCenter (one-time, password-based)
+    # ---------------------------------------------------------------------
+    - name: Install sshpass (one-time bootstrap only)
+      ansible.builtin.apt:
+        name: sshpass
+        state: present
+      when: vcenter_keytest.rc != 0
+      tags: bootstrap_vcenter_ssh
+
+    - name: Wait for vCenter SSH to be reachable
+      ansible.builtin.wait_for:
+        host: "{{ vcenter_ip }}"
+        port: 22
+        delay: 5
+        timeout: 900
+      tags: bootstrap_vcenter_ssh
+
+    - name: Bootstrap pubkey into vCenter authorized_keys
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.shell: |
+        set -euo pipefail
+        PUBKEY="$(cat /home/{{ autostart_user }}/.ssh/vcenter_sshfs.pub)"
+        sshpass -e ssh \
+          -o StrictHostKeyChecking=accept-new \
+          -o UserKnownHostsFile=/home/{{ autostart_user }}/.ssh/vcenter_known_hosts \
+          root@{{ vcenter_ip }} \
+          sh -s <<EOF
+        mkdir -p /root/.ssh
+        chmod 700 /root/.ssh
+        touch /root/.ssh/authorized_keys
+        chmod 600 /root/.ssh/authorized_keys
+        if grep -qxF "${PUBKEY}" /root/.ssh/authorized_keys; then
+          echo BOOTSTRAP_ALREADY_PRESENT
+        else
+          echo "${PUBKEY}" >> /root/.ssh/authorized_keys
+          echo BOOTSTRAP_ADDED
+        fi
+        EOF
+      args:
+        executable: /bin/bash
+      environment:
+        SSHPASS: "{{ vcenter_root_password }}"
+      register: vcenter_bootstrap_result
+      when: vcenter_keytest.rc != 0
+      tags: bootstrap_vcenter_ssh
+
+    - name: Show bootstrap outcome
+      ansible.builtin.debug:
+        var: vcenter_bootstrap_result.stdout
+      when: vcenter_bootstrap_result is defined and vcenter_bootstrap_result.stdout is defined
+      tags: bootstrap_vcenter_ssh
+
+    - name: Re-verify key-based SSH to vCenter works after bootstrap
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i /home/{{ autostart_user }}/.ssh/vcenter_sshfs
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile=/home/{{ autostart_user }}/.ssh/vcenter_known_hosts
+            -o ConnectTimeout=5
+            root@{{ vcenter_ip }} 'echo ok'
+      register: vcenter_keytest_after
+      changed_when: false
+      tags: bootstrap_vcenter_ssh
+
+    # ---------------------------------------------------------------------
+    # 5. SSH config entry so sshfs uses the right key
+    # ---------------------------------------------------------------------
+    - name: Configure SSH config entry for vCenter sshfs
+      ansible.builtin.blockinfile:
+        path: /root/.ssh/config
+        create: true
+        mode: '0600'
+        marker: "# {mark} ANSIBLE MANAGED BLOCK - vcenter sshfs"
+        block: |
+          Host vcenter
+              HostName {{ vcenter_ip }}
+              User root
+              IdentityFile /home/{{ autostart_user }}/.ssh/vcenter_sshfs
+              UserKnownHostsFile /home/{{ autostart_user }}/.ssh/vcenter_known_hosts
+              StrictHostKeyChecking accept-new
+
+#    # ---------------------------------------------------------------------
+#    # 6. Mountpoint + systemd unit (for splunk)
+#    # ---------------------------------------------------------------------
+#    - name: Create vCenter logs mountpoint
+#      ansible.builtin.file:
+#        path: /mnt/vcenter-logs
+#        state: directory
+#        owner: root
+#        group: root
+#        mode: '0755'
+#
+#    - name: Deploy vCenter logs systemd mount unit
+#      ansible.builtin.copy:
+#        dest: /etc/systemd/system/mnt-vcenter\x2dlogs.mount
+#        owner: root
+#        group: root
+#        mode: '0644'
+#        content: |
+#          [Unit]
+#          Description=vCenter logs sshfs mount
+#          After=network-online.target
+#          Wants=network-online.target
+#
+#          [Mount]
+#          What=vcenter:/var/log/vmware
+#          Where=/mnt/vcenter-logs
+#          Type=fuse.sshfs
+#          Options=reconnect,ServerAliveInterval=15,allow_other
+#
+#          [Install]
+#          WantedBy=multi-user.target
+#      notify: reload_systemd
+#
+#    - name: Flush handlers
+#      ansible.builtin.meta: flush_handlers
+#
+#    - name: Enable and start vCenter logs mount
+#      ansible.builtin.systemd:
+#        name: mnt-vcenter\x2dlogs.mount
+#        enabled: true
+#        state: started
+#      ignore_errors: true

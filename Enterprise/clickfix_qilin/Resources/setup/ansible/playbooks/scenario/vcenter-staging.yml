@@ -1,0 +1,13 @@
+---
+- name: Stage vCenter access instructions
+  hosts: linux_vcenter:&detections
+  become: true
+  gather_facts: false
+
+  tasks:
+    - name: Stage vCenter access instructions for jhammond
+      ansible.builtin.copy:
+        src: ../files/vcenter/vcenter_access_instructions.md
+        dest: /home/jhammond/vcenter_access_instructions.md
+        owner: jhammond
+        mode: "0644"

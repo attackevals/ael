@@ -1,0 +1,27 @@
+[package]
+name = "encryptliterals"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "encryptliterals"
+path = "src/lib.rs"
+proc-macro = true
+
+[profile.release]
+strip = true
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+
+[dependencies]
+aes = "0.9.1"
+ctr = "0.10.1"
+hex = "0.4.3"
+lazy_static = "1.5.0"
+proc-macro2 = "1.0.106"
+quote = "1.0.46"
+rand = { version = "0.10.1", features = ["sys_rng"] }
+rand_chacha = "0.10.0"
+syn = { version = "2.0.118", features = ["extra-traits"] }

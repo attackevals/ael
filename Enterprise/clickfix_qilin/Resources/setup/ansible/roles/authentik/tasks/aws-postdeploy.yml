@@ -1,0 +1,55 @@
+---
+# Creates and updates the two SAML property mappings AWS requires:
+#   - https://aws.amazon.com/SAML/Attributes/Role       (which IAM role to assume)
+#   - https://aws.amazon.com/SAML/Attributes/RoleSessionName  (set in aws-authentication.yml)
+#
+# The Role mapping expression reads the 'aws_role' attribute from the user's Authentik group
+# at login time. That attribute is stamped onto groups by aws-authentication.yml.
+# If a user is not in a group that has 'aws_role' set, role_name will be empty and the
+# SAML assertion will contain "arn:aws:iam::<account>:role/" with no role name, causing
+# the AWS SSO login to fail.
+
+# POST is idempotent-guarded with ignore_errors so re-runs don't fail if it already exists.
+- name: configure AWS role property mapping
+  ansible.builtin.uri:
+    url: "https://{{ authentik_domain }}:{{ authentik_port }}/api/v3/propertymappings/provider/saml/"
+    method: POST
+    validate_certs: no
+    headers:
+      Authorization: "Bearer {{ authentik_admin_token }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      name: "https://aws.amazon.com/SAML/Attributes/Role"
+      # Reads 'aws_role' from the user's merged group attributes (set by aws-authentication.yml).
+      # Returns the full IAM role ARN + SAML provider ARN, comma-separated, as AWS expects.
+      # If role_name is empty the user is not in a qualifying Authentik group.
+      expression: "role_name = user.group_attributes().get(\"aws_role\", \"\")\nreturn f\"arn:aws:iam::{{ aws_provider }}:role/{role_name},arn:aws:iam::{{ aws_provider }}:saml-provider/authentik\""
+      saml_name: "https://aws.amazon.com/SAML/Attributes/Role"
+    status_code: 201
+  ignore_errors: true
+
+- name: query AWS property role map ids
+  ansible.builtin.uri:
+    url: "https://{{ authentik_domain }}/api/v3/propertymappings/provider/saml/?name=https://aws.amazon.com/SAML/Attributes/Role"
+    method: GET
+    validate_certs: no
+    headers:
+      Authorization: "Bearer {{ authentik_admin_token }}"
+      Content-Type: "application/json"
+  register: aws_role_property_map
+
+# PATCH keeps the expression in sync on every run even if the mapping already existed.
+- name: update AWS role property mapping
+  ansible.builtin.uri:
+    url: "https://{{ authentik_domain }}:{{ authentik_port }}/api/v3/propertymappings/provider/saml/{{ aws_role_property_map.json.results[0].pk }}/"
+    method: PATCH
+    validate_certs: no
+    headers:
+      Authorization: "Bearer {{ authentik_admin_token }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      name: "https://aws.amazon.com/SAML/Attributes/Role"
+      expression: "role_name = user.group_attributes().get(\"aws_role\", \"\")\nreturn f\"arn:aws:iam::{{ aws_provider }}:role/{role_name},arn:aws:iam::{{ aws_provider }}:saml-provider/authentik\""
+      saml_name: "https://aws.amazon.com/SAML/Attributes/Role"

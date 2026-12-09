@@ -1,0 +1,10 @@
+server:
+    # add a and ptr records for base zones
+    {% for rec in common_dns_records %}
+    {% if rec.fqdn and rec.ip %}
+
+    local-data: "{{ rec.fqdn }}. A {{ rec.ip }}"
+    local-data-ptr: "{{ rec.ip }} {{ rec.fqdn }}."
+
+    {% endif %}
+    {% endfor %}

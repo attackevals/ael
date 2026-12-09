@@ -1,0 +1,26 @@
+---
+- name: "Configure redirectors"
+  become: yes
+  hosts: redirectors
+  gather_facts: no
+  vars_files:
+    - ../vars/dns_vars.yml
+    - ../vars/redirectors.yml
+  tags:
+    - redirect
+
+  tasks:
+
+    - name: "Check if {{ inventory_hostname }} has entry defined in redirectors.yml"
+      ansible.builtin.assert:
+        that:
+          - redirectors is defined
+          - inventory_hostname in redirectors
+        fail_msg: >-
+          Host {{ inventory_hostname }} has no matching key in vars/redirectors.yml
+
+    - name: "Configure {{ inventory_hostname }}"
+      ansible.builtin.include_tasks: ../library/redirect-setup.yml
+      vars:
+        redirects: "{{ redirectors[inventory_hostname].redirects }}"
+        nics: "{{ redirectors[inventory_hostname].nics }}"

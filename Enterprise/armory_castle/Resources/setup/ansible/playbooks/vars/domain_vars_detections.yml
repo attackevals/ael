@@ -1,0 +1,137 @@
+---
+domain_info_detections:
+  ad_hostname: "{{ hostvars['detections-addc-srv1'].hostname }}"
+  dns_domain_name: "{{ hostvars['detections-addc-srv1'].domain_short_name }}.{{ hostvars['detections-addc-srv1'].domain_tld }}"
+  shortname: "{{ hostvars['detections-addc-srv1'].domain_short_name }}"
+  tld: "{{ hostvars['detections-addc-srv1'].domain_tld }}"
+  ad_ip_addr: "{{ hostvars['detections-addc-srv1'].ansible_host }}"
+  exchange_ip_addr: "{{ hostvars['detections-dmz-exchange-srv1'].ansible_host }}"
+  safe_mode_pass: "Thud-Pulse-Expensive"
+  admin_user: evals_domain_admin
+  admin_pass: "Horizon-Thunder"
+  evals_domain_adm: "evals_domain_admin"
+  vndr_domain_adm: "vendor_domain_admin"
+  exchange_admin_user: "evals_domain_admin"
+  exchange_admin_pass: "Horizon-Thunder"
+  exchange_admin_group: "Exchange Admins"
+  onprem_reverse_zone_name: "{{ hostvars['detections-addc-srv1'].ansible_host.split('.')[1] }}.{{ hostvars['detections-addc-srv1'].ansible_host.split('.')[0] }}"
+  onprem_admin_group_name: "On-Prem System Admins"
+#  cloud_reverse_zone_name: "{{ ad_ip_addr.split('.')[1] }}.{{ ad_ip_addr.split('.')[0] }}"
+  cloud_admin_group_name: "Cloud System Admins"
+
+domain_dns_records_detections:
+  - host: exchange # mail
+    ip: "{{ hostvars['detections-dmz-exchange-srv1'].ansible_host }}"
+  - host: "{{ hostvars['detections-dmz-exchange-srv1'].hostname }}" # mail
+    ip: "{{ hostvars['detections-dmz-exchange-srv1'].ansible_host }}"
+  - host: sso # Authentik app
+    ip: "{{ hostvars['detections-dmz-sso-srv1'].ansible_host }}"
+  - host: web
+    ip: "{{ hostvars['detections-dmz-sso-srv1'].ansible_host }}"
+  - host: "{{ hostvars['detections-dmz-sso-srv1'].hostname }}" # Authentik host
+    ip: "{{ hostvars['detections-dmz-sso-srv1'].ansible_host }}"
+  - host: guac # Guac app
+    ip: "{{ hostvars['detections-dmz-guac-srv1'].ansible_host }}"
+  - host: "{{ hostvars['detections-dmz-guac-srv1'].hostname }}" # Guac host
+    ip: "{{ hostvars['detections-dmz-guac-srv1'].ansible_host }}"
+  - host: vcenter
+    ip: "{{ hostvars['detections-vcenter-srv1'].ansible_host }}"
+  - host: "{{ hostvars['detections-vcenter-srv1'].hostname }}" # vcenter host
+    ip: "{{ hostvars['detections-vcenter-srv1'].ansible_host }}"
+
+domain_users_detections:
+  - username: "agrant"
+    password: "Prism-Orchard"
+    firstname: "Alan"
+    surname: "Grant"
+    group_list:
+      - Domain Users
+      - System Admins
+      - On-Prem System Admins
+      - Cloud System Admins
+      - Security System Admins
+
+  - username: "esattler"
+    password: "Pixel-Sunset"
+    firstname: "Ellie"
+    surname: "Sattler"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Schema Admins
+      - Organization Management
+
+  - username: "imalcolm"
+    password: "Glacier-Field"
+    firstname: "Ian"
+    surname: "Malcolm"
+    group_list:
+      - Domain Users
+      - Domain Admins
+
+  - username: "jhammond"
+    password: "Marble-Notebook"
+    firstname: "Jon"
+    surname: "Hammond"
+    group_list:
+      - Domain Users
+      - Domain Admins
+
+  - username: "lmurphy"
+    password: "Crystal-Blueprint"
+    firstname: "Lex"
+    surname: "Murphy"
+    group_list:
+      - Domain Users
+      - Cloud System Admins
+
+  - username: "dnedry"
+    password: "Dune-Nebula"
+    firstname: "Dennis"
+    surname: "Nedry"
+    group_list:
+      - Domain Users
+      - On-Prem System Admins
+
+  - username: "rmuldoon"
+    password: "Frost-Lighthouse"
+    firstname: "Robert"
+    surname: "Muldoon"
+    group_list:
+      - Domain Users
+      - Security System Admins
+
+  - username: "tmurphy"
+    password: "Pinecone-Gravity"
+    firstname: "Tim"
+    surname: "Murphy"
+    group_list:
+      - Domain Users
+
+  - username: "rarnold"
+    password: "Network-Meteor"
+    firstname: "Ray"
+    surname: "Arnold"
+    group_list:
+      - Domain Users
+
+  - username: "hwu"
+    password: "Pyramid-Software"
+    firstname: "Henry"
+    surname: "Wu"
+    group_list:
+      - Domain Users
+
+  - username: "authentik"
+    password: "Willow-Eclipse"
+    firstname: Authentik
+    surname: Service
+    group_list:
+      - Domain Users
+
+  - username: "vcenter"
+    password: "VMware1!"
+    firstname: vCenter
+    surname: Service
+    group_list:
+      - Domain Users

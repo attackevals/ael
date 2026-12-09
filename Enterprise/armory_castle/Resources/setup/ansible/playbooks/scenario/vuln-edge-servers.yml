@@ -1,0 +1,404 @@
+---
+- name: Install and configure Apache Tomcat 11 with CGI
+  # for edge device
+  hosts: linux_sso
+  become: true
+
+  vars:
+    tomcat_version: "11.0.21"
+    tomcat_major: "11"
+    tomcat_install_dir: /opt/tomcat
+    tomcat_user: tomcat
+    tomcat_group: tomcat
+    tomcat_password: "tomcattomcat"
+    tomcat_archive: "apache-tomcat-{{ tomcat_version }}.tar.gz"
+    tomcat_download_url: "https://archive.apache.org/dist/tomcat/tomcat-{{ tomcat_major }}/v{{ tomcat_version }}/bin/{{ tomcat_archive }}"
+    tomcat_checksum_url: "https://downloads.apache.org/tomcat/tomcat-{{ tomcat_major }}/v{{ tomcat_version }}/bin/{{ tomcat_archive }}.sha512"
+    tomcat_tmp_path: "/tmp/{{ tomcat_archive }}"
+
+  tasks:
+    # Java
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install dependencies
+      ansible.builtin.apt:
+        name:
+          - default-jdk
+          - nodejs
+          - npm
+          - socat
+          - libcgi-pm-perl
+          - libtemplate-perl
+        state: present
+
+    - name: Detect JAVA_HOME
+      ansible.builtin.shell: |
+        readlink -f $(which java) | sed "s:/bin/java::"
+      register: java_home_result
+      changed_when: false
+
+    - name: Set JAVA_HOME fact
+      ansible.builtin.set_fact:
+        java_home: "{{ java_home_result.stdout }}"
+
+    # Tomcat OS user
+    - name: Create tomcat group
+      ansible.builtin.group:
+        name: "{{ tomcat_group }}"
+        system: true
+        state: present
+
+    - name: Create tomcat user
+      ansible.builtin.user:
+        name: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        home: "{{ tomcat_install_dir }}"
+        shell: /bin/bash
+        system: true
+        create_home: true
+        state: present
+
+    - name: Set tomcat user password
+      ansible.builtin.user:
+        name: "{{ tomcat_user }}"
+        password: "{{ tomcat_password | password_hash('sha512') }}"
+        update_password: on_create   # only set on first run; remove to enforce every run
+
+    # Download & install Tomcat
+    - name: Fetch SHA512 checksum file
+      ansible.builtin.uri:
+        url: "{{ tomcat_checksum_url }}"
+        return_content: true
+      register: checksum_file
+      changed_when: false
+
+    - name: Parse SHA512 checksum value
+      ansible.builtin.set_fact:
+        tomcat_sha512: "{{ checksum_file.content.split()[0] }}"
+
+    - name: Download Tomcat archive (verified via checksum)
+      ansible.builtin.get_url:
+        url: "{{ tomcat_download_url }}"
+        dest: "{{ tomcat_tmp_path }}"
+        checksum: "sha512:{{ tomcat_sha512 }}"
+        mode: "0644"
+
+    - name: Ensure Tomcat install directory exists
+      ansible.builtin.file:
+        path: "{{ tomcat_install_dir }}"
+        state: directory
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        mode: "0755"
+
+    - name: Check whether Tomcat is already extracted
+      ansible.builtin.stat:
+        path: "{{ tomcat_install_dir }}/bin/catalina.sh"
+      register: catalina_stat
+
+    - name: Extract Tomcat archive
+      ansible.builtin.unarchive:
+        src: "{{ tomcat_tmp_path }}"
+        dest: "{{ tomcat_install_dir }}"
+        remote_src: true
+        extra_opts:
+          - "--strip-components=1"
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+      when: not catalina_stat.stat.exists
+
+    - name: Set ownership on Tomcat install directory
+      ansible.builtin.file:
+        path: "{{ tomcat_install_dir }}"
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        recurse: true
+
+    - name: Make Tomcat shell scripts executable
+      ansible.builtin.file:
+        path: "{{ item }}"
+        mode: "0755"
+      with_fileglob:
+        - "{{ tomcat_install_dir }}/bin/*.sh"
+
+    # CGI webapp directory structure
+
+    - name: Create CGI webapp directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        mode: "0755"
+      loop:
+        - "{{ tomcat_install_dir }}/webapps/cgi-enabled/WEB-INF"
+        - "{{ tomcat_install_dir }}/webapps/cgi-enabled/WEB-INF/cgi"
+
+    - name: Deploy CGI web.xml
+      ansible.builtin.copy:
+        dest: "{{ tomcat_install_dir }}/webapps/cgi-enabled/WEB-INF/web.xml"
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        mode: "0644"
+        content: |
+          <?xml version="1.0" encoding="UTF-8"?>
+          <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+                   version="6.0">
+
+              <servlet>
+                  <servlet-name>cgi</servlet-name>
+                  <servlet-class>org.apache.catalina.servlets.CGIServlet</servlet-class>
+                  <init-param>
+                      <param-name>executable</param-name>
+                      <param-value></param-value>
+                  </init-param>
+                  <init-param>
+                      <param-name>passShellEnvironment</param-name>
+                      <param-value>true</param-value>
+                  </init-param>
+                  <init-param>
+                      <param-name>debug</param-name>
+                      <param-value>0</param-value>
+                  </init-param>
+                  <init-param>
+                      <param-name>cgiPathPrefix</param-name>
+                      <param-value>WEB-INF/cgi</param-value>
+                  </init-param>
+                  <load-on-startup>5</load-on-startup>
+              </servlet>
+
+              <servlet-mapping>
+                  <servlet-name>cgi</servlet-name>
+                  <url-pattern>/cgi-bin/*</url-pattern>
+              </servlet-mapping>
+          </web-app>
+
+    # -------------------------------------------------------------------------
+    # context.xml — add privileged="true" to <Context>
+    # -------------------------------------------------------------------------
+
+    - name: Set Context privileged="true" in context.xml
+      ansible.builtin.xml:
+        path: "{{ tomcat_install_dir }}/conf/context.xml"
+        xpath: /Context
+        attribute: privileged
+        value: "true"
+
+    # -------------------------------------------------------------------------
+    # conf/web.xml — uncomment CGI servlet and set cgiPathPrefix
+    #
+    # Tomcat ships the CGI servlet definition inside an XML comment block.
+    # The xml module cannot operate on comments, so we use replace/lineinfile
+    # to remove the comment delimiters and patch the init-param value.
+    # -------------------------------------------------------------------------
+
+    - name: Read conf/web.xml
+      ansible.builtin.slurp:
+        src: "{{ tomcat_install_dir }}/conf/web.xml"
+      register: conf_web_xml_raw
+
+    - name: Check whether CGI servlet is still commented out
+      ansible.builtin.set_fact:
+        cgi_commented: >-
+          {{ '<!-- ============== CGI' in (conf_web_xml_raw.content | b64decode) }}
+
+    - name: Uncomment CGI servlet block in conf/web.xml
+      ansible.builtin.replace:
+        path: "{{ tomcat_install_dir }}/conf/web.xml"
+        # Match the opening comment that wraps the CGI servlet definition
+        regexp: '<!--\s*={10,}\s*CGI(.*?)-->'
+        replace: '\1'
+        # Dot-all / MULTILINE via Python re.DOTALL handled by 'multiline + dotall'
+      when: cgi_commented
+
+    # Ensure cgiPathPrefix is set correctly whether it was commented or already active
+    - name: Set cgiPathPrefix to WEB-INF/cgi in conf/web.xml
+      ansible.builtin.replace:
+        path: "{{ tomcat_install_dir }}/conf/web.xml"
+        regexp: >-
+          (<param-name>cgiPathPrefix</param-name>\s*<param-value>)[^<]*(</param-value>)
+        replace: '\1WEB-INF/cgi\2'
+    # -------------------------------------------------------------------------
+    # systemd service
+    # -------------------------------------------------------------------------
+
+    - name: Deploy Tomcat systemd unit file
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/tomcat.service
+        mode: "0644"
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        content: |
+          [Unit]
+          Description=Apache Tomcat {{ tomcat_version }}
+          After=network.target
+
+          [Service]
+          Type=forking
+          User={{ tomcat_user }}
+          Group={{ tomcat_group }}
+          Environment=JAVA_HOME={{ java_home }}
+          Environment=CATALINA_HOME={{ tomcat_install_dir }}
+          ExecStart={{ tomcat_install_dir }}/bin/startup.sh
+          ExecStop={{ tomcat_install_dir }}/bin/shutdown.sh
+          Restart=on-failure
+
+          [Install]
+          WantedBy=multi-user.target
+      notify: Reload systemd
+
+    - name: Enable and start Tomcat service
+      ansible.builtin.systemd:
+        name: tomcat
+        enabled: true
+        state: started
+        daemon_reload: true
+
+    ## -------------------------------------------------------------------------
+    ## NodeJS Component Setup
+    ## -------------------------------------------------------------------------
+    - name: Ensure nodejs dir exists
+      ansible.builtin.file:
+        name: /opt/nodejsapp
+        state: directory
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        mode: "0755"
+
+    - name: Copy app directory
+      ansible.builtin.copy:
+        src: ../files/vuln-edge-web-server/app/
+        dest: /opt/nodejsapp/app
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+
+    - name: Copy package.json
+      ansible.builtin.copy:
+        src: ../files/vuln-edge-web-server/package.json
+        dest: /opt/nodejsapp/package.json
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+
+    - name: Copy package-lock.json
+      ansible.builtin.copy:
+        src: ../files/vuln-edge-web-server/package-lock.json
+        dest: /opt/nodejsapp/package-lock.json
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+
+    # -------------------------------------------------------------------------
+    # Node.js dependencies & build
+    # -------------------------------------------------------------------------
+    - name: Get checksum of package.json
+      ansible.builtin.stat:
+        path: /opt/nodejsapp/package.json
+        checksum_algorithm: sha256
+      register: pkg_json
+
+    - name: Get checksum of package-lock.json
+      ansible.builtin.stat:
+        path: /opt/nodejsapp/package-lock.json
+        checksum_algorithm: sha256
+      register: pkg_lock_json
+
+    - name: Get checksum of app directory contents
+      ansible.builtin.shell:
+        cmd: find /opt/nodejsapp/app -type f | sort | xargs sha256sum | sha256sum | cut -d' ' -f1
+      register: app_dir_checksum
+      changed_when: false
+
+    - name: Read previous build fingerprint (if any)
+      ansible.builtin.slurp:
+        src: /opt/nodejsapp/.ansible_build_fingerprint
+      register: prev_fingerprint_raw
+      ignore_errors: true
+
+    - name: Set fingerprint facts
+      ansible.builtin.set_fact:
+        build_fingerprint_current: >-
+          {{ pkg_json.stat.checksum }}-{{ pkg_lock_json.stat.checksum }}-{{ app_dir_checksum.stdout }}
+        build_fingerprint_previous: >-
+          {{ prev_fingerprint_raw.content | default('') | b64decode | trim }}
+
+    - name: Run npm install
+      ansible.builtin.command:
+        cmd: npm install
+        chdir: /opt/nodejsapp
+      when: build_fingerprint_current != build_fingerprint_previous
+      become_user: "{{ tomcat_user }}"
+      notify: Restart NodeJS
+
+    - name: Run npm build
+      ansible.builtin.command:
+        cmd: npm run build
+        chdir: /opt/nodejsapp
+      when: build_fingerprint_current != build_fingerprint_previous
+      become_user: "{{ tomcat_user }}"
+      notify: Restart NodeJS
+
+    - name: Save build fingerprint
+      ansible.builtin.copy:
+        dest: /opt/nodejsapp/.ansible_build_fingerprint
+        content: "{{ build_fingerprint_current }}"
+        mode: "0644"
+      become_user: "{{ tomcat_user }}"
+      when: build_fingerprint_current != build_fingerprint_previous
+
+    # -------------------------------------------------------------------------
+    # systemd service
+    # -------------------------------------------------------------------------
+    - name: Detect npm path
+      ansible.builtin.command:
+        cmd: which npm
+      register: npm_path
+      changed_when: false
+
+    - name: Deploy NodeJS systemd unit file
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/nodejsapp.service
+        mode: "0644"
+        owner: "{{ tomcat_user }}"
+        group: "{{ tomcat_group }}"
+        content: |
+          [Unit]
+          Description=Node.js App
+          After=network.target
+
+          [Service]
+          Type=simple
+          User=tomcat
+          WorkingDirectory=/opt/nodejsapp
+          ExecStart={{ npm_path.stdout }} start
+          Restart=on-failure
+          RestartSec=5
+
+          [Install]
+          WantedBy=multi-user.target
+      notify: Reload systemd
+
+    - name: Enable and start NodeJS service
+      ansible.builtin.systemd:
+        name: nodejsapp
+        enabled: true
+        state: started
+        daemon_reload: true
+
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+
+    - name: Restart Tomcat
+      ansible.builtin.systemd:
+        name: tomcat
+        state: restarted
+
+    - name: Restart NodeJS
+      ansible.builtin.systemd:
+        name: nodejsapp
+        state: restarted

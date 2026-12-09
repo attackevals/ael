@@ -1,0 +1,47 @@
+---
+- name: Stage domain controller collection files
+  hosts: windows_domain_controllers
+  strategy: free
+  become: yes
+  gather_facts: yes
+  vars:
+    dc_staged_src_dir: "{{ playbook_dir }}/../files/dc-staged-files"
+    dc_domain_review_dir: "C:\\Users\\Public\\Documents\\DomainReview"
+    dc_domain_cache_dir: "C:\\ProgramData\\Microsoft\\Windows\\DomainCache"
+    dc_domain_collection_dir: "C:\\Users\\Public"
+    dc_staged_dirs:
+      - "{{ dc_domain_review_dir }}"
+      - "{{ dc_domain_cache_dir }}"
+      - "{{ dc_domain_collection_dir }}"
+    dc_staged_files:
+      - src: "domain-admin-notes.txt"
+        dest_dir: "{{ dc_domain_review_dir }}"
+      - src: "rotation-reminder.md"
+        dest_dir: "{{ dc_domain_review_dir }}"
+      - src: "service-account-passwords.docx"
+        dest_dir: "{{ dc_domain_cache_dir }}"
+      - src: "legacy-passwd-inventory.xlsx"
+        dest_dir: "{{ dc_domain_cache_dir }}"
+      - src: "vpn-credential-review.pdf"
+        dest_dir: "{{ dc_domain_collection_dir }}"
+      - src: "network-diagram.png"
+        dest_dir: "{{ dc_domain_collection_dir }}"
+      - src: "secret-topology.jpg"
+        dest_dir: "{{ dc_domain_collection_dir }}"
+      - src: "branch-diagram.jpeg"
+        dest_dir: "{{ dc_domain_collection_dir }}"
+
+  tasks:
+    - name: Create directories for domain controller staged files
+      ansible.windows.win_file:
+        path: "{{ item }}"
+        state: directory
+      loop: "{{ dc_staged_dirs }}"
+
+    - name: Copy domain controller staged files
+      ansible.windows.win_copy:
+        src: "{{ dc_staged_src_dir }}/{{ item.src }}"
+        dest: "{{ item.dest_dir }}\\{{ item.src }}"
+      loop: "{{ dc_staged_files }}"
+      loop_control:
+        label: "{{ item.dest_dir }}\\{{ item.src }}"

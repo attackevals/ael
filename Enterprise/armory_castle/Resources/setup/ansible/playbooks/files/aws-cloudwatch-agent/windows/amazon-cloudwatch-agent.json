@@ -1,0 +1,85 @@
+{
+    "agent": {
+        "metrics_collection_interval": 60,
+        "logfile": "c:\\ProgramData\\Amazon\\AmazonCloudWatchAgent\\Logs\\amazon-cloudwatch-agent.log"
+    },
+    "metrics": {
+        "namespace": "CWAgentXGrafana",
+        "metrics_collected": {
+            "Processor": {
+                "measurement": [
+                    "% Idle Time",
+                    "% Interrupt Time",
+                    "% User Time",
+                    "% Processor Time"
+                ],
+                "resources": [
+                    "*"
+                ],
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "LogicalDisk": {
+                "measurement": [
+                    "% Idle Time",
+                    "% Disk Read Time",
+                    "% Disk Write Time"
+                ],
+                "resources": [
+                    "*"
+                ],
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "Memory": {
+                "metrics_collection_interval": 5,
+                "measurement": [
+                    "Available Bytes",
+                    "Cache Faults/sec",
+                    "Page Faults/sec",
+                    "Pages/sec"
+                ],
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "Network Interface": {
+                "metrics_collection_interval": 5,
+                "measurement": [
+                    "Bytes Received/sec",
+                    "Bytes Sent/sec",
+                    "Packets Received/sec",
+                    "Packets Sent/sec"
+                ],
+                "resources": [
+                    "*"
+                ],
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            },
+            "System": {
+                "measurement": [
+                    "Context Switches/sec",
+                    "System Calls/sec",
+                    "Processor Queue Length"
+                ],
+                "append_dimensions": {
+                    "Hostname": "HOSTNAME_NAME",
+                    "Vendor": "VENDOR_NAME"
+                }
+            }
+        },
+        "append_dimensions": {
+            "ImageId": "${aws:ImageId}",
+            "InstanceId": "${aws:InstanceId}",
+            "InstanceType": "${aws:InstanceType}"
+        }
+    }
+}

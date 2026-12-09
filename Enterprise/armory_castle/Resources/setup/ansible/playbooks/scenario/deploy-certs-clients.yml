@@ -1,0 +1,40 @@
+---
+- name: deploy root cert (linux)
+  hosts: linux_ubuntu:&victim
+  become: yes
+  tasks:
+    - name: copy root CA (linux)
+      ansible.builtin.copy:
+        src: ../files/certs/ca/COUNCILCA.pem
+        dest: /usr/local/share/ca-certificates/COUNCILCA.crt
+      notify: update ca certificates
+
+  handlers:
+    - name: update ca certificates
+      ansible.builtin.command: update-ca-certificates
+
+- name: deploy root cert (windows)
+  hosts: windows:&victim
+  become: yes
+  tasks:
+
+    - name: copy root CA (windows)
+      ansible.windows.win_copy:
+        src: ../files/certs/ca/COUNCILCA.pem
+        dest: C:\Windows\Temp\COUNCILCA.pem
+
+    - name: import root CA (windows)
+      ansible.windows.win_certificate_store:
+        path: C:\Windows\Temp\COUNCILCA.pem
+        store_location: LocalMachine
+        store_name: Root
+        state: present
+
+    - name: confirm COUNCILCA present (windows)
+      ansible.windows.win_shell: >
+        Get-ChildItem Cert:\LocalMachine\Root |
+        Where-Object { $_.Subject -like '*COUNCIL*' } |
+        Select-Object -ExpandProperty Thumbprint
+      register: council_thumb
+      changed_when: false
+    - debug: var=council_thumb.stdout_lines

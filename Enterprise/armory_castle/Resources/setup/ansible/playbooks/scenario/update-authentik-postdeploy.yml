@@ -1,0 +1,49 @@
+---
+- name: Update Authentik Detections
+  hosts: detections-dmz-sso-srv1
+  become: yes
+  vars:
+    post_deploy: true
+    ldap_source: true
+    aws_authentication: true
+    authentik_version: "{{ authentik.version }}"
+    authentik_postgres_user: "{{ authentik.postgres_user }}"
+    authentik_postgres_db: "{{ authentik.postgres_db }}"
+    authentik_secret_key: "{{ authentik.secret_key }}"
+    authentik_postgres_password: "{{ authentik.postgres_password }}"
+    authentik_admin_email: "authentik@{{ authentik_domain }}"
+    authentik_admin_password: "{{ authentik.admin_token }}"
+    authentik_admin_token: "{{ authentik.admin_token }}"
+    authentik_port: "{{ authentik.port }}"
+    site: sso
+    authentik_domain: "{{ site }}.{{ domain_name }}"
+    guacamole_domain: "{{ site }}.{{ domain_name }}"
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_detections.yml
+  roles:
+    - authentik
+
+- name: Update Authentik Protections
+  hosts: protections-dmz-sso-srv1
+  become: yes
+  vars:
+    post_deploy: true
+    ldap_source: true
+    aws_authentication: true
+    authentik_version: "{{ authentik.version }}"
+    authentik_postgres_user: "{{ authentik.postgres_user }}"
+    authentik_postgres_db: "{{ authentik.postgres_db }}"
+    authentik_secret_key: "{{ authentik.secret_key }}"
+    authentik_postgres_password: "{{ authentik.postgres_password }}"
+    authentik_admin_email: "authentik@{{ authentik_domain }}"
+    authentik_admin_password: "{{ authentik.admin_token }}"
+    authentik_admin_token: "{{ authentik.admin_token }}"
+    authentik_port: "{{ authentik.port }}"
+    site: "sso"
+    authentik_domain: "{{ site }}.{{ domain_name }}"
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_protections.yml
+  roles:
+    - authentik

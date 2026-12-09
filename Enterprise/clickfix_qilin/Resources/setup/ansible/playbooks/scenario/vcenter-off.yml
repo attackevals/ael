@@ -1,0 +1,49 @@
+---
+- name: Configure vCenter / ESXi libvirt host
+  hosts: linux_vcenter
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # Network identity
+    ec2_host_ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+
+    esxi_stop_vcenter: "vim-cmd vmsvc/power.off {{ vcenter_vmid }}"
+    esxi_stop_vcenter_check: "vim-cmd vmsvc/power.getstate {{ vcenter_vmid }}"
+
+  tasks:
+    - name: Stop vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_stop_vcenter }}'
+      register: vcenter_power_off
+      changed_when: true
+      failed_when:
+        - vcenter_power_off.rc != 0
+        - "'already powered off' not in (vcenter_power_off.stderr | lower)"
+      tags: stop_vcenter
+
+    - name: Wait for vCenter to report Powered off
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_stop_vcenter_check }}'
+      register: vcenter_state
+      until: "'Powered off' in vcenter_state.stdout"
+      retries: 30
+      delay: 10
+      changed_when: false
+      failed_when: >-
+        vcenter_state.rc != 0
+        or 'Powered off' not in vcenter_state.stdout
+      tags: stop_vcenter

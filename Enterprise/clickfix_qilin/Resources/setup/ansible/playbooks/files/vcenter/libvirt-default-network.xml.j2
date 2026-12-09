@@ -1,0 +1,27 @@
+<network>
+  <name>default</name>
+  <uuid>b0cb009a-2239-442a-8c26-fd41db67f5c8</uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='{{ libvirt_bridge }}' stp='on' delay='0'/>
+  <dns>
+{% for fwd in libvirt_dns_forwarders | default([]) %}
+    <forwarder{% if fwd.domain is defined %} domain='{{ fwd.domain }}'{% endif %} addr='{{ fwd.addr }}'/>
+{% endfor %}
+{% for h in libvirt_dns_hosts | default([]) %}
+    <host ip='{{ h.ip }}'>
+{% for name in h.hostnames %}
+      <hostname>{{ name }}</hostname>
+{% endfor %}
+    </host>
+{% endfor %}
+  </dns>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+    </dhcp>
+  </ip>
+</network>

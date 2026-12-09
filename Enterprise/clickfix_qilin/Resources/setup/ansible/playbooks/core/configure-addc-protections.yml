@@ -1,0 +1,30 @@
+---
+- name: "Configure Protections Scenario range Windows Domain Controller"
+  hosts: protections-addc-srv1
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars.yml
+    - ../vars/domain_vars_protections.yml
+    - ../vars/dns_vars.yml
+  tags:
+    - addc
+    - domain
+    - network
+    - share
+    - winrm
+    - groups
+    - server
+    - windows
+    - protections
+  vars:
+    domain_info: "{{ domain_info_protections }}"
+    domain_users: "{{ domain_users_protections + domain_users_common }}"
+    domain_groups: "{{ domain_groups_common }}"
+    range_dns_server_ip: "{{ dns_server_ip }}"
+    domain_dns_records: "{{ domain_dns_records_protections }}"
+  pre_tasks:
+    - name: Check protections hosts
+      meta: end_play
+      when: "'protections' not in groups or groups['protections'] | length == 0"
+  roles:
+    - evals_ad_domain

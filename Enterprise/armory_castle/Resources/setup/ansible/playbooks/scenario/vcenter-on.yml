@@ -1,0 +1,42 @@
+---
+- name: Configure vCenter / ESXi libvirt host
+  hosts: linux_vcenter
+  become: true
+  gather_facts: true
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # Network identity
+    ec2_host_ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+
+    # vim-cmd vmsvc/power.on 1
+    esxi_start: "esxcli system maintenanceMode set --enable false"
+    esxi_start_vcenter: "vim-cmd vmsvc/power.on {{ vcenter_vmid }}"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  tasks:
+    - name: Get out of maintenanceMode
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_start }}'
+      tags: start_vcenter
+      ignore_errors: true
+
+    - name: Start vCenter
+      become_user: "{{ autostart_user }}"
+      ansible.builtin.command: >
+        ssh -i {{ esxi_ssh_key }}
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o UserKnownHostsFile={{ esxi_known_hosts }}
+            -o ConnectTimeout=5
+            {{ esxi_root_user }}@{{ esxi_ip }} '{{ esxi_start_vcenter }}'
+      tags: start_vcenter

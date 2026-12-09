@@ -1,0 +1,8 @@
+---
+- name: Disable windows defender
+  ansible.windows.win_regedit:
+    path: "{{ item.path }}"
+    name: "{{ item.name }}"
+    data: "{{ item.data }}"
+    type: "{{ item.type }}"
+  loop: "{{ registry_keys }}"

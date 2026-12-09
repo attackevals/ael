@@ -1,0 +1,125 @@
+---
+domain_info_protections:
+  ad_hostname: "{{ hostvars['protections-addc-srv1'].hostname }}"
+  dns_domain_name: "{{ hostvars['protections-addc-srv1'].domain_short_name }}.{{ hostvars['protections-addc-srv1'].domain_tld }}"
+  shortname: "{{ hostvars['protections-addc-srv1'].domain_short_name }}"
+  tld: "{{ hostvars['protections-addc-srv1'].domain_tld }}"
+  ad_ip_addr: "{{ hostvars['protections-addc-srv1'].ansible_host }}"
+  exchange_ip_addr: "{{ hostvars['protections-dmz-exchange-srv1'].ansible_host }}"
+  safe_mode_pass: "Thud-Pulse-Expensive"
+  admin_user: evals_domain_admin
+  admin_pass: "Horizon-Thunder"
+  evals_domain_adm: "evals_domain_admin"
+  vndr_domain_adm: "vendor_domain_admin"
+  exchange_admin_user: "evals_domain_admin"
+  exchange_admin_pass: "Horizon-Thunder"
+  exchange_admin_group: "Exchange Admins"
+  reverse_zone_name: "{{ hostvars['protections-addc-srv1'].ansible_host.split('.')[1] }}.{{ hostvars['protections-addc-srv1'].ansible_host.split('.')[0] }}"
+  exchange_addr: "{{ hostvars['protections-dmz-exchange-srv1'].ansible_host }}"
+  cloud_admin_group_name: "Cloud System Admins"
+
+domain_dns_records_protections:
+  - host: exchange
+    ip: "{{ hostvars['protections-dmz-exchange-srv1'].ansible_host }}"
+  - host: "{{ hostvars['protections-dmz-exchange-srv1'].hostname }}"
+    ip: "{{ hostvars['protections-dmz-exchange-srv1'].ansible_host }}"
+  - host: sso # mfa/sso app
+    ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+  - host: web
+    ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+  - host: "{{ hostvars['protections-dmz-sso-srv1'].hostname }}" # mfa/sso host
+    ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+  - host: guac # Guac app
+    ip: "{{ hostvars['protections-dmz-guac-srv1'].ansible_host }}"
+  - host: "{{ hostvars['protections-dmz-guac-srv1'].hostname }}" # Guac host
+    ip: "{{ hostvars['protections-dmz-guac-srv1'].ansible_host }}"
+  - host: vcenter
+    ip: "{{ hostvars['protections-vcenter-srv1'].ansible_host }}"
+  - host: "{{ hostvars['protections-vcenter-srv1'].hostname }}"
+    ip: "{{ hostvars['protections-vcenter-srv1'].ansible_host }}"
+#  - host: fleet # mdm/fleet app
+#    ip: "{{ hostvars['protections-mdm-srv1'].ansible_host }}"
+#  - host: "{{ hostvars['protections-mdm-srv1'].hostname }}" # mdm/fleet host
+#    ip: "{{ hostvars['protections-mdm-srv1'].ansible_host }}"
+
+# Replace brackets with list of host/ip pairs to add to the DNS on the DC
+# For example:
+# - host: "{{ hostvars['protections-dmz-sso-srv1'].hostname }}" # mfa host
+#   ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+
+domain_users_protections:
+  - username: "sharding.server"
+    password: "Mirror-Solarwind"
+    firstname: "Sharding"
+    surname: "Server Account"
+    group_list:
+      - Domain Users
+      - System Admins
+      - File Server Admins
+
+  - username: "nvanowen"
+    password: "Debugger-Ember"
+    firstname: "Nick"
+    surname: "VanOwen"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Cloud System Admins
+
+  - username: "pludlow"
+    password: "Pathway-Cliffside"
+    firstname: "Peter"
+    surname: "Ludlow"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Cloud System Admins
+
+  - username: "kmalcolm"
+    password: "Orbit-Candle"
+    firstname: "Kelly"
+    surname: "Malcolm"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Cloud System Admins
+
+  - username: "rtembo"
+    password: "Ironwood-Vineyard"
+    firstname: "Roland"
+    surname: "Tembo"
+    group_list:
+      - Domain Users
+      - Domain Admins
+      - Cloud System Admins
+
+  - username: "dstark"
+    password: "Module-Moonrise"
+    firstname: "Dieter"
+    surname: "Stark"
+    group_list:
+      - Domain Users
+      - File Server Admins
+
+  - username: "asidhu"
+    password: "Tidepool-Starling"
+    firstname: "Ajay"
+    surname: "Sidhu"
+    group_list:
+      - Domain Users
+      - Cloud System Admins
+
+  - username: "sharding"
+    password: "Fortress-Coral"
+    firstname: "Sarah"
+    surname: "Harding"
+    group_list:
+      - Domain Users
+      - Cloud System Admins
+
+  - username: "vcenter"
+    password: "VMware1!"
+    firstname: vCenter
+    surname: Service
+    group_list:
+      - Domain Users

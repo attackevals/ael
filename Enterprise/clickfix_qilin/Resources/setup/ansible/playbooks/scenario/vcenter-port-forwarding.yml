@@ -1,0 +1,134 @@
+---
+- name: Configure vCenter / ESXi port forwarding
+  hosts: linux_vcenter
+  become: true
+  gather_facts: true   # need ansible_user_id / paths
+  vars_files:
+    - ../vars/vcenter.yml
+  vars:
+    # Network identity
+    ec2_host_ip: "{{ hostvars[inventory_hostname].ansible_host }}"
+
+  module_defaults:
+    ansible.builtin.shell:
+      executable: /bin/bash
+
+  handlers:
+    - name: persist iptables
+      ansible.builtin.command: netfilter-persistent save
+      listen: save_iptables
+
+    - name: reload systemd
+      ansible.builtin.systemd:
+        daemon_reload: true
+      listen: reload_systemd
+
+  tasks:
+    - name: Preseed iptables-persistent (skip interactive prompts on install)
+      ansible.builtin.debconf:
+        name: iptables-persistent
+        question: "{{ item }}"
+        vtype: boolean
+        value: "true"
+      loop:
+        - iptables-persistent/autosave_v4
+        - iptables-persistent/autosave_v6
+      tags: portforward
+
+    - name: Install iptables-persistent + netfilter-persistent
+      ansible.builtin.apt:
+        name:
+          - netfilter-persistent
+          - iptables-persistent
+        state: present
+      tags: portforward
+
+    - name: Create systemd unit to disable NIC offloads
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/disable-offload.service
+        mode: '0644'
+        content: |
+          [Unit]
+          Description=Disable NIC offloads on enp125s0 (fixes forwarded-TLS corruption)
+          After=network-online.target
+          Wants=network-online.target
+
+          [Service]
+          Type=oneshot
+          ExecStart=/usr/sbin/ethtool -K enp125s0 tx off rx off gso off gro off tso off lro off
+          RemainAfterExit=yes
+
+          [Install]
+          WantedBy=multi-user.target
+      notify: reload_systemd
+      tags: portforward
+
+    - name: Enable and start disable-offload service
+      ansible.builtin.systemd:
+        name: disable-offload.service
+        enabled: true
+        state: started
+        daemon_reload: true
+      tags: portforward
+
+    # ---------------------------------------------------------------------
+    # 1. Port forwarding (EC2 ingress -> VM)
+    # ---------------------------------------------------------------------
+    - name: Enable IPv4 forwarding
+      ansible.posix.sysctl:
+        name: net.ipv4.ip_forward
+        value: "1"
+        state: present
+        sysctl_file: /etc/sysctl.d/99-vcenter-fwd.conf
+        reload: true
+      tags: portforward
+
+    - name: DNAT — rewrite inbound traffic to the destination VM (PREROUTING)
+      ansible.builtin.iptables:
+        table: nat
+        chain: PREROUTING
+        protocol: tcp
+        destination: "{{ ec2_host_ip }}"
+        destination_port: "{{ item.external_port | string }}"
+        jump: DNAT
+        to_destination: "{{ item.dest_ip }}:{{ item.dest_port }}"
+        comment: "vcenter-fwd:{{ item.name }}:dnat"
+        state: present
+      loop: "{{ port_forwards }}"
+      loop_control:
+        label: "{{ item.name }}: {{ ec2_host_ip }}:{{ item.external_port }} -> {{ item.dest_ip }}:{{ item.dest_port }}"
+      notify: save_iptables
+      tags: portforward
+
+    - name: FORWARD — accept the bridge-bound traffic (inserted at top)
+      ansible.builtin.iptables:
+        chain: FORWARD
+        protocol: tcp
+        destination: "{{ item.dest_ip }}/32"
+        destination_port: "{{ item.dest_port | string }}"
+        jump: ACCEPT
+        action: insert
+        comment: "vcenter-fwd:{{ item.name }}:forward"
+        state: present
+      loop: "{{ port_forwards }}"
+      loop_control:
+        label: "{{ item.name }} -> {{ item.dest_ip }}:{{ item.dest_port }}"
+      notify: save_iptables
+      tags: portforward
+
+    - name: MASQUERADE — for in-range clients reaching vCenter via DNAT path
+      ansible.builtin.iptables:
+        table: nat
+        chain: POSTROUTING
+        source: "{{ libvirt_subnet }}"
+        destination: "{{ libvirt_subnet }}"
+        out_interface: "{{ libvirt_bridge }}"
+        jump: MASQUERADE
+        comment: "vcenter-fwd:hairpin-masq"
+        state: present
+      notify: save_iptables
+      tags: portforward
+
+    - name: persist iptables
+      ansible.builtin.command: netfilter-persistent save
+      tags: portforward

@@ -1,0 +1,9 @@
+- name: Stage cloud protection files
+  hosts: localhost
+  gather_facts: no
+
+  roles:
+    - role: s3file_staging
+  vars:
+    target_account: protections
+    dest_cloud_bucket: "{{ hostvars['protections-dmz-sso-srv1'].evals_cycle | lower }}-{{ range_name }}-protections-storage"

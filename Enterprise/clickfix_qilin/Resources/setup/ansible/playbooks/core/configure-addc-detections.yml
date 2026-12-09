@@ -1,0 +1,26 @@
+---
+- name: "Configure Detections RANGE Windows Domain Controller"
+  hosts: detections-addc-srv1
+  gather_facts: no
+  vars_files:
+    - ../vars/domain_vars.yml
+    - ../vars/domain_vars_detections.yml
+    - ../vars/dns_vars.yml
+  tags:
+    - addc
+    - domain
+    - network
+    - share
+    - winrm
+    - groups
+    - server
+    - windows
+    - detections
+  vars:
+    domain_info: "{{ domain_info_detections }}"
+    domain_users: "{{ domain_users_detections + domain_users_common }}"
+    domain_groups: "{{ domain_groups_common }}"
+    range_dns_server_ip: "{{ dns_server_ip }}"
+    domain_dns_records: "{{ domain_dns_records_detections }}"
+  roles:
+    - evals_ad_domain

@@ -1,0 +1,268 @@
+---
+#    # Port range redirect (new format, single port redirect uses old format)
+#    - requested_url: karhold.com
+#      requested_ip: 49.67.12.21
+#      requested_port_range:
+#        start: 40000
+#        end: 40004
+#      redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+#      # Optional: redirected_port_offset to shift destination ports
+#      # redirected_port_offset: 1000  # Would map 30000->31000, 30001->31001, etc.
+#      redirected_name: Hermes Scenario (Orpheus) - ftp server
+#      protocol: tcp
+
+redirectors:
+  redirect-srv1:
+    filename: "redirect1"
+    nics:
+      - nic: "ens6"
+        ips:
+          - ip: "{{ hostvars['redirect-srv1'].ip2 }}/16"    # newdinocryolaboratories.com
+          - ip: "{{ hostvars['redirect-srv1'].ip3 }}/16"    # ingensolutionscorp.com
+          - ip: "{{ hostvars['redirect-srv1'].ip4 }}/16"    # dennishastheembryos.com
+          - ip: "{{ hostvars['redirect-srv1'].ip5 }}/16"    # nedrysprogrammerguide.com
+          - ip: "{{ hostvars['redirect-srv1'].ip6 }}/16"    # evals-preflights.org
+
+    redirects:
+      - requested_url: newdinocryolaboratories.com
+        requested_ip: "{{ hostvars['redirect-srv1'].ip2 }}"
+        requested_port: '80'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8001'
+        redirected_name: Detections Scenario 1 - Hosting ClickFix Scripts
+        protocol: tcp
+      - requested_url: ingensolutionscorp.com
+        requested_ip: "{{ hostvars['redirect-srv1'].ip3 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8002'
+        redirected_name: Detections Scenario 1 - File server (Lumma Loader)
+        protocol: tcp
+      - requested_url: dennishastheembryos.com
+        requested_ip: "{{ hostvars['redirect-srv1'].ip4 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8003'
+        redirected_name: Detections Scenario 1 - Lumma C2
+        protocol: tcp
+      - requested_url: nedrysprogrammerguide.com
+        requested_ip: "{{ hostvars['redirect-srv1'].ip5 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8003'
+        redirected_name: Protections Test 2 — Lumma C2
+        protocol: tcp
+      - requested_url: evals-preflights.org
+        requested_ip: "{{ hostvars['redirect-srv1'].ip6 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8002'
+        redirected_name: Preflights
+        protocol: tcp
+
+  redirect-srv2:
+    filename: "redirect2"
+    nics:
+      - nic: "ens6"
+        ips:
+          - ip: "{{ hostvars['redirect-srv2'].ip2 }}/16"   # muldoonclevergirl.net
+          - ip: "{{ hostvars['redirect-srv2'].ip3 }}/16"   # drgrantdigsitefindings.com
+          - ip: "{{ hostvars['redirect-srv2'].ip4 }}/16"   # drhenrywubioengineeringblog.net
+          - ip: "{{ hostvars['redirect-srv2'].ip5 }}/16"   # themurphykidsbaseball.net
+          - ip: "{{ hostvars['redirect-srv2'].ip6 }}/16"   # jurassicparkmailroom.com
+
+    redirects:
+      - requested_url: muldoonclevergirl.net
+        requested_ip: "{{ hostvars['redirect-srv2'].ip2 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8004'
+        redirected_name: Detections Scenario 1 - rclone Listener on Kali
+        protocol: tcp
+      - requested_url: drgrantdigsitefindings.com
+        requested_ip: "{{ hostvars['redirect-srv2'].ip3 }}"
+        requested_port: '80'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8001'
+        redirected_name: Protections Test 1 - Hosting ClickFix Resources
+        protocol: tcp
+      - requested_url: drgrantdigsitefindings.com
+        requested_ip: "{{ hostvars['redirect-srv2'].ip3 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8002'
+        redirected_name: Protections Test 1 - Hosting ClickFix Resources
+        protocol: tcp
+      - requested_url: drhenrywubioengineeringblog.net
+        requested_ip: "{{ hostvars['redirect-srv2'].ip4 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8007'
+        redirected_name: Protections Test 1 - MeshCentral RMM Server
+        protocol: tcp
+      - requested_url: themurphykidsbaseball.net
+        requested_ip: "{{ hostvars['redirect-srv2'].ip5 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8002'
+        redirected_name: Protections Test 1 — File Server
+        protocol: tcp
+      - requested_url: jurassicparkmailroom.com
+        requested_ip: "{{ hostvars['redirect-srv2'].ip6 }}"
+        requested_port: '2525'
+        redirected_ip: "{{ hostvars['postfix-srv1'].ansible_host }}"
+        redirected_port: '2525'
+        redirected_name: Staged Email - Postfix Relay
+        protocol: tcp
+  #    - requested_url: livesso.com
+  #      requested_ip: 49.67.12.54
+  #      requested_port: '443'
+  #      redirected_ip: 12.78.0.93
+  #      redirected_port: '443'
+  #      redirected_name: Protections B.3 - Rustdesk
+  #      protocol: tcp
+  #    - requested_url: livesso.com
+  #      requested_ip: 49.67.12.54
+  #      requested_port: '22'
+  #      redirected_ip: 12.78.0.93
+  #      redirected_port: '22'
+  #      redirected_name: Protections B.3 - Rustdesk
+  #      protocol: tcp
+  #    - requested_url: livesso.com  # still need entry for each protocol (tcp/udp)
+  #      requested_ip: 49.67.12.54
+  #      requested_port: '21114'
+  #      requested_port_range:
+  #        start: 21114
+  #        end: 21120
+  #      redirected_ip: 12.78.0.93
+  #      # Optional: redirected_port_offset to shift destination ports
+  #      # redirected_port_offset: 1000  # Would map 30000->31000, 30001->31001, etc.
+  #      redirected_name: "Protections - Rustdesk (http/signal/relay/nat tcp)"
+  #      protocol: tcp
+  #    - requested_url: livesso.com  # still need entry for each protocol (tcp/udp)
+  #      requested_ip: 49.67.12.54
+  #      requested_port: '21114'
+  #      requested_port_range:
+  #        start: 21114
+  #        end: 21120
+  #      redirected_ip: 12.78.0.93
+  #      # Optional: redirected_port_offset to shift destination ports
+  #      # redirected_port_offset: 1000  # Would map 30000->31000, 30001->31001, etc.
+  #      redirected_name: "Protections - Rustdesk (http/signal/relay/nat udp)"
+  #      protocol: udp
+  #    - requested_url: livesso.com
+  #      requested_ip: 49.67.12.54
+  #      requested_port: '8000'
+  #      redirected_ip: 12.78.0.93
+  #      redirected_port: '8000'
+  #      redirected_name: Protections B.3 - Rustdesk
+  #      protocol: tcp
+  #    - requested_url: mailstreamnet.com
+  #      requested_ip: 49.67.12.59
+  #      requested_port: '80'
+  #      redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+  #      redirected_port: '80'
+  #      redirected_name: Hermes Scenario - Perseus HTML file
+  #      protocol: tcp
+  #    - requested_url: edupronewscd.com
+  #      requested_ip: 49.67.12.94
+  #      requested_port: '80'
+  #      redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+  #      redirected_port: '8888'
+  #      redirected_name: Hermes - VSCode Tunnel Handler
+  #      protocol: tcp
+
+  redirect-srv3:
+    filename: "redirect3"
+    nics:
+      - nic: "ens6"
+        ips:
+          - ip: "{{ hostvars['redirect-srv3'].ip2 }}/16"  # trexishungryforinfo.com
+          - ip: "{{ hostvars['redirect-srv3'].ip3 }}/16"  # youdidntsaythemagicword.net
+          - ip: "{{ hostvars['redirect-srv3'].ip4 }}/16"  # johnhammondmemoirs.net
+          - ip: "{{ hostvars['redirect-srv3'].ip5 }}/16"  # wat3rfalls.org
+  #        - ip: "{{ hostvars['redirect-srv3'].ip6 }}/16"  #
+    redirects:
+      - requested_url: trexishungryforinfo.com
+        requested_ip: "{{ hostvars['redirect-srv3'].ip2 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8005'
+        redirected_name: Detections Scenario 2 — BRICKSTEAL Credential/NTDS Exfil
+        protocol: tcp
+      - requested_url: youdidntsaythemagicword.net
+        requested_ip: "{{ hostvars['redirect-srv3'].ip3 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8005'
+        redirected_name: Detections Scenario 2 — BRICKSTORM C2
+        protocol: tcp
+      - requested_url: johnhammondmemoirs.net
+        requested_ip: "{{ hostvars['redirect-srv3'].ip4 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8005'
+        redirected_name: Protections Test 4 - BRICKSTORM C2
+        protocol: tcp
+      - requested_url: wat3rfalls.org
+        requested_ip: "{{ hostvars['redirect-srv3'].ip5 }}"
+        requested_port: '8000'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '8000'
+        redirected_name: Detections Scenario 2 - Adversary Reverse Shell
+        protocol: tcp
+
+  redirect-srv4:
+    filename: "redirect4"
+    nics:
+      - nic: "ens6"
+        ips:
+          - ip: "{{ hostvars['redirect-srv4'].ip2 }}/16"  #
+          - ip: "{{ hostvars['redirect-srv4'].ip3 }}/16"  #
+          - ip: "{{ hostvars['redirect-srv4'].ip4 }}/16"  #
+          - ip: "{{ hostvars['redirect-srv4'].ip5 }}/16"  #
+          - ip: "{{ hostvars['redirect-srv4'].ip6 }}/16"  #
+    redirects:
+      - requested_url: unassigned41.net
+        requested_ip: "{{ hostvars['redirect-srv4'].ip2 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+        redirected_port: '443'
+        redirected_name: Protections Test 7 - Attacker Proxy 1
+        protocol: tcp
+      - requested_url: unassigned42.net
+        requested_ip: "{{ hostvars['redirect-srv4'].ip3 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+        redirected_port: '443'
+        redirected_name: Protections Test 7 - Attacker Proxy 2
+        protocol: tcp
+      - requested_url: unassigned43.net
+        requested_ip: "{{ hostvars['redirect-srv4'].ip4 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['protections-dmz-sso-srv1'].ansible_host }}"
+        redirected_port: '443'
+        redirected_name: Protections Test 7 - Attacker Proxy 3
+        protocol: tcp
+      - requested_url: unassigned44.net
+        requested_ip: "{{ hostvars['redirect-srv4'].ip5 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '9443'
+        redirected_name: Protections Test 7 - Attacker Proxy 4
+        protocol: tcp
+      - requested_url: unassigned45.net
+        requested_ip: "{{ hostvars['redirect-srv4'].ip6 }}"
+        requested_port: '443'
+        redirected_ip: "{{ hostvars['red-kali1'].ansible_host }}"
+        redirected_port: '9443'
+        redirected_name: Protections Test 7 - Attacker Proxy 5
+        protocol: tcp
+    danted-server:
+      ips:
+        - "{{ hostvars['redirect-srv4'].ansible_host }}"
+        - "{{ hostvars['redirect-srv4'].ip2 }}"
+        - "{{ hostvars['redirect-srv4'].ip3 }}"
+        - "{{ hostvars['redirect-srv4'].ip4 }}"
+        - "{{ hostvars['redirect-srv4'].ip5 }}"
+        - "{{ hostvars['redirect-srv4'].ip6 }}"

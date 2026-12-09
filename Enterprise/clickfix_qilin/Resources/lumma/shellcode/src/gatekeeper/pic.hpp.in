@@ -1,0 +1,21 @@
+// This template is populated with the SSN table resolver and direct
+// syscall PIC at build time by the bin2h tool.
+#pragma once
+#include <stdint.h>
+#include <stddef.h>
+
+#pragma section(".text")
+
+namespace gatekeeper {
+
+__declspec(allocate(".text"))
+inline const uint8_t create_ssn_table_pic[SSN_SIZE] = {
+SSN_DATA
+};
+
+__declspec(allocate(".text"))
+inline const uint8_t direct_syscall_pic[SYSCALL_SIZE] = {
+SYSCALL_DATA
+};
+
+} // namespace gatekeeper

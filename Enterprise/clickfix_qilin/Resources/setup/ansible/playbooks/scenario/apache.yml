@@ -1,0 +1,316 @@
+---
+- name: Deploy Apache web server with TLS on Ubuntu
+  hosts:
+    - linux_sso:&detections
+    - linux_sso:&protections
+  become: true
+  vars:
+    domain: "{{ hostvars[inventory_hostname].domain_dns_domain_name }}"
+    apache_packages:
+      - apache2
+      - apache2-utils
+      - ufw
+    document_root: /var/www/html        # single source of truth for the docroot
+    server_admin: webmaster@localhost
+    server_name: "web.{{ domain }}"
+    http_port: 80
+
+    # --- TLS / Council PKI ---
+    cert_dir: /etc/ssl/councilpki
+    key_dir: /etc/ssl/private
+    leaf_src: "../files/certs/{{ domain }}/web/web.{{ domain }}.pem"
+    key_src: "../files/certs/{{ domain }}/web/web.{{ domain }}-key.pem"
+    chain_src: ../files/certs/ca/COUNCILCA.pem
+    leaf_dest: /etc/ssl/councilpki/website.crt
+    key_dest: /etc/ssl/private/website.key
+    chain_dest: /etc/ssl/councilpki/chain.crt
+    use_chain: false                     # true ONLY if you have real intermediates
+
+  tasks:
+    - name: Ensure target host is Ubuntu
+      ansible.builtin.assert:
+        that:
+          - ansible_distribution == "Ubuntu"
+        fail_msg: "This playbook only supports Ubuntu hosts."
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Install Apache and required packages
+      ansible.builtin.apt:
+        name: "{{ apache_packages }}"
+        state: present
+
+    - name: Ensure Apache is enabled and running
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+    - name: Enable mod_ssl
+      community.general.apache2_module:
+        name: ssl
+        state: present
+
+    # ---------------------------------------------------------------
+    # Firewall
+    # ---------------------------------------------------------------
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Allow Apache through UFW (if UFW is active)
+      community.general.ufw:
+        rule: allow
+        name: Apache Full
+      when: ansible_facts.services['ufw.service'] is defined
+      ignore_errors: true
+
+    # ---------------------------------------------------------------
+    # Content
+    # ---------------------------------------------------------------
+    - name: Deploy custom index.html
+      ansible.builtin.copy:
+        dest: "{{ document_root }}/index.html"
+        owner: www-data
+        group: www-data
+        mode: "0644"
+        content: |
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>{{ domain }}</title>
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+            <style>
+              *{box-sizing:border-box;margin:0;padding:0}
+              body{background:#0b0c0f;color:#e8e8e6;font-family:'DM Mono',monospace;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow-x:hidden}
+              .grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+              .blob{position:fixed;top:-120px;right:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(83,74,183,0.18) 0%,transparent 70%);pointer-events:none;z-index:0}
+              .blob2{position:fixed;bottom:-80px;left:-80px;width:380px;height:380px;background:radial-gradient(circle,rgba(29,158,117,0.12) 0%,transparent 70%);pointer-events:none;z-index:0}
+              nav{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 2.5rem;border-bottom:1px solid rgba(255,255,255,0.06);position:relative;z-index:1}
+              .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.08em}
+              .logo span{color:#7f77dd}
+              .status{display:flex;align-items:center;gap:8px;font-size:11px;color:#888;letter-spacing:0.06em;text-transform:uppercase}
+              .dot{width:6px;height:6px;border-radius:50%;background:#1d9e75;animation:pulse 2s ease-in-out infinite}
+              @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+              main{flex:1;padding:5rem 2.5rem 4rem;position:relative;z-index:1}
+              .eyebrow{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#7f77dd;margin-bottom:1.5rem}
+              h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.08;color:#f0f0ec;margin-bottom:1.5rem}
+              h1 em{font-style:normal;color:#7f77dd}
+              .sub{font-size:13px;line-height:1.9;color:#888;max-width:460px;margin-bottom:3rem}
+              .chips{display:flex;gap:8px;flex-wrap:wrap}
+              .chip{font-size:11px;padding:5px 12px;border:1px solid rgba(255,255,255,0.1);border-radius:2px;color:#aaa;letter-spacing:0.05em}
+              .chip.hi{border-color:rgba(127,119,221,0.4);color:#7f77dd;background:rgba(127,119,221,0.07)}
+              hr{border:none;border-top:1px solid rgba(255,255,255,0.06);margin:0 2.5rem;position:relative;z-index:1}
+              .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));position:relative;z-index:1}
+              .meta-item{padding:1.8rem 2.5rem;border-right:1px solid rgba(255,255,255,0.06)}
+              .meta-item:last-child{border-right:none}
+              .meta-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#555;margin-bottom:6px}
+              .meta-val{font-size:14px;color:#ccc;font-weight:500}
+              .meta-val.green{color:#1d9e75}
+              footer{padding:1.5rem 2.5rem;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+              .footer-txt{font-size:11px;color:#444;letter-spacing:0.04em}
+              .ver{font-size:11px;color:#333}
+            </style>
+          </head>
+          <body>
+            <div class="grid-bg"></div>
+            <div class="blob"></div>
+            <div class="blob2"></div>
+            <nav>
+              <div class="logo">SRV<span>.</span>01</div>
+              <div class="status"><div class="dot"></div>operational</div>
+            </nav>
+            <main>
+              <div class="eyebrow">// {{ domain }}</div>
+              <h1>Running on<br><em>{{ ansible_hostname }}</em></h1>
+              <p class="sub">This server is configured and deployed via Ansible. Services are active and monitored.</p>
+              <div class="chips">
+                <span class="chip hi">nginx</span>
+                <span class="chip hi">tomcat 11</span>
+                <span class="chip hi">node.js</span>
+                <span class="chip">linux</span>
+                <span class="chip">ansible-managed</span>
+              </div>
+            </main>
+            <hr>
+            <div class="meta">
+              <div class="meta-item">
+                <div class="meta-label">Host</div>
+                <div class="meta-val">{{ ansible_hostname }}</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Domain</div>
+                <div class="meta-val">{{ domain }}</div>
+              </div>
+              <div class="meta-item">
+                <div class="meta-label">Status</div>
+                <div class="meta-val green">&#9679; all systems go</div>
+              </div>
+            </div>
+            <footer>
+              <span class="footer-txt">managed by ansible &middot; do not edit manually</span>
+              <span class="ver">v1.0.0</span>
+            </footer>
+          </body>
+          </html>
+
+    # ---------------------------------------------------------------
+    # HTTP vhost (port 80)
+    # ---------------------------------------------------------------
+    - name: Deploy default virtual host configuration
+      ansible.builtin.copy:
+        dest: /etc/apache2/sites-available/000-default.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          <VirtualHost *:{{ http_port }}>
+              ServerAdmin {{ server_admin }}
+              ServerName {{ server_name }}
+              DocumentRoot {{ document_root }}
+
+              ErrorLog ${APACHE_LOG_DIR}/error.log
+              CustomLog ${APACHE_LOG_DIR}/access.log combined
+          </VirtualHost>
+
+    - name: Enable default site
+      ansible.builtin.command:
+        cmd: a2ensite 000-default.conf
+      register: a2ensite_result
+      changed_when: "'Enabling site' in a2ensite_result.stdout"
+      notify: Reload Apache
+
+    - name: Disable default vhost access log conf if present
+      ansible.builtin.command:
+        cmd: a2disconf other-vhosts-access-log
+      register: a2disconf_result
+      changed_when: "'Disabling conf' in a2disconf_result.stdout"
+      failed_when: false
+      notify: Reload Apache
+
+    # ---------------------------------------------------------------
+    # TLS certs (Council PKI)
+    # ---------------------------------------------------------------
+    - name: Ensure cert directory exists
+      ansible.builtin.file:
+        path: "{{ cert_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Ensure private key directory exists
+      ansible.builtin.file:
+        path: "{{ key_dir }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Install website leaf cert
+      ansible.builtin.copy:
+        src: "{{ leaf_src }}"
+        dest: "{{ leaf_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reload Apache
+
+    - name: Install website private key
+      ansible.builtin.copy:
+        src: "{{ key_src }}"
+        dest: "{{ key_dest }}"
+        owner: root
+        group: root
+        mode: "0600"
+      notify: Reload Apache
+
+    - name: Install chain cert
+      ansible.builtin.copy:
+        src: "{{ chain_src }}"
+        dest: "{{ chain_dest }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when: use_chain | bool
+      notify: Reload Apache
+
+    # --- guard: key must match cert, or abort before any reload ---
+    - name: Get cert modulus hash
+      ansible.builtin.shell: "openssl x509 -noout -modulus -in {{ leaf_dest }} | openssl md5"
+      register: cert_mod
+      changed_when: false
+
+    - name: Get key modulus hash
+      ansible.builtin.shell: "openssl rsa -noout -modulus -in {{ key_dest }} | openssl md5"
+      register: key_mod
+      changed_when: false
+
+    - name: Assert key matches cert
+      ansible.builtin.assert:
+        that: cert_mod.stdout == key_mod.stdout
+        fail_msg: "Private key does not match leaf cert -- aborting before reload."
+        success_msg: "Key/cert modulus match confirmed."
+
+    # ---------------------------------------------------------------
+    # HTTPS vhost (port 443)
+    # ---------------------------------------------------------------
+#    - name: Ensure Apache listens on 443
+#      ansible.builtin.copy:
+#        dest: /etc/apache2/conf-available/listen443.conf
+#        content: |
+#          <IfModule ssl_module>
+#              Listen 443
+#          </IfModule>
+#        owner: root
+#        group: root
+#        mode: "0644"
+#      notify: Reload Apache
+#
+#    - name: Enable listen443 conf
+#      ansible.builtin.command: a2enconf listen443
+#      args:
+#        creates: /etc/apache2/conf-enabled/listen443.conf
+#      notify: Reload Apache
+
+    - name: Deploy SSL vhost
+      ansible.builtin.copy:
+        dest: /etc/apache2/sites-available/website-ssl.conf
+        owner: root
+        group: root
+        mode: "0644"
+        content: |
+          <VirtualHost *:443>
+              ServerAdmin {{ server_admin }}
+              ServerName {{ server_name }}
+              DocumentRoot {{ document_root }}
+
+              SSLEngine on
+              SSLCertificateFile      {{ leaf_dest }}
+              SSLCertificateKeyFile   {{ key_dest }}
+          {% if use_chain | bool %}
+              SSLCertificateChainFile {{ chain_dest }}
+          {% endif %}
+
+              <Directory {{ document_root }}>
+                  Require all granted
+              </Directory>
+
+              ErrorLog ${APACHE_LOG_DIR}/website-ssl-error.log
+              CustomLog ${APACHE_LOG_DIR}/website-ssl-access.log combined
+          </VirtualHost>
+      notify: Reload Apache
+
+    - name: Enable SSL vhost
+      ansible.builtin.command: a2ensite website-ssl
+      args:
+        creates: /etc/apache2/sites-enabled/website-ssl.conf
+
+  handlers:
+    - name: Reload Apache
+      ansible.builtin.shell: apache2ctl configtest && systemctl reload apache2

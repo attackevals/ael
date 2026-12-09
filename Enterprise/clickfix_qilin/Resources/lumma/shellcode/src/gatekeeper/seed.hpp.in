@@ -1,0 +1,9 @@
+// This template is populated with a PRNG seed by CMake at configure time.
+#pragma once
+#include <cstdint>
+
+namespace gatekeeper {
+
+inline constexpr uint32_t prng_seed = 0x@GK_PRNG_SEED@; 
+
+} // namespace gatekeeper

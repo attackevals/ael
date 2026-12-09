@@ -1,0 +1,38 @@
+---
+- name: Common installs and configs across all Windows desktops
+  hosts: windows:&victim
+  gather_facts: no
+  vars_files:
+    - ../vars/dns_vars.yml
+
+  tasks:
+    - name: configure choco mirror
+      include_tasks: ../library/configure-choco-mirror.yml
+      when: choco_mirror_url is defined
+
+    - name: Install dev packages and tooling via choco
+      win_chocolatey:
+        name:
+          - firefox
+          - googlechrome
+          - git
+          - libreoffice-still
+          - notepadplusplus
+          - openssh
+          - python
+          - sysinternals
+          - vscode
+          - winrar
+        state: present
+        ignore_checksums: yes
+
+    - name: Add WinRAR to system PATH
+      ansible.windows.win_path:
+        name: PATH
+        elements:
+          - 'C:\Program Files\WinRAR'
+        scope: machine
+        state: present
+
+    - name: make sure firefox is configured for deployment
+      ansible.builtin.include_tasks: "{{ playbook_dir }}/../library/firefox-win-client-setup.yml"

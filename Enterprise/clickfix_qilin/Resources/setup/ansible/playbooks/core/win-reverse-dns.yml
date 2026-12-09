@@ -1,0 +1,92 @@
+---
+# configure detections reverse dns
+- name: "Configure detections scenario reverse DNS"
+  hosts: detections-addc-srv1
+  gather_facts: no
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_detections.yml
+  tags:
+    - dns
+    - server
+    - windows
+
+  tasks:
+    - name: Create reverse DNS zone for onprem
+      ansible.windows.win_dns_zone:
+        name: "{{ domain_info_detections.onprem_reverse_zone_name }}.in-addr.arpa"  # Example: "0.168.192.in-addr.arpa"
+        state: present
+        replication: "domain"
+        type: "primary"
+        dynamic_update: "none"
+
+    - name: Create reverse DNS zone for cloud
+      ansible.windows.win_dns_zone:
+        name: "{{ domain_info_detections.cloud_reverse_zone_name }}.in-addr.arpa"  # Example: "0.168.192.in-addr.arpa"
+        state: present
+        replication: "domain"
+        type: "primary"
+        dynamic_update: "none"
+      when: "{{ groups.get('cloud', []) | length > 0 }}"
+
+    - name: Create reverse DNS PTR records for terraform domain hosts
+      ansible.windows.win_dns_record:
+        name: "{{ hostvars[item].ansible_host | community.dns.reverse_pointer }}"
+        type: "PTR"
+        value: "{{ hostvars[item].hostname }}.{{ domain_info_detections.dns_domain_name }}"
+        zone: "{{ domain_info_detections.onprem_reverse_zone_name }}.in-addr.arpa"
+      loop: "{{ groups['domain_detections'] }}"
+
+    - name: Create reverse DNS PTR records for vars defined additional records
+      ansible.windows.win_dns_record:
+        name: "{{ item.ip | community.dns.reverse_pointer }}"
+        type: "PTR"
+        value: "{{ item.host }}.{{ domain_info_detections.dns_domain_name }}"
+        zone: "{{ item.ip.split('.')[1] }}.10.in-addr.arpa"
+      loop: "{{ domain_dns_records_detections }}"
+
+# configure protections reverse dns
+- name: "Configure protections scenario reverse DNS"
+  hosts: protections-addc-srv1
+  gather_facts: no
+  vars_files:
+    - ../vars/vars.yml
+    - ../vars/domain_vars_protections.yml
+  tags:
+    - dns
+    - server
+    - windows
+
+  tasks:
+    - name: Create reverse DNS zone for onprem
+      ansible.windows.win_dns_zone:
+        name: "{{ domain_info_protections.reverse_zone_name }}.in-addr.arpa"  # Example: "0.168.192.in-addr.arpa"
+        state: present
+        replication: "domain"
+        type: "primary"
+        dynamic_update: "none"
+
+#    - name: Create reverse DNS zone for cloud
+#      ansible.windows.win_dns_zone:
+#        name: "{{ domain_info_protections.cloud_reverse_zone_name }}.in-addr.arpa"  # Example: "0.168.192.in-addr.arpa"
+#        state: present
+#        replication: "domain"
+#        type: "primary"
+#        dynamic_update: "none"
+#      when: "{{ groups.get('cloud', []) | length > 0 }}"
+
+    - name: Create reverse DNS PTR records for terraform domain hosts
+      ansible.windows.win_dns_record:
+        name: "{{ hostvars[item].ansible_host | community.dns.reverse_pointer }}"
+        type: "PTR"
+        value: "{{ hostvars[item].hostname }}.{{ domain_info_protections.dns_domain_name }}"
+        zone: "{{ domain_info_protections.reverse_zone_name }}.in-addr.arpa"
+      loop: "{{ groups['domain_protections'] }}"
+
+    - name: Create reverse DNS PTR records for vars defined additional records
+      ansible.windows.win_dns_record:
+        name: "{{ item.ip | community.dns.reverse_pointer }}"
+        type: "PTR"
+        value: "{{ item.host }}.{{ domain_info_protections.dns_domain_name }}"
+        zone: "{{ item.ip.split('.')[1] }}.10.in-addr.arpa"
+      loop: "{{ domain_dns_records_protections }}"
